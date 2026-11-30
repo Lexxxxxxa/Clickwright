@@ -1,0 +1,30 @@
+﻿namespace Clickwright.Core.Clicking;
+
+public sealed record ClickInterval
+{
+    public static readonly TimeSpan Minimum = TimeSpan.FromMilliseconds(1);
+
+    public ClickInterval(TimeSpan duration, TimeSpan jitter = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(duration, Minimum);
+        ArgumentOutOfRangeException.ThrowIfLessThan(jitter, TimeSpan.Zero);
+
+        Duration = duration;
+        Jitter = jitter;
+    }
+
+    public TimeSpan Duration { get; }
+
+    public TimeSpan Jitter { get; }
+
+    public TimeSpan Next(Random random)
+    {
+        if (Jitter == TimeSpan.Zero)
+        {
+            return Duration;
+        }
+
+        var offset = (long)((random.NextDouble() * 2 - 1) * Jitter.Ticks);
+        return TimeSpan.FromTicks(Math.Max(Minimum.Ticks, Duration.Ticks + offset));
+    }
+}
