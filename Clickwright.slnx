@@ -1,1 +1,13 @@
-<Solution />
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Clickwright.App/Clickwright.App.csproj" Id="07d208e3-52bf-4538-a57c-c7ea49802961" />
+    <Project Path="src/Clickwright.Core/Clickwright.Core.csproj" Id="ff447bea-63f0-4026-90dc-cd2cc30ccaae" />
+    <Project Path="src/Clickwright.Infrastructure/Clickwright.Infrastructure.csproj" Id="a6ad780b-505b-47b7-b2fb-3503b2dd37a9" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Clickwright.Core.Tests/Clickwright.Core.Tests.csproj" Id="ef859674-cbc7-4699-99fb-1f795fe82289" />
+  </Folder>
+</Solution>
