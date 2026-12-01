@@ -1,6 +1,4 @@
 ﻿using System.ComponentModel;
-using Clickwright.Core.Actions;
-using Clickwright.Core.Clicking;
 using Clickwright.Core.Engine;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -12,11 +10,7 @@ public partial class MainViewModel(ClickEngine engine) : ObservableObject
     private readonly ClickEngine _engine = engine;
     private CancellationTokenSource? _cancellation;
 
-    [ObservableProperty]
-    public partial string IntervalText { get; set; } = "500";
-
-    [ObservableProperty]
-    public partial string RepeatText { get; set; } = "10";
+    public ClickViewModel Click { get; } = new();
 
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = "";
@@ -39,18 +33,11 @@ public partial class MainViewModel(ClickEngine engine) : ObservableObject
             return;
         }
 
-        if (!int.TryParse(IntervalText, out var interval) || interval < 1 ||
-            !int.TryParse(RepeatText, out var repeat) ||
-            repeat < 1 || repeat > ClickSettings.MaxRepeat)
+        if (!Click.TryCreateSettings(out var settings, out var error))
         {
-            ErrorMessage = "Enter whole numbers: interval from 1, repeat from 1 to 1,000,000.";
+            ErrorMessage = error;
             return;
         }
-
-        var settings = new ClickSettings(
-            new MouseButtonAction(MouseButton.Left),
-            new ClickInterval(TimeSpan.FromMilliseconds(interval)),
-            repeat: repeat);
 
         using var cancellation = new CancellationTokenSource();
         _cancellation = cancellation;
