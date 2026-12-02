@@ -1,13 +1,15 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Clicking;
 using Clickwright.Core.Engine;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Clickwright.App.ViewModels;
 
-public partial class ClickViewModel : ObservableObject
+public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 {
     public IReadOnlyList<Option<InputKind>> InputKinds { get; } =
     [
@@ -37,6 +39,12 @@ public partial class ClickViewModel : ObservableObject
     [
         new(false, "Number of times"),
         new(true, "Until stopped")
+    ];
+
+    public IReadOnlyList<Option<bool>> PositionOptions { get; } =
+    [
+        new(false, "Current cursor"),
+        new(true, "Fixed point")
     ];
 
     [ObservableProperty]
@@ -74,6 +82,15 @@ public partial class ClickViewModel : ObservableObject
     [ObservableProperty]
     public partial string RepeatText { get; set; } = "10";
 
+    [ObservableProperty]
+    public partial bool UseFixedPoint { get; set; }
+
+    [ObservableProperty]
+    public partial string XText { get; set; } = "0";
+
+    [ObservableProperty]
+    public partial string YText { get; set; } = "0";
+
     public bool IsMouse => Kind == InputKind.Mouse;
 
     public bool IsKeyboard => Kind == InputKind.Keyboard;
@@ -103,6 +120,7 @@ public partial class ClickViewModel : ObservableObject
 
         var duration = ClickInterval.Minimum;
         int? repeat = null;
+        ScreenPoint? position = null;
 
         if (IsRepeating && !TryReadInterval(out duration))
         {
@@ -121,9 +139,30 @@ public partial class ClickViewModel : ObservableObject
             repeat = count;
         }
 
-        settings = new ClickSettings(action, new ClickInterval(duration), Mode, repeat);
+        if (IsMouse && UseFixedPoint)
+        {
+            if (!TryReadCoordinate(XText, out var x) || !TryReadCoordinate(YText, out var y))
+            {
+                error = "X and Y must be whole numbers.";
+                return false;
+            }
+
+            position = new ScreenPoint(x, y);
+        }
+
+        settings = new ClickSettings(action, new ClickInterval(duration), Mode, repeat, position);
         error = "";
         return true;
+    }
+
+    [RelayCommand]
+    private void PickPoint()
+    {
+        if (pointPicker.Pick() is { } point)
+        {
+            XText = point.X.ToString(CultureInfo.InvariantCulture);
+            YText = point.Y.ToString(CultureInfo.InvariantCulture);
+        }
     }
 
     private bool TryReadInterval(out TimeSpan duration)
@@ -145,4 +184,7 @@ public partial class ClickViewModel : ObservableObject
     private static bool TryRead(string text, int max, out int value) =>
         int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out value)
         && value <= max;
+
+    private static bool TryReadCoordinate(string text, out int value) =>
+        int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value);
 }
