@@ -1,0 +1,75 @@
+﻿using System.IO;
+using System.Windows.Input;
+using Clickwright.App.Controls;
+using Clickwright.App.Services;
+using Clickwright.Core.Actions;
+using Clickwright.Core.Settings;
+using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace Clickwright.App.ViewModels;
+
+public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey hotkey)
+    : ObservableObject
+{
+    private AppSettings _settings = store.Load();
+
+    [ObservableProperty]
+    public partial string ErrorMessage { get; set; } = "";
+
+    public string StartStopKeyName => KeyText.Describe(StartStopKey);
+
+    public KeyAction StartStopKey
+    {
+        get => _settings.StartStopKey;
+        set => ChangeStartStopKey(value);
+    }
+
+    public void RegisterHotkey() =>
+        ErrorMessage = hotkey.TryRegister(StartStopKey) ? "" : Taken(StartStopKey);
+
+    private void ChangeStartStopKey(KeyAction key)
+    {
+        if (key == StartStopKey)
+        {
+            return;
+        }
+
+        if (KeyText.IsModifier(KeyInterop.KeyFromVirtualKey(key.KeyCode)))
+        {
+            Revert();
+            return;
+        }
+
+        if (!hotkey.TryRegister(key))
+        {
+            ErrorMessage = Taken(key);
+            Revert();
+            return;
+        }
+
+        _settings = _settings with { StartStopKey = key };
+        OnPropertyChanged(nameof(StartStopKey));
+        OnPropertyChanged(nameof(StartStopKeyName));
+        Save();
+    }
+
+    private void Revert() =>
+        SynchronizationContext.Current?.Post(_ => OnPropertyChanged(nameof(StartStopKey)), null);
+
+    private void Save()
+    {
+        try
+        {
+            store.Save(_settings);
+            ErrorMessage = "";
+        }
+        catch (Exception exception)
+            when (exception is IOException or UnauthorizedAccessException)
+        {
+            ErrorMessage = $"Could not save settings: {exception.Message}";
+        }
+    }
+
+    private static string Taken(KeyAction key) =>
+        $"{KeyText.Describe(key)} is already in use. Choose another key.";
+}
