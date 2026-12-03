@@ -21,7 +21,8 @@ public partial class App : Application
         var engine = new ClickEngine(
             new WindowsInputSender(), new WindowsDelay(), TimeProvider.System, Random.Shared);
         var hotkey = new StartStopHotkey();
-        var settings = new SettingsViewModel(new JsonSettingsStore(settingsPath), hotkey);
+        var settings = new SettingsViewModel(new JsonSettingsStore(settingsPath), hotkey, new ThemeService());
+        settings.ApplyTheme();
         var click = new ClickViewModel(new PointPicker());
         var viewModel = new MainViewModel(engine, click, settings);
 

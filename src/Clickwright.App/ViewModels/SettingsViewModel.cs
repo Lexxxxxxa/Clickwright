@@ -8,10 +8,17 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Clickwright.App.ViewModels;
 
-public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey hotkey)
-    : ObservableObject
+public partial class SettingsViewModel(
+    ISettingsStore store, IStartStopHotkey hotkey, IThemeService themes) : ObservableObject
 {
     private AppSettings _settings = store.Load();
+
+    public IReadOnlyList<Option<AppTheme>> Themes { get; } =
+    [
+        new(AppTheme.Midnight, "Midnight"),
+        new(AppTheme.Navy, "Navy"),
+        new(AppTheme.Black, "Black")
+    ];
 
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = "";
@@ -24,8 +31,29 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
         set => ChangeStartStopKey(value);
     }
 
+    public AppTheme Theme
+    {
+        get => _settings.Theme;
+        set => ChangeTheme(value);
+    }
+
+    public void ApplyTheme() => themes.Apply(Theme);
+
     public void RegisterHotkey() =>
         ErrorMessage = hotkey.TryRegister(StartStopKey) ? "" : Taken(StartStopKey);
+
+    private void ChangeTheme(AppTheme theme)
+    {
+        if (theme == Theme)
+        {
+            return;
+        }
+
+        _settings = _settings with { Theme = theme };
+        themes.Apply(theme);
+        OnPropertyChanged(nameof(Theme));
+        Save();
+    }
 
     private void ChangeStartStopKey(KeyAction key)
     {
