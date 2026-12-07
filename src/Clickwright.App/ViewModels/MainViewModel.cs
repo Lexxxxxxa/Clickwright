@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
+using Clickwright.Core.Sequencing;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -8,20 +9,35 @@ namespace Clickwright.App.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
-    private readonly ClickEngine _engine;
+    private const int SequenceTab = 1;
+
+    private readonly ClickEngine _clickEngine;
+    private readonly SequenceEngine _sequenceEngine;
     private CancellationTokenSource? _cancellation;
 
-    public MainViewModel(ClickEngine engine, ClickViewModel click, SettingsViewModel settings)
+    public MainViewModel(
+        ClickEngine clickEngine,
+        SequenceEngine sequenceEngine,
+        ClickViewModel click,
+        SequenceViewModel sequence,
+        SettingsViewModel settings)
     {
-        _engine = engine;
+        _clickEngine = clickEngine;
+        _sequenceEngine = sequenceEngine;
         Click = click;
+        Sequence = sequence;
         Settings = settings;
         Settings.PropertyChanged += OnSettingsChanged;
     }
 
     public ClickViewModel Click { get; }
 
+    public SequenceViewModel Sequence { get; }
+
     public SettingsViewModel Settings { get; }
+
+    [ObservableProperty]
+    public partial int SelectedTab { get; set; }
 
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = "";
@@ -45,15 +61,10 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
-        if (!Click.TryCreateSettings(out var settings, out var error))
-        {
-            ErrorMessage = error;
-            return;
-        }
+        var run = SelectedTab == SequenceTab ? CreateSequenceRun() : CreateClickRun();
 
-        if (settings.Action is KeyAction key && key == Settings.StartStopKey)
+        if (run is null)
         {
-            ErrorMessage = $"{Settings.StartStopKeyName} starts and stops clicking. Choose another key.";
             return;
         }
 
@@ -64,7 +75,7 @@ public partial class MainViewModel : ObservableObject
 
         try
         {
-            await _engine.RunAsync(settings, cancellation.Token);
+            await run(cancellation.Token);
         }
         catch (OperationCanceledException)
         {
@@ -79,6 +90,46 @@ public partial class MainViewModel : ObservableObject
             IsRunning = false;
         }
     }
+
+    private Func<CancellationToken, Task>? CreateClickRun()
+    {
+        if (!Click.TryCreateSettings(out var settings, out var error))
+        {
+            ErrorMessage = error;
+            return null;
+        }
+
+        if (IsStartStopKey(settings.Action))
+        {
+            ErrorMessage = StartStopKeyError();
+            return null;
+        }
+
+        return token => _clickEngine.RunAsync(settings, token);
+    }
+
+    private Func<CancellationToken, Task>? CreateSequenceRun()
+    {
+        if (!Sequence.TryCreateSettings(out var settings, out var error))
+        {
+            ErrorMessage = error;
+            return null;
+        }
+
+        if (settings.Steps.OfType<ActionStep>().Any(step => IsStartStopKey(step.Action)))
+        {
+            ErrorMessage = StartStopKeyError();
+            return null;
+        }
+
+        return token => _sequenceEngine.RunAsync(settings, token);
+    }
+
+    private bool IsStartStopKey(InputAction action) =>
+        action is KeyAction key && key == Settings.StartStopKey;
+
+    private string StartStopKeyError() =>
+        $"{Settings.StartStopKeyName} starts and stops clicking. Choose another key.";
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {

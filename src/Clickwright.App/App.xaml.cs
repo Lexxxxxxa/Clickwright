@@ -3,6 +3,7 @@ using System.Windows;
 using Clickwright.App.Services;
 using Clickwright.App.ViewModels;
 using Clickwright.Core.Engine;
+using Clickwright.Core.Sequencing;
 using Clickwright.Infrastructure.Input;
 using Clickwright.Infrastructure.Settings;
 
@@ -18,16 +19,21 @@ public partial class App : Application
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "Clickwright", "settings.json");
 
-        var engine = new ClickEngine(
-            new WindowsInputSender(), new WindowsDelay(), TimeProvider.System, Random.Shared);
+        var sender = new WindowsInputSender();
+        var delay = new WindowsDelay();
+        var clickEngine = new ClickEngine(sender, delay, TimeProvider.System, Random.Shared);
+        var sequenceEngine = new SequenceEngine(sender, delay);
+
         var hotkey = new StartStopHotkey();
         var settings = new SettingsViewModel(
             new JsonSettingsStore(settingsPath), hotkey, new ThemeService());
         settings.ApplyTheme();
 
-        var click = new ClickViewModel(new PointPicker());
+        var pointPicker = new PointPicker();
+        var click = new ClickViewModel(pointPicker);
         click.Restore(settings.ClickPreferences);
-        var viewModel = new MainViewModel(engine, click, settings);
+        var sequence = new SequenceViewModel(pointPicker);
+        var viewModel = new MainViewModel(clickEngine, sequenceEngine, click, sequence, settings);
 
         var window = new MainWindow { DataContext = viewModel };
         window.SourceInitialized += (_, _) =>
