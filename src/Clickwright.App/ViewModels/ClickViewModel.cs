@@ -4,6 +4,7 @@ using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Clicking;
 using Clickwright.Core.Engine;
+using Clickwright.Core.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -153,6 +154,41 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         settings = new ClickSettings(action, new ClickInterval(duration), Mode, repeat, position);
         error = "";
         return true;
+    }
+
+    public ClickPreferences ToPreferences() => new()
+    {
+        HoursText = HoursText,
+        MinutesText = MinutesText,
+        SecondsText = SecondsText,
+        MillisecondsText = MillisecondsText,
+        UseKeyboard = IsKeyboard,
+        MouseAction = MouseActions.First(option => option.Value == MouseAction).Label,
+        Key = Key,
+        Mode = Mode,
+        UntilStopped = UntilStopped,
+        RepeatText = RepeatText,
+        UseFixedPoint = UseFixedPoint,
+        XText = XText,
+        YText = YText
+    };
+
+    public void Restore(ClickPreferences preferences)
+    {
+        HoursText = preferences.HoursText;
+        MinutesText = preferences.MinutesText;
+        SecondsText = preferences.SecondsText;
+        MillisecondsText = preferences.MillisecondsText;
+        Kind = preferences.UseKeyboard ? InputKind.Keyboard : InputKind.Mouse;
+        MouseAction = MouseActions
+            .FirstOrDefault(option => option.Label == preferences.MouseAction)?.Value ?? MouseAction;
+        Key = preferences.Key;
+        Mode = Enum.IsDefined(preferences.Mode) ? preferences.Mode : ClickMode.Single;
+        UntilStopped = preferences.UntilStopped;
+        RepeatText = preferences.RepeatText;
+        UseFixedPoint = preferences.UseFixedPoint;
+        XText = preferences.XText;
+        YText = preferences.YText;
     }
 
     [RelayCommand]

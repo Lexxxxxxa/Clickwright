@@ -21,9 +21,12 @@ public partial class App : Application
         var engine = new ClickEngine(
             new WindowsInputSender(), new WindowsDelay(), TimeProvider.System, Random.Shared);
         var hotkey = new StartStopHotkey();
-        var settings = new SettingsViewModel(new JsonSettingsStore(settingsPath), hotkey, new ThemeService());
+        var settings = new SettingsViewModel(
+            new JsonSettingsStore(settingsPath), hotkey, new ThemeService());
         settings.ApplyTheme();
+
         var click = new ClickViewModel(new PointPicker());
+        click.Restore(settings.ClickPreferences);
         var viewModel = new MainViewModel(engine, click, settings);
 
         var window = new MainWindow { DataContext = viewModel };
@@ -32,6 +35,7 @@ public partial class App : Application
             hotkey.Attach(window, () => viewModel.ToggleCommand.Execute(null));
             settings.RegisterHotkey();
         };
+        window.Closing += (_, _) => settings.SaveClick(click.ToPreferences());
         window.Show();
     }
 }
