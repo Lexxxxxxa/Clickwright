@@ -37,6 +37,14 @@ public partial class SettingsViewModel(
         set => ChangeTheme(value);
     }
 
+    public ClickPreferences ClickPreferences => _settings.Click;
+
+    public void SaveClick(ClickPreferences click)
+    {
+        _settings = _settings with { Click = click };
+        Save();
+    }
+
     public void ApplyTheme() => themes.Apply(Theme);
 
     public void RegisterHotkey() =>

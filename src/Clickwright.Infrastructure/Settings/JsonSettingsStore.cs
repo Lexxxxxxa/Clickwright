@@ -13,7 +13,9 @@ public sealed class JsonSettingsStore(string path) : ISettingsStore
         {
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path));
 
-            return settings is { StartStopKey: not null } ? settings : new AppSettings();
+            return settings is { StartStopKey: not null, Click: not null }
+                ? settings
+                : new AppSettings();
         }
         catch (Exception exception) when (exception
             is IOException or UnauthorizedAccessException or JsonException or ArgumentException)

@@ -9,4 +9,6 @@ public sealed record AppSettings
     public KeyAction StartStopKey { get; init; } = DefaultStartStopKey;
 
     public AppTheme Theme { get; init; } = AppTheme.Midnight;
+
+    public ClickPreferences Click { get; init; } = new();
 }
