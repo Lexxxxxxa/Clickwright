@@ -33,6 +33,7 @@ public partial class App : Application
         var click = new ClickViewModel(pointPicker);
         click.Restore(settings.ClickPreferences);
         var sequence = new SequenceViewModel(pointPicker);
+        sequence.Restore(settings.SequencePreferences);
         var viewModel = new MainViewModel(clickEngine, sequenceEngine, click, sequence, settings);
 
         var window = new MainWindow { DataContext = viewModel };
@@ -41,7 +42,7 @@ public partial class App : Application
             hotkey.Attach(window, () => viewModel.ToggleCommand.Execute(null));
             settings.RegisterHotkey();
         };
-        window.Closing += (_, _) => settings.SaveClick(click.ToPreferences());
+        window.Closing += (_, _) => settings.SaveTabs(click.ToPreferences(), sequence.ToPreferences());
         window.Show();
     }
 }

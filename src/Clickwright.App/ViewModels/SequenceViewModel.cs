@@ -1,13 +1,14 @@
-﻿using Clickwright.App.Controls;
+﻿using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using Clickwright.App.Controls;
 using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
 using Clickwright.Core.Sequencing;
+using Clickwright.Core.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Clickwright.App.ViewModels;
@@ -116,6 +117,65 @@ public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObj
         return true;
     }
 
+    public SequencePreferences ToPreferences()
+    {
+        var data = new List<StepData>();
+
+        foreach (var item in Steps)
+        {
+            if (item.Step is ActionStep action)
+            {
+                if (action.Action is MouseButtonAction mouse)
+                {
+                    data.Add(new StepData
+                    {
+                        Type = "click",
+                        Button = mouse.Button,
+                        X = action.Position?.X,
+                        Y = action.Position?.Y
+                    });
+                }
+                else if (action.Action is KeyAction key)
+                {
+                    data.Add(new StepData { Type = "key", Key = key });
+                }
+            }
+            else if (item.Step is PauseStep pause)
+            {
+                data.Add(new StepData
+                {
+                    Type = "pause",
+                    Milliseconds = (int)pause.Duration.TotalMilliseconds
+                });
+            }
+        }
+
+        return new SequencePreferences
+        {
+            Steps = data,
+            UntilStopped = UntilStopped,
+            RepeatText = RepeatText
+        };
+    }
+
+    public void Restore(SequencePreferences preferences)
+    {
+        Steps.Clear();
+
+        foreach (var data in preferences.Steps.Take(SequenceSettings.MaxSteps))
+        {
+            var item = ReadStep(data);
+
+            if (item != null)
+            {
+                Steps.Add(item);
+            }
+        }
+
+        UntilStopped = preferences.UntilStopped;
+        RepeatText = preferences.RepeatText;
+    }
+
     [RelayCommand]
     private void AddStep()
     {
@@ -126,22 +186,26 @@ public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObj
         }
 
         StepItem? item;
-        string error;
 
-        var created = Kind switch
+        if (Kind == StepKind.Click)
         {
-            StepKind.Click => TryCreateClick(out item, out error),
-            StepKind.Key => TryCreateKey(out item, out error),
-            _ => TryCreatePause(out item, out error)
-        };
+            item = CreateClickStep();
+        }
+        else if (Kind == StepKind.Key)
+        {
+            item = CreateKeyStep();
+        }
+        else
+        {
+            item = CreatePauseStep();
+        }
 
-        if (!created)
+        if (item == null)
         {
-            FormError = error;
             return;
         }
 
-        Steps.Add(item!);
+        Steps.Add(item);
         FormError = "";
     }
 
@@ -158,68 +222,99 @@ public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObj
         }
     }
 
-    private StepItem? Fail(string error)
+    private StepItem? CreateClickStep()
     {
-        FormError = error;
-        return null;
-    }
-
-    private bool TryCreateClick([NotNullWhen(true)] out StepItem? item, out string error)
-    {
-        item = null;
         ScreenPoint? position = null;
 
         if (UseFixedPoint)
         {
-            if (!int.TryParse(XText, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var x) ||
-                !int.TryParse(YText, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var y))
+            var styles = NumberStyles.AllowLeadingSign;
+
+            if (!int.TryParse(XText, styles, CultureInfo.InvariantCulture, out var x) ||
+                !int.TryParse(YText, styles, CultureInfo.InvariantCulture, out var y))
             {
-                error = "X and Y must be whole numbers.";
-                return false;
+                FormError = "X and Y must be whole numbers.";
+                return null;
             }
 
             position = new ScreenPoint(x, y);
         }
 
-        var button = Buttons.First(option => option.Value == Button).Label;
-        var where = position is { } point ? $"{point.X}, {point.Y}" : "the cursor";
-
-        item = new StepItem(
-            new ActionStep(new MouseButtonAction(Button), position), $"{button} click at {where}");
-        error = "";
-        return true;
+        return MakeClickItem(Button, position);
     }
 
-    private bool TryCreateKey([NotNullWhen(true)] out StepItem? item, out string error)
+    private StepItem? CreateKeyStep()
     {
-        item = null;
-
-        if (Key is null)
+        if (Key == null)
         {
-            error = "Choose a key first.";
-            return false;
+            FormError = "Choose a key first.";
+            return null;
         }
 
-        item = new StepItem(new ActionStep(Key), $"Press {KeyText.Describe(Key)}");
-        error = "";
-        return true;
+        return MakeKeyItem(Key);
     }
 
-    private bool TryCreatePause([NotNullWhen(true)] out StepItem? item, out string error)
+    private StepItem? CreatePauseStep()
     {
-        item = null;
         var maxMilliseconds = (int)PauseStep.Maximum.TotalMilliseconds;
 
-        if (!int.TryParse(PauseText, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds)
-            || milliseconds < 1 || milliseconds > maxMilliseconds)
+        if (!int.TryParse(PauseText, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds) ||
+            milliseconds < 1 ||
+            milliseconds > maxMilliseconds)
         {
-            error = $"Pause must be a whole number of ms from 1 to {maxMilliseconds:N0}.";
-            return false;
+            FormError = $"Pause must be a whole number of ms from 1 to {maxMilliseconds:N0}";
+            return null;
         }
 
-        item = new StepItem(
-            new PauseStep(TimeSpan.FromMilliseconds(milliseconds)), $"Wait {milliseconds} ms");
-        error = "";
-        return true;
+        return MakePauseItem(milliseconds);
     }
+
+    private StepItem? ReadStep(StepData data)
+    {
+        if (data.Type == "click" && Enum.IsDefined(data.Button))
+        {
+            ScreenPoint? position = null;
+
+            if (data.X != null && data.Y != null)
+            {
+                position = new ScreenPoint(data.X.Value, data.Y.Value);
+            }
+
+            return MakeClickItem(data.Button, position);
+        }
+
+        if (data.Type == "key" && data.Key != null)
+        {
+            return MakeKeyItem(data.Key);
+        }
+
+        var maxMilliseconds = (int)PauseStep.Maximum.TotalMilliseconds;
+
+        if (data.Type == "pause" && data.Milliseconds >= 1 && data.Milliseconds <= maxMilliseconds)
+        {
+            return MakePauseItem(data.Milliseconds);
+        }
+
+        return null;
+    }
+
+    private StepItem MakeClickItem(MouseButton button, ScreenPoint? position)
+    {
+        var buttonName = Buttons.First(option => option.Value == button).Label;
+        var placeName = "the cursor";
+
+        if (position != null)
+        {
+            placeName = $"{position.Value.X}, {position.Value.Y}";
+        }
+
+        var step = new ActionStep(new MouseButtonAction(button), position);
+        return new StepItem(step, $"{buttonName} click at {placeName}");
+    }
+
+    private static StepItem MakeKeyItem(KeyAction key) =>
+        new(new ActionStep(key), $"Press {KeyText.Describe(key)}");
+
+    private static StepItem MakePauseItem(int milliseconds) =>
+        new(new PauseStep(TimeSpan.FromMilliseconds(milliseconds)), $"Wait {milliseconds} ms");
 }

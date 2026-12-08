@@ -11,4 +11,6 @@ public sealed record AppSettings
     public AppTheme Theme { get; init; } = AppTheme.Midnight;
 
     public ClickPreferences Click { get; init; } = new();
+
+    public SequencePreferences Sequence { get; init; } = new();
 }
