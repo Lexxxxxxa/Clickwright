@@ -39,9 +39,11 @@ public partial class SettingsViewModel(
 
     public ClickPreferences ClickPreferences => _settings.Click;
 
-    public void SaveClick(ClickPreferences click)
+    public SequencePreferences SequencePreferences => _settings.Sequence;
+
+    public void SaveTabs(ClickPreferences click, SequencePreferences sequence)
     {
-        _settings = _settings with { Click = click };
+        _settings = _settings with { Click = click, Sequence = sequence };
         Save();
     }
 
