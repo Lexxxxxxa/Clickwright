@@ -1,7 +1,4 @@
-﻿using System.Collections.ObjectModel;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
-using Clickwright.App.Controls;
+﻿using Clickwright.App.Controls;
 using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
@@ -9,12 +6,20 @@ using Clickwright.Core.Sequencing;
 using Clickwright.Core.Settings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Clickwright.App.ViewModels;
 
-public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObject
+public partial class SequenceViewModel(
+    IPointPicker pointPicker, IInputRecorder inputRecorder, SettingsViewModel settings)
+    : ObservableObject
 {
+    private SequenceRecorder? _recorder;
+
     public IReadOnlyList<Option<StepKind>> Kinds { get; } =
     [
         new(StepKind.Click, "Click"),
@@ -78,6 +83,9 @@ public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObj
 
     [ObservableProperty]
     public partial string RepeatText { get; set; } = "1";
+
+    [ObservableProperty]
+    public partial bool IsRecording { get; set; }
 
     public bool IsClick => Kind == StepKind.Click;
 
@@ -174,6 +182,83 @@ public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObj
 
         UntilStopped = preferences.UntilStopped;
         RepeatText = preferences.RepeatText;
+    }
+
+    public string RecordButtonText => IsRecording ? "Stop recording (F8)" : "Record steps";
+
+    partial void OnIsRecordingChanged(bool value) => OnPropertyChanged(nameof(RecordButtonText));
+
+    [RelayCommand]
+    private void ToggleRecording()
+    {
+        if (IsRecording)
+        {
+            StopRecording();
+            return;
+        }
+
+        var freePlaces = SequenceSettings.MaxSteps - Steps.Count;
+
+        if (freePlaces < 1)
+        {
+            FormError = $"A sequence can have up to {SequenceSettings.MaxSteps} steps.";
+            return;
+        }
+
+        _recorder = new SequenceRecorder(TimeProvider.System, freePlaces);
+
+        try
+        {
+            inputRecorder.Start(OnRecordedInput, StopRecording);
+        }
+        catch (Win32Exception exception)
+        {
+            _recorder = null;
+            FormError = $"Could not start recording: {exception.Message}";
+            return;
+        }
+
+        FormError = "";
+        IsRecording = true;
+    }
+
+    private void OnRecordedInput(InputAction action, ScreenPoint? position)
+    {
+        if (action is KeyAction key && key == settings.StartStopKey)
+        {
+            return;
+        }
+
+        _recorder?.Add(action, position);
+
+        if (_recorder is { IsFull: true })
+        {
+            StopRecording();
+        }
+    }
+
+    private void StopRecording()
+    {
+        var recorder = _recorder;
+        _recorder = null;
+
+        if (recorder == null)
+        {
+            return;
+        }
+
+        inputRecorder.Stop();
+        IsRecording = false;
+
+        foreach (var step in recorder.Steps)
+        {
+            var item = MakeItem(step);
+
+            if (item != null)
+            {
+                Steps.Add(item);
+            }
+        }
     }
 
     [RelayCommand]
@@ -293,6 +378,29 @@ public partial class SequenceViewModel(IPointPicker pointPicker) : ObservableObj
         if (data.Type == "pause" && data.Milliseconds >= 1 && data.Milliseconds <= maxMilliseconds)
         {
             return MakePauseItem(data.Milliseconds);
+        }
+
+        return null;
+    }
+
+    private StepItem? MakeItem(SequenceStep step)
+    {
+        if (step is PauseStep pause)
+        {
+            return MakePauseItem((int)pause.Duration.TotalMilliseconds);
+        }
+
+        if (step is ActionStep action)
+        {
+            if (action.Action is MouseButtonAction mouse)
+            {
+                return MakeClickItem(mouse.Button, action.Position);
+            }
+
+            if (action.Action is KeyAction key)
+            {
+                return MakeKeyItem(key);
+            }
         }
 
         return null;

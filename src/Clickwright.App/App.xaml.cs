@@ -32,7 +32,8 @@ public partial class App : Application
         var pointPicker = new PointPicker();
         var click = new ClickViewModel(pointPicker);
         click.Restore(settings.ClickPreferences);
-        var sequence = new SequenceViewModel(pointPicker);
+        var recorder = new AppInputRecorder(new WindowsInputRecorder());
+        var sequence = new SequenceViewModel(pointPicker, recorder, settings);
         sequence.Restore(settings.SequencePreferences);
         var viewModel = new MainViewModel(clickEngine, sequenceEngine, click, sequence, settings);
 

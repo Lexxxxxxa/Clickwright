@@ -175,6 +175,11 @@
                         <TextBlock Text="{Binding FormError}" TextWrapping="Wrap" Margin="0,6,0,0"
                                    Foreground="{DynamicResource RunningBrush}"/>
 
+                        <Button Content="{Binding RecordButtonText}"
+                                Command="{Binding ToggleRecordingCommand}"
+                                HorizontalAlignment="Left" Margin="0,6,0,0"
+                                Style="{StaticResource SecondaryButton}" Padding="16,6"/>
+
                         <TextBlock Text="Steps" Style="{StaticResource Label}"/>
                         <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
                             <ItemsControl ItemsSource="{Binding Steps}"
