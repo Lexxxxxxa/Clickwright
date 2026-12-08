@@ -1,0 +1,11 @@
+﻿using Clickwright.Core.Actions;
+using Clickwright.Core.Engine;
+
+namespace Clickwright.Core.Sequencing;
+
+public interface IInputRecorder
+{
+    void Start(Action<InputAction, ScreenPoint?> onInput, Action onStopRequested);
+
+    void Stop();
+}

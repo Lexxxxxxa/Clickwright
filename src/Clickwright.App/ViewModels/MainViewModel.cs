@@ -61,6 +61,12 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
+        if (Sequence.IsRecording)
+        {
+            ErrorMessage = "Stop recording first.";
+            return;
+        }
+
         var run = SelectedTab == SequenceTab ? CreateSequenceRun() : CreateClickRun();
 
         if (run is null)
