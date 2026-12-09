@@ -229,6 +229,18 @@
                         <TextBlock Text="Start / stop key" Style="{StaticResource Label}"/>
                         <controls:KeyCaptureBox Shortcut="{Binding StartStopKey}"
                                  AutomationProperties.Name="Start or stop key"/>
+
+                        <TextBlock Text="Minimize to tray" Style="{StaticResource Label}"/>
+                        <ListBox Style="{StaticResource Segmented}"
+                                 ItemsSource="{Binding OnOffOptions}"
+                                 SelectedValue="{Binding MinimizeToTray}"
+                                 AutomationProperties.Name="Minimize to tray"/>
+
+                        <TextBlock Text="Start with Windows" Style="{StaticResource Label}"/>
+                        <ListBox Style="{StaticResource Segmented}"
+                                 ItemsSource="{Binding OnOffOptions}"
+                                 SelectedValue="{Binding StartWithWindows}"
+                                 AutomationProperties.Name="Start with Windows"/>
                     </StackPanel>
                 </StackPanel>
             </TabItem>

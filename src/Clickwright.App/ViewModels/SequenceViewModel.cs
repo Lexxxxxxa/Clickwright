@@ -209,7 +209,7 @@ public partial class SequenceViewModel(
 
         try
         {
-            inputRecorder.Start(OnRecordedInput, StopRecording);
+            inputRecorder.Start(OnRecordedInput, () => StopRecording());
         }
         catch (Win32Exception exception)
         {
@@ -237,18 +237,17 @@ public partial class SequenceViewModel(
         }
     }
 
-    private void StopRecording()
+    public void StopRecording(bool dropLastInput = false)
     {
         var recorder = _recorder;
         _recorder = null;
 
-        if (recorder == null)
-        {
-            return;
-        }
+        if (recorder == null) return;
 
         inputRecorder.Stop();
         IsRecording = false;
+
+        if (dropLastInput) recorder.DropLast();
 
         foreach (var step in recorder.Steps)
         {
