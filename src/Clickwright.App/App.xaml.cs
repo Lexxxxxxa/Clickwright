@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Windows;
+using System.Windows.Interop;
 using Clickwright.App.Services;
 using Clickwright.App.ViewModels;
 using Clickwright.Core.Engine;
@@ -15,6 +16,8 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        var startedByWindows = e.Args.Contains(WindowsAutostart.TrayArgument);
+
         var settingsPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "Clickwright", "settings.json");
@@ -25,8 +28,10 @@ public partial class App : Application
         var sequenceEngine = new SequenceEngine(sender, delay);
 
         var hotkey = new StartStopHotkey();
+        var tray = new TrayService();
+        var autostart = new WindowsAutostart(Environment.ProcessPath ?? "");
         var settings = new SettingsViewModel(
-            new JsonSettingsStore(settingsPath), hotkey, new ThemeService());
+            new JsonSettingsStore(settingsPath), hotkey, new ThemeService(), tray, autostart);
         settings.ApplyTheme();
 
         var pointPicker = new PointPicker();
@@ -44,6 +49,23 @@ public partial class App : Application
             settings.RegisterHotkey();
         };
         window.Closing += (_, _) => settings.SaveTabs(click.ToPreferences(), sequence.ToPreferences());
-        window.Show();
+
+        tray.Attach(window);
+        tray.Restoring += () => sequence.StopRecording(dropLastInput: true);
+        settings.ApplyTray();
+
+        if (startedByWindows && settings.MinimizeToTray)
+        {
+            new WindowInteropHelper(window).EnsureHandle();
+        }
+        else
+        {
+            if (startedByWindows)
+            {
+                window.WindowState = WindowState.Minimized;
+            }
+
+            window.Show();
+        }
     }
 }

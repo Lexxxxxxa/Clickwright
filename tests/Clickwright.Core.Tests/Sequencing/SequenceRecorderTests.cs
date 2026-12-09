@@ -70,6 +70,20 @@ public sealed class SequenceRecorderTests
         Assert.Equal(3, recorder.Steps.Count);
     }
 
+    [Fact]
+    public void Drops_the_last_input_with_its_pause()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        recorder.Add(Left, null);
+        time.Advance(500);
+        recorder.Add(Left, null);
+        recorder.DropLast();
+
+        Assert.Single(recorder.Steps);
+    }
+
     private sealed class ManualTime : TimeProvider
     {
         private long _ticks;

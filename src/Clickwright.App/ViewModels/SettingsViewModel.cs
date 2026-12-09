@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Security;
 using System.Windows.Input;
 using Clickwright.App.Controls;
 using Clickwright.App.Services;
@@ -8,8 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Clickwright.App.ViewModels;
 
-public partial class SettingsViewModel(
-    ISettingsStore store, IStartStopHotkey hotkey, IThemeService themes) : ObservableObject
+public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey hotkey, IThemeService themes, ITrayService tray, IAutostart autostart) : ObservableObject
 {
     private AppSettings _settings = store.Load();
 
@@ -18,6 +18,12 @@ public partial class SettingsViewModel(
         new(AppTheme.Midnight, "Midnight"),
         new(AppTheme.Navy, "Navy"),
         new(AppTheme.Black, "Black")
+    ];
+
+    public IReadOnlyList<Option<bool>> OnOffOptions { get; } =
+    [
+        new(false, "Off"),
+        new(true, "On")
     ];
 
     [ObservableProperty]
@@ -37,6 +43,18 @@ public partial class SettingsViewModel(
         set => ChangeTheme(value);
     }
 
+    public bool MinimizeToTray
+    {
+        get => _settings.MinimizeToTray;
+        set => ChangeMinimizeToTray(value);
+    }
+
+    public bool StartWithWindows
+    {
+        get => ReadAutostart();
+        set => ChangeStartWithWindows(value);
+    }
+
     public ClickPreferences ClickPreferences => _settings.Click;
 
     public SequencePreferences SequencePreferences => _settings.Sequence;
@@ -48,6 +66,8 @@ public partial class SettingsViewModel(
     }
 
     public void ApplyTheme() => themes.Apply(Theme);
+
+    public void ApplyTray() => tray.SetEnabled(MinimizeToTray);
 
     public void RegisterHotkey() =>
         ErrorMessage = hotkey.TryRegister(StartStopKey) ? "" : Taken(StartStopKey);
@@ -63,6 +83,49 @@ public partial class SettingsViewModel(
         themes.Apply(theme);
         OnPropertyChanged(nameof(Theme));
         Save();
+    }
+
+    private void ChangeMinimizeToTray(bool value)
+    {
+        if (value == MinimizeToTray)
+        {
+            return;
+        }
+
+        _settings = _settings with { MinimizeToTray = value };
+        tray.SetEnabled(value);
+        OnPropertyChanged(nameof(MinimizeToTray));
+        Save();
+    }
+
+    private bool ReadAutostart()
+    {
+        try
+        {
+            return autostart.IsEnabled;
+        }
+        catch (Exception exception)
+            when (exception is IOException or UnauthorizedAccessException or SecurityException)
+        {
+            return false;
+        }
+    }
+
+    private void ChangeStartWithWindows(bool value)
+    {
+        try
+        {
+            autostart.SetEnabled(value);
+            ErrorMessage = "";
+        }
+        catch (Exception exception)
+            when (exception is IOException or UnauthorizedAccessException or SecurityException)
+        {
+            ErrorMessage = $"Could not change autostart: {exception.Message}";
+        }
+
+        SynchronizationContext.Current?.Post(
+            _ => OnPropertyChanged(nameof(StartWithWindows)), null);
     }
 
     private void ChangeStartStopKey(KeyAction key)

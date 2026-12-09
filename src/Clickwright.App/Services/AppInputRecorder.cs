@@ -23,6 +23,7 @@ public sealed class AppInputRecorder(WindowsInputRecorder recorder) : IInputReco
 
         var window = Application.Current.MainWindow;
         window.Title = "Clickwright";
+        window.Show();
         window.WindowState = WindowState.Normal;
         window.Activate();
     }

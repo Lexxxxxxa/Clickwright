@@ -8,6 +8,7 @@ public sealed class SequenceRecorder(TimeProvider time, int maxSteps)
 
     private readonly List<SequenceStep> _steps = [];
     private long? _lastTimestamp;
+    private int _countBeforeLast;
 
     public IReadOnlyList<SequenceStep> Steps => _steps;
 
@@ -20,6 +21,7 @@ public sealed class SequenceRecorder(TimeProvider time, int maxSteps)
             return;
         }
 
+        _countBeforeLast = _steps.Count;
         var now = time.GetTimestamp();
 
         if (_lastTimestamp != null && _steps.Count + 2 <= maxSteps)
@@ -40,4 +42,6 @@ public sealed class SequenceRecorder(TimeProvider time, int maxSteps)
         _steps.Add(new ActionStep(action, position));
         _lastTimestamp = now;
     }
+
+    public void DropLast() => _steps.RemoveRange(_countBeforeLast, _steps.Count - _countBeforeLast);
 }
