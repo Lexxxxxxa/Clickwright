@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using Clickwright.App.Localization;
 using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Clicking;
@@ -14,38 +15,38 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 {
     public IReadOnlyList<Option<InputKind>> InputKinds { get; } =
     [
-        new(InputKind.Mouse, "Mouse"),
-        new(InputKind.Keyboard, "Keyboard")
+        new(InputKind.Mouse, "Input.Mouse"),
+        new(InputKind.Keyboard, "Input.Keyboard")
     ];
 
     public IReadOnlyList<Option<InputAction>> MouseActions { get; } =
     [
-        new(new MouseButtonAction(MouseButton.Left), "Left"),
-        new(new MouseButtonAction(MouseButton.Right), "Right"),
-        new(new MouseButtonAction(MouseButton.Middle), "Middle"),
-        new(new MouseButtonAction(MouseButton.Back), "Back"),
-        new(new MouseButtonAction(MouseButton.Forward), "Forward"),
-        new(new MouseWheelAction(WheelDirection.Up), "Wheel up"),
-        new(new MouseWheelAction(WheelDirection.Down), "Wheel down")
+        new(new MouseButtonAction(MouseButton.Left), "Button.Left"),
+        new(new MouseButtonAction(MouseButton.Right), "Button.Right"),
+        new(new MouseButtonAction(MouseButton.Middle), "Button.Middle"),
+        new(new MouseButtonAction(MouseButton.Back), "Button.Back"),
+        new(new MouseButtonAction(MouseButton.Forward), "Button.Forward"),
+        new(new MouseWheelAction(WheelDirection.Up), "Button.WheelUp"),
+        new(new MouseWheelAction(WheelDirection.Down), "Button.WheelDown")
     ];
 
     public IReadOnlyList<Option<ClickMode>> Modes { get; } =
     [
-        new(ClickMode.Single, "Single"),
-        new(ClickMode.Double, "Double"),
-        new(ClickMode.Hold, "Hold")
+        new(ClickMode.Single, "Mode.Single"),
+        new(ClickMode.Double, "Mode.Double"),
+        new(ClickMode.Hold, "Mode.Hold")
     ];
 
     public IReadOnlyList<Option<bool>> RepeatOptions { get; } =
     [
-        new(false, "Number of times"),
-        new(true, "Until stopped")
+        new(false, "Repeat.Times"),
+        new(true, "Repeat.Forever")
     ];
 
     public IReadOnlyList<Option<bool>> PositionOptions { get; } =
     [
-        new(false, "Current cursor"),
-        new(true, "Fixed point")
+        new(false, "Position.Cursor"),
+        new(true, "Position.Fixed")
     ];
 
     [ObservableProperty]
@@ -100,8 +101,9 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 
     public bool CanEditRepeatCount => IsRepeating && !UntilStopped;
 
-    public bool TryCreateSettings(
-        [NotNullWhen(true)] out ClickSettings? settings, out string error)
+    public void RefreshLanguage() => OptionList.RefreshAll(InputKinds, MouseActions, Modes, RepeatOptions, PositionOptions);
+
+    public bool TryCreateSettings([NotNullWhen(true)] out ClickSettings? settings, out string error)
     {
         settings = null;
 
@@ -109,13 +111,13 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 
         if (action is null)
         {
-            error = "Choose a key first.";
+            error = Loc.Get("Err.ChooseKey");
             return false;
         }
 
         if (Mode == ClickMode.Hold && action is MouseWheelAction)
         {
-            error = "The wheel cannot be held. Choose Single or Double.";
+            error = Loc.Get("Err.WheelHold");
             return false;
         }
 
@@ -125,7 +127,7 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 
         if (IsRepeating && !TryReadInterval(out duration))
         {
-            error = "Interval: hours 0–999, min and sec 0–59, ms 0–999, at least 1 ms in total.";
+            error = Loc.Get("Err.Interval");
             return false;
         }
 
@@ -133,7 +135,7 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         {
             if (!TryRead(RepeatText, ClickSettings.MaxRepeat, out var count) || count < 1)
             {
-                error = "Repeat must be a whole number from 1 to 1,000,000.";
+                error = Loc.Get("Err.Repeat");
                 return false;
             }
 
@@ -144,7 +146,7 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         {
             if (!TryReadCoordinate(XText, out var x) || !TryReadCoordinate(YText, out var y))
             {
-                error = "X and Y must be whole numbers.";
+                error = Loc.Get("Err.Coordinates");
                 return false;
             }
 
@@ -163,7 +165,7 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         SecondsText = SecondsText,
         MillisecondsText = MillisecondsText,
         UseKeyboard = IsKeyboard,
-        MouseAction = MouseActions.First(option => option.Value == MouseAction).Label,
+        MouseAction = ActionId(MouseAction),
         Key = Key,
         Mode = Mode,
         UntilStopped = UntilStopped,
@@ -181,7 +183,7 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         MillisecondsText = preferences.MillisecondsText;
         Kind = preferences.UseKeyboard ? InputKind.Keyboard : InputKind.Mouse;
         MouseAction = MouseActions
-            .FirstOrDefault(option => option.Label == preferences.MouseAction)?.Value ?? MouseAction;
+            .FirstOrDefault(option => ActionId(option.Value) == preferences.MouseAction)?.Value ?? MouseAction;
         Key = preferences.Key;
         Mode = Enum.IsDefined(preferences.Mode) ? preferences.Mode : ClickMode.Single;
         UntilStopped = preferences.UntilStopped;
@@ -199,6 +201,21 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
             XText = point.X.ToString(CultureInfo.InvariantCulture);
             YText = point.Y.ToString(CultureInfo.InvariantCulture);
         }
+    }
+
+    private static string ActionId(InputAction action)
+    {
+        if (action is MouseButtonAction mouse)
+        {
+            return mouse.Button.ToString();
+        }
+
+        if (action is MouseWheelAction { Direction: WheelDirection.Up })
+        {
+            return "Wheel up";
+        }
+
+        return "Wheel down";
     }
 
     private bool TryReadInterval(out TimeSpan duration)

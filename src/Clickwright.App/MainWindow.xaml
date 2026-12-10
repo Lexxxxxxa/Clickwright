@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:Clickwright.App.Controls"
-        Title="Clickwright" Width="460" Height="780" ResizeMode="CanMinimize"
+        Title="Clickwright" Width="460" Height="800" ResizeMode="CanMinimize"
         Background="{DynamicResource BackgroundBrush}" FontFamily="Segoe UI"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
@@ -33,61 +33,65 @@
         </StackPanel>
 
         <TabControl SelectedIndex="{Binding SelectedTab}">
-            <TabItem Header="Click">
+            <TabItem Header="{DynamicResource Tab.Click}">
                 <StackPanel IsEnabled="{Binding IsIdle}">
                     <StackPanel DataContext="{Binding Click}">
 
-                        <TextBlock Text="Interval" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Click.Interval}" Style="{StaticResource Label}"/>
                         <UniformGrid Columns="4" IsEnabled="{Binding IsRepeating}">
                             <StackPanel>
                                 <TextBox Text="{Binding HoursText, UpdateSourceTrigger=PropertyChanged}"
                                          Style="{StaticResource IntervalBox}" MaxLength="3"
-                                         AutomationProperties.Name="Hours"/>
-                                <TextBlock Text="hours" Foreground="{DynamicResource MutedBrush}"/>
+                                         AutomationProperties.Name="{DynamicResource Unit.Hours}"/>
+                                <TextBlock Text="{DynamicResource Unit.Hours}"
+                                           Foreground="{DynamicResource MutedBrush}"/>
                             </StackPanel>
                             <StackPanel>
                                 <TextBox Text="{Binding MinutesText, UpdateSourceTrigger=PropertyChanged}"
                                          Style="{StaticResource IntervalBox}" MaxLength="2"
-                                         AutomationProperties.Name="Minutes"/>
-                                <TextBlock Text="min" Foreground="{DynamicResource MutedBrush}"/>
+                                         AutomationProperties.Name="{DynamicResource Unit.Minutes}"/>
+                                <TextBlock Text="{DynamicResource Unit.Minutes}"
+                                           Foreground="{DynamicResource MutedBrush}"/>
                             </StackPanel>
                             <StackPanel>
                                 <TextBox Text="{Binding SecondsText, UpdateSourceTrigger=PropertyChanged}"
                                          Style="{StaticResource IntervalBox}" MaxLength="2"
-                                         AutomationProperties.Name="Seconds"/>
-                                <TextBlock Text="sec" Foreground="{DynamicResource MutedBrush}"/>
+                                         AutomationProperties.Name="{DynamicResource Unit.Seconds}"/>
+                                <TextBlock Text="{DynamicResource Unit.Seconds}"
+                                           Foreground="{DynamicResource MutedBrush}"/>
                             </StackPanel>
                             <StackPanel>
                                 <TextBox Text="{Binding MillisecondsText, UpdateSourceTrigger=PropertyChanged}"
                                          Style="{StaticResource IntervalBox}" MaxLength="3"
-                                         AutomationProperties.Name="Milliseconds"/>
-                                <TextBlock Text="ms" Foreground="{DynamicResource MutedBrush}"/>
+                                         AutomationProperties.Name="{DynamicResource Unit.Milliseconds}"/>
+                                <TextBlock Text="{DynamicResource Unit.Milliseconds}"
+                                           Foreground="{DynamicResource MutedBrush}"/>
                             </StackPanel>
                         </UniformGrid>
 
-                        <TextBlock Text="Input" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Click.Input}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding InputKinds}"
                                  SelectedValue="{Binding Kind}"
-                                 AutomationProperties.Name="Input"/>
+                                 AutomationProperties.Name="{DynamicResource Click.Input}"/>
 
                         <ListBox Style="{StaticResource Segmented}" Margin="0,6,0,0"
                                  ItemsSource="{Binding MouseActions}"
                                  SelectedValue="{Binding MouseAction}"
                                  Visibility="{Binding IsMouse, Converter={StaticResource Visible}}"
-                                 AutomationProperties.Name="Mouse button"/>
+                                 AutomationProperties.Name="{DynamicResource Click.MouseButton}"/>
 
                         <controls:KeyCaptureBox Margin="0,6,0,0"
                                  Shortcut="{Binding Key}"
                                  Visibility="{Binding IsKeyboard, Converter={StaticResource Visible}}"
-                                 AutomationProperties.Name="Key or combination"/>
+                                 AutomationProperties.Name="{DynamicResource Click.KeyOrCombo}"/>
 
                         <StackPanel Visibility="{Binding IsMouse, Converter={StaticResource Visible}}">
-                            <TextBlock Text="Position" Style="{StaticResource Label}"/>
+                            <TextBlock Text="{DynamicResource Click.Position}" Style="{StaticResource Label}"/>
                             <ListBox Style="{StaticResource Segmented}"
                                      ItemsSource="{Binding PositionOptions}"
                                      SelectedValue="{Binding UseFixedPoint}"
-                                     AutomationProperties.Name="Position"/>
+                                     AutomationProperties.Name="{DynamicResource Click.Position}"/>
                             <StackPanel Orientation="Horizontal"
                                         Visibility="{Binding UseFixedPoint, Converter={StaticResource Visible}}">
                                 <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,6,0"/>
@@ -98,49 +102,50 @@
                                 <TextBox Text="{Binding YText, UpdateSourceTrigger=PropertyChanged}"
                                          Width="70" VerticalAlignment="Center" Margin="0,0,12,0"
                                          AutomationProperties.Name="Y"/>
-                                <Button Content="Pick on screen" Command="{Binding PickPointCommand}"
+                                <Button Content="{DynamicResource Click.PickOnScreen}"
+                                        Command="{Binding PickPointCommand}"
                                         Style="{StaticResource SecondaryButton}"/>
                             </StackPanel>
                         </StackPanel>
 
-                        <TextBlock Text="Click type" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Click.ClickType}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding Modes}"
                                  SelectedValue="{Binding Mode}"
-                                 AutomationProperties.Name="Click type"/>
+                                 AutomationProperties.Name="{DynamicResource Click.ClickType}"/>
 
-                        <TextBlock Text="Repeat" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Click.Repeat}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding RepeatOptions}"
                                  SelectedValue="{Binding UntilStopped}"
                                  IsEnabled="{Binding IsRepeating}"
-                                 AutomationProperties.Name="Repeat"/>
+                                 AutomationProperties.Name="{DynamicResource Click.Repeat}"/>
                         <TextBox Text="{Binding RepeatText, UpdateSourceTrigger=PropertyChanged}"
                                  IsEnabled="{Binding CanEditRepeatCount}" MaxLength="7"
-                                 AutomationProperties.Name="Number of times"/>
+                                 AutomationProperties.Name="{DynamicResource Repeat.Times}"/>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="Sequence">
+            <TabItem Header="{DynamicResource Tab.Sequence}">
                 <StackPanel IsEnabled="{Binding IsIdle}">
                     <StackPanel DataContext="{Binding Sequence}">
 
-                        <TextBlock Text="New step" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Seq.NewStep}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding Kinds}"
                                  SelectedValue="{Binding Kind}"
-                                 AutomationProperties.Name="Step type"/>
+                                 AutomationProperties.Name="{DynamicResource Seq.StepType}"/>
 
                         <StackPanel Visibility="{Binding IsClick, Converter={StaticResource Visible}}">
                             <ListBox Style="{StaticResource Segmented}"
                                      ItemsSource="{Binding Buttons}"
                                      SelectedValue="{Binding Button}"
-                                     AutomationProperties.Name="Mouse button"/>
+                                     AutomationProperties.Name="{DynamicResource Click.MouseButton}"/>
                             <ListBox Style="{StaticResource Segmented}"
                                      ItemsSource="{Binding PositionOptions}"
                                      SelectedValue="{Binding UseFixedPoint}"
-                                     AutomationProperties.Name="Position"/>
+                                     AutomationProperties.Name="{DynamicResource Click.Position}"/>
                             <StackPanel Orientation="Horizontal"
                                         Visibility="{Binding UseFixedPoint, Converter={StaticResource Visible}}">
                                 <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,6,0"/>
@@ -151,39 +156,40 @@
                                 <TextBox Text="{Binding YText, UpdateSourceTrigger=PropertyChanged}"
                                          Width="70" VerticalAlignment="Center" Margin="0,0,12,0"
                                          AutomationProperties.Name="Y"/>
-                                <Button Content="Pick on screen" Command="{Binding PickPointCommand}"
+                                <Button Content="{DynamicResource Click.PickOnScreen}"
+                                        Command="{Binding PickPointCommand}"
                                         Style="{StaticResource SecondaryButton}"/>
                             </StackPanel>
                         </StackPanel>
 
                         <controls:KeyCaptureBox Shortcut="{Binding Key}"
                                  Visibility="{Binding IsKey, Converter={StaticResource Visible}}"
-                                 AutomationProperties.Name="Key or combination"/>
+                                 AutomationProperties.Name="{DynamicResource Click.KeyOrCombo}"/>
 
                         <StackPanel Orientation="Horizontal"
                                     Visibility="{Binding IsPause, Converter={StaticResource Visible}}">
                             <TextBox Text="{Binding PauseText, UpdateSourceTrigger=PropertyChanged}"
                                      Width="100" MaxLength="7" VerticalAlignment="Center"
-                                     AutomationProperties.Name="Pause in milliseconds"/>
-                            <TextBlock Text="ms" Margin="8,0,0,0" VerticalAlignment="Center"
+                                     AutomationProperties.Name="{DynamicResource Seq.PauseMs}"/>
+                            <TextBlock Text="{DynamicResource Unit.Milliseconds}" Margin="8,0,0,0"
+                                       VerticalAlignment="Center"
                                        Foreground="{DynamicResource MutedBrush}"/>
                         </StackPanel>
 
-                        <Button Content="Add step" Command="{Binding AddStepCommand}" Margin="0,10,0,0"
-                                HorizontalAlignment="Left" Style="{StaticResource SecondaryButton}"
-                                Padding="16,6"/>
-                        <TextBlock Text="{Binding FormError}" TextWrapping="Wrap" Margin="0,6,0,0"
-                                   Foreground="{DynamicResource RunningBrush}"/>
-
+                        <Button Content="{DynamicResource Seq.AddStep}" Command="{Binding AddStepCommand}"
+                                Margin="0,10,0,0" HorizontalAlignment="Left"
+                                Style="{StaticResource SecondaryButton}" Padding="16,6"/>
                         <Button Content="{Binding RecordButtonText}"
                                 Command="{Binding ToggleRecordingCommand}"
                                 HorizontalAlignment="Left" Margin="0,6,0,0"
                                 Style="{StaticResource SecondaryButton}" Padding="16,6"/>
+                        <TextBlock Text="{Binding FormError}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Foreground="{DynamicResource RunningBrush}"/>
 
-                        <TextBlock Text="Steps" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Seq.Steps}" Style="{StaticResource Label}"/>
                         <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto">
                             <ItemsControl ItemsSource="{Binding Steps}"
-                                          AutomationProperties.Name="Steps">
+                                          AutomationProperties.Name="{DynamicResource Seq.Steps}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Background="{DynamicResource PanelBrush}"
@@ -191,7 +197,8 @@
                                                 BorderThickness="1" CornerRadius="6"
                                                 Padding="10,4" Margin="0,0,0,4">
                                             <DockPanel>
-                                                <Button DockPanel.Dock="Right" Content="Remove"
+                                                <Button DockPanel.Dock="Right"
+                                                        Content="{DynamicResource Seq.Remove}"
                                                         Style="{StaticResource SmallButton}"
                                                         Command="{Binding DataContext.RemoveStepCommand,
                                                                   RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -205,42 +212,48 @@
                             </ItemsControl>
                         </ScrollViewer>
 
-                        <TextBlock Text="Repeat" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Click.Repeat}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding RepeatOptions}"
                                  SelectedValue="{Binding UntilStopped}"
-                                 AutomationProperties.Name="Repeat"/>
+                                 AutomationProperties.Name="{DynamicResource Click.Repeat}"/>
                         <TextBox Text="{Binding RepeatText, UpdateSourceTrigger=PropertyChanged}"
                                  IsEnabled="{Binding CanEditRepeatCount}"
-                                 MaxLength="7" AutomationProperties.Name="Number of times"/>
+                                 MaxLength="7" AutomationProperties.Name="{DynamicResource Repeat.Times}"/>
                     </StackPanel>
                 </StackPanel>
             </TabItem>
 
-            <TabItem Header="Settings">
+            <TabItem Header="{DynamicResource Tab.Settings}">
                 <StackPanel IsEnabled="{Binding IsIdle}">
                     <StackPanel DataContext="{Binding Settings}">
-                        <TextBlock Text="Theme" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Settings.Theme}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding Themes}"
                                  SelectedValue="{Binding Theme}"
-                                 AutomationProperties.Name="Theme"/>
+                                 AutomationProperties.Name="{DynamicResource Settings.Theme}"/>
 
-                        <TextBlock Text="Start / stop key" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Settings.Language}" Style="{StaticResource Label}"/>
+                        <ListBox Style="{StaticResource Segmented}"
+                                 ItemsSource="{Binding Languages}"
+                                 SelectedValue="{Binding Language}"
+                                 AutomationProperties.Name="{DynamicResource Settings.Language}"/>
+
+                        <TextBlock Text="{DynamicResource Settings.StartStopKey}" Style="{StaticResource Label}"/>
                         <controls:KeyCaptureBox Shortcut="{Binding StartStopKey}"
-                                 AutomationProperties.Name="Start or stop key"/>
+                                 AutomationProperties.Name="{DynamicResource Settings.StartStopKey}"/>
 
-                        <TextBlock Text="Minimize to tray" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Settings.Tray}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding OnOffOptions}"
                                  SelectedValue="{Binding MinimizeToTray}"
-                                 AutomationProperties.Name="Minimize to tray"/>
+                                 AutomationProperties.Name="{DynamicResource Settings.Tray}"/>
 
-                        <TextBlock Text="Start with Windows" Style="{StaticResource Label}"/>
+                        <TextBlock Text="{DynamicResource Settings.Autostart}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
                                  ItemsSource="{Binding OnOffOptions}"
                                  SelectedValue="{Binding StartWithWindows}"
-                                 AutomationProperties.Name="Start with Windows"/>
+                                 AutomationProperties.Name="{DynamicResource Settings.Autostart}"/>
                     </StackPanel>
                 </StackPanel>
             </TabItem>

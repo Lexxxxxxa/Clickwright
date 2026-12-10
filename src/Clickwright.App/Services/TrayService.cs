@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Clickwright.App.Localization;
+using System.ComponentModel;
 using System.Windows;
 using Forms = System.Windows.Forms;
 
@@ -7,6 +8,8 @@ namespace Clickwright.App.Services;
 public sealed class TrayService : ITrayService
 {
     private readonly Forms.NotifyIcon _icon = new();
+    private Forms.ToolStripItem? _openItem;
+    private Forms.ToolStripItem? _exitItem;
     private Window? _window;
     private bool _enabled;
     private bool _exiting;
@@ -27,9 +30,10 @@ public sealed class TrayService : ITrayService
         };
 
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Open", null, (_, _) => Restore());
-        menu.Items.Add("Exit", null, (_, _) => Exit());
+        _openItem = menu.Items.Add(Loc.Get("Tray.Open"), null, (_, _) => Restore());
+        _exitItem = menu.Items.Add(Loc.Get("Tray.Exit"), null, (_, _) => Exit());
         _icon.ContextMenuStrip = menu;
+        Loc.Changed += UpdateMenuTexts;
 
         window.StateChanged += OnStateChanged;
         window.Closing += OnClosing;
@@ -42,6 +46,12 @@ public sealed class TrayService : ITrayService
     {
         _enabled = enabled;
         _icon.Visible = enabled;
+    }
+
+    private void UpdateMenuTexts()
+    {
+        _openItem?.Text = Loc.Get("Tray.Open");
+        _exitItem?.Text = Loc.Get("Tray.Exit");
     }
 
     private void OnStateChanged(object? sender, EventArgs e)

@@ -1,4 +1,6 @@
 ﻿using Clickwright.Core.Actions;
+using System.Globalization;
+using System.Text.Json.Serialization;
 
 namespace Clickwright.Core.Settings;
 
@@ -11,6 +13,12 @@ public sealed record AppSettings
     public AppTheme Theme { get; init; } = AppTheme.Midnight;
 
     public bool MinimizeToTray { get; init; }
+
+    public AppLanguage? Language { get; init; }
+
+    [JsonIgnore]
+    public AppLanguage EffectiveLanguage =>
+        Language ?? LanguageDetector.FromCulture(CultureInfo.CurrentUICulture);
 
     public ClickPreferences Click { get; init; } = new();
 

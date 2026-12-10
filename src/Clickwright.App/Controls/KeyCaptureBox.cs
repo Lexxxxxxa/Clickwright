@@ -1,13 +1,14 @@
-﻿using System.Windows;
+﻿using Clickwright.App.Localization;
+using Clickwright.Core.Actions;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using Clickwright.Core.Actions;
 
 namespace Clickwright.App.Controls;
 
 public sealed class KeyCaptureBox : TextBox
 {
-    private const string Placeholder = "Click here, then press a key";
+    private static string Placeholder => Loc.Get("Key.Placeholder");
 
     public static readonly DependencyProperty ShortcutProperty = DependencyProperty.Register(
         nameof(Shortcut),
@@ -21,6 +22,7 @@ public sealed class KeyCaptureBox : TextBox
         IsReadOnly = true;
         Text = Placeholder;
         InputMethod.SetIsInputMethodEnabled(this, false);
+        Loc.Changed += ShowShortcut;
     }
 
     public KeyAction? Shortcut
@@ -64,6 +66,9 @@ public sealed class KeyCaptureBox : TextBox
     private static void OnShortcutChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) =>
         ((KeyCaptureBox)d).Text =
             e.NewValue is KeyAction action ? KeyText.Describe(action) : Placeholder;
+
+    private void ShowShortcut() =>
+        Text = Shortcut is { } action ? KeyText.Describe(action) : Placeholder;
 
     private static KeyModifiers CurrentModifiers()
     {
