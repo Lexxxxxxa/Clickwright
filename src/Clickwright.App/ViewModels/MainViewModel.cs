@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Clickwright.App.Localization;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
 using Clickwright.Core.Sequencing;
@@ -28,6 +29,7 @@ public partial class MainViewModel : ObservableObject
         Sequence = sequence;
         Settings = settings;
         Settings.PropertyChanged += OnSettingsChanged;
+        Loc.Changed += RefreshLanguage;
     }
 
     public ClickViewModel Click { get; }
@@ -50,7 +52,7 @@ public partial class MainViewModel : ObservableObject
     public bool IsIdle => !IsRunning;
 
     public string ButtonText =>
-        $"{(IsRunning ? "Stop" : "Start")} clicking ({Settings.StartStopKeyName})";
+        Loc.Format(IsRunning ? "Main.Stop" : "Main.Start", Settings.StartStopKeyName);
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task ToggleAsync()
@@ -63,7 +65,7 @@ public partial class MainViewModel : ObservableObject
 
         if (Sequence.IsRecording)
         {
-            ErrorMessage = "Stop recording first.";
+            ErrorMessage = Loc.Get("Err.StopRecordingFirst");
             return;
         }
 
@@ -88,7 +90,7 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Win32Exception exception)
         {
-            ErrorMessage = $"Windows rejected the input: {exception.Message}";
+            ErrorMessage = Loc.Format("Err.WindowsRejected", exception.Message);
         }
         finally
         {
@@ -135,7 +137,16 @@ public partial class MainViewModel : ObservableObject
         action is KeyAction key && key == Settings.StartStopKey;
 
     private string StartStopKeyError() =>
-        $"{Settings.StartStopKeyName} starts and stops clicking. Choose another key.";
+        Loc.Format("Err.StartStopKey", Settings.StartStopKeyName);
+
+    private void RefreshLanguage()
+    {
+        Click.RefreshLanguage();
+        Sequence.RefreshLanguage();
+        Settings.RefreshLanguage();
+        ErrorMessage = "";
+        OnPropertyChanged(nameof(ButtonText));
+    }
 
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {

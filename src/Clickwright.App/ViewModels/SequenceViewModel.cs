@@ -1,4 +1,5 @@
 ﻿using Clickwright.App.Controls;
+using Clickwright.App.Localization;
 using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
@@ -22,30 +23,30 @@ public partial class SequenceViewModel(
 
     public IReadOnlyList<Option<StepKind>> Kinds { get; } =
     [
-        new(StepKind.Click, "Click"),
-        new(StepKind.Key, "Key"),
-        new(StepKind.Pause, "Pause")
+        new(StepKind.Click, "Kind.Click"),
+        new(StepKind.Key, "Kind.Key"),
+        new(StepKind.Pause, "Kind.Pause")
     ];
 
     public IReadOnlyList<Option<MouseButton>> Buttons { get; } =
     [
-        new(MouseButton.Left, "Left"),
-        new(MouseButton.Right, "Right"),
-        new(MouseButton.Middle, "Middle"),
-        new(MouseButton.Back, "Back"),
-        new(MouseButton.Forward, "Forward")
+        new(MouseButton.Left, "Button.Left"),
+        new(MouseButton.Right, "Button.Right"),
+        new(MouseButton.Middle, "Button.Middle"),
+        new(MouseButton.Back, "Button.Back"),
+        new(MouseButton.Forward, "Button.Forward")
     ];
 
     public IReadOnlyList<Option<bool>> PositionOptions { get; } =
     [
-        new(false, "Current cursor"),
-        new(true, "Fixed point")
+        new(false, "Position.Cursor"),
+        new(true, "Position.Fixed")
     ];
 
     public IReadOnlyList<Option<bool>> RepeatOptions { get; } =
     [
-        new(false, "Number of times"),
-        new(true, "Until stopped")
+        new(false, "Repeat.Times"),
+        new(true, "Repeat.Forever")
     ];
 
     public ObservableCollection<StepItem> Steps { get; } = [];
@@ -95,6 +96,10 @@ public partial class SequenceViewModel(
 
     public bool CanEditRepeatCount => !UntilStopped;
 
+    public string RecordButtonText => Loc.Get(IsRecording ? "Seq.StopRecord" : "Seq.Record");
+
+    partial void OnIsRecordingChanged(bool value) => OnPropertyChanged(nameof(RecordButtonText));
+
     public bool TryCreateSettings(
         [NotNullWhen(true)] out SequenceSettings? settings, out string error)
     {
@@ -102,7 +107,7 @@ public partial class SequenceViewModel(
 
         if (Steps.Count == 0)
         {
-            error = "Add at least one step first.";
+            error = Loc.Get("Err.NoSteps");
             return false;
         }
 
@@ -113,7 +118,7 @@ public partial class SequenceViewModel(
             if (!int.TryParse(RepeatText, NumberStyles.None, CultureInfo.InvariantCulture, out var count)
                 || count < 1 || count > ClickSettings.MaxRepeat)
             {
-                error = "Repeat must be a whole number from 1 to 1,000,000.";
+                error = Loc.Get("Err.Repeat");
                 return false;
             }
 
@@ -184,9 +189,51 @@ public partial class SequenceViewModel(
         RepeatText = preferences.RepeatText;
     }
 
-    public string RecordButtonText => IsRecording ? "Stop recording (F8)" : "Record steps";
+    public void StopRecording(bool dropLastInput = false)
+    {
+        var recorder = _recorder;
+        _recorder = null;
 
-    partial void OnIsRecordingChanged(bool value) => OnPropertyChanged(nameof(RecordButtonText));
+        if (recorder == null)
+        {
+            return;
+        }
+
+        inputRecorder.Stop();
+        IsRecording = false;
+
+        if (dropLastInput)
+        {
+            recorder.DropLast();
+        }
+
+        foreach (var step in recorder.Steps)
+        {
+            var item = MakeItem(step);
+
+            if (item != null)
+            {
+                Steps.Add(item);
+            }
+        }
+    }
+
+    public void RefreshLanguage()
+    {
+        OptionList.RefreshAll(Kinds, Buttons, PositionOptions, RepeatOptions);
+        OnPropertyChanged(nameof(RecordButtonText));
+        FormError = "";
+
+        for (var i = 0; i < Steps.Count; i++)
+        {
+            var item = MakeItem(Steps[i].Step);
+
+            if (item != null)
+            {
+                Steps[i] = item;
+            }
+        }
+    }
 
     [RelayCommand]
     private void ToggleRecording()
@@ -201,7 +248,7 @@ public partial class SequenceViewModel(
 
         if (freePlaces < 1)
         {
-            FormError = $"A sequence can have up to {SequenceSettings.MaxSteps} steps.";
+            FormError = Loc.Format("Err.TooManySteps", SequenceSettings.MaxSteps);
             return;
         }
 
@@ -214,7 +261,7 @@ public partial class SequenceViewModel(
         catch (Win32Exception exception)
         {
             _recorder = null;
-            FormError = $"Could not start recording: {exception.Message}";
+            FormError = Loc.Format("Err.RecordStart", exception.Message);
             return;
         }
 
@@ -237,35 +284,12 @@ public partial class SequenceViewModel(
         }
     }
 
-    public void StopRecording(bool dropLastInput = false)
-    {
-        var recorder = _recorder;
-        _recorder = null;
-
-        if (recorder == null) return;
-
-        inputRecorder.Stop();
-        IsRecording = false;
-
-        if (dropLastInput) recorder.DropLast();
-
-        foreach (var step in recorder.Steps)
-        {
-            var item = MakeItem(step);
-
-            if (item != null)
-            {
-                Steps.Add(item);
-            }
-        }
-    }
-
     [RelayCommand]
     private void AddStep()
     {
         if (Steps.Count >= SequenceSettings.MaxSteps)
         {
-            FormError = $"A sequence can have up to {SequenceSettings.MaxSteps} steps.";
+            FormError = Loc.Format("Err.TooManySteps", SequenceSettings.MaxSteps);
             return;
         }
 
@@ -317,7 +341,7 @@ public partial class SequenceViewModel(
             if (!int.TryParse(XText, styles, CultureInfo.InvariantCulture, out var x) ||
                 !int.TryParse(YText, styles, CultureInfo.InvariantCulture, out var y))
             {
-                FormError = "X and Y must be whole numbers.";
+                FormError = Loc.Get("Err.Coordinates");
                 return null;
             }
 
@@ -331,7 +355,7 @@ public partial class SequenceViewModel(
     {
         if (Key == null)
         {
-            FormError = "Choose a key first.";
+            FormError = Loc.Get("Err.ChooseKey");
             return null;
         }
 
@@ -346,7 +370,7 @@ public partial class SequenceViewModel(
             milliseconds < 1 ||
             milliseconds > maxMilliseconds)
         {
-            FormError = $"Pause must be a whole number of ms from 1 to {maxMilliseconds:N0}";
+            FormError = Loc.Format("Err.Pause", maxMilliseconds);
             return null;
         }
 
@@ -408,7 +432,7 @@ public partial class SequenceViewModel(
     private StepItem MakeClickItem(MouseButton button, ScreenPoint? position)
     {
         var buttonName = Buttons.First(option => option.Value == button).Label;
-        var placeName = "the cursor";
+        var placeName = Loc.Get("Step.Cursor");
 
         if (position != null)
         {
@@ -416,12 +440,12 @@ public partial class SequenceViewModel(
         }
 
         var step = new ActionStep(new MouseButtonAction(button), position);
-        return new StepItem(step, $"{buttonName} click at {placeName}");
+        return new StepItem(step, Loc.Format("Step.ClickAt", buttonName, placeName));
     }
 
     private static StepItem MakeKeyItem(KeyAction key) =>
-        new(new ActionStep(key), $"Press {KeyText.Describe(key)}");
+        new(new ActionStep(key), Loc.Format("Step.Press", KeyText.Describe(key)));
 
     private static StepItem MakePauseItem(int milliseconds) =>
-        new(new PauseStep(TimeSpan.FromMilliseconds(milliseconds)), $"Wait {milliseconds} ms");
+        new(new PauseStep(TimeSpan.FromMilliseconds(milliseconds)), Loc.Format("Step.Wait", milliseconds));
 }

@@ -1,0 +1,87 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="Tab.Click">Klicken</sys:String>
+    <sys:String x:Key="Tab.Sequence">Ablauf</sys:String>
+    <sys:String x:Key="Tab.Settings">Einstellungen</sys:String>
+
+    <sys:String x:Key="Click.Interval">Intervall</sys:String>
+    <sys:String x:Key="Unit.Hours">Std.</sys:String>
+    <sys:String x:Key="Unit.Minutes">Min.</sys:String>
+    <sys:String x:Key="Unit.Seconds">Sek.</sys:String>
+    <sys:String x:Key="Unit.Milliseconds">ms</sys:String>
+    <sys:String x:Key="Click.Input">Eingabe</sys:String>
+    <sys:String x:Key="Click.MouseButton">Maustaste</sys:String>
+    <sys:String x:Key="Click.KeyOrCombo">Taste oder Kombination</sys:String>
+    <sys:String x:Key="Click.Position">Position</sys:String>
+    <sys:String x:Key="Click.PickOnScreen">Auf dem Bildschirm wählen</sys:String>
+    <sys:String x:Key="Click.ClickType">Klickart</sys:String>
+    <sys:String x:Key="Click.Repeat">Wiederholen</sys:String>
+
+    <sys:String x:Key="Input.Mouse">Maus</sys:String>
+    <sys:String x:Key="Input.Keyboard">Tastatur</sys:String>
+    <sys:String x:Key="Button.Left">Links</sys:String>
+    <sys:String x:Key="Button.Right">Rechts</sys:String>
+    <sys:String x:Key="Button.Middle">Mitte</sys:String>
+    <sys:String x:Key="Button.Back">Zurück</sys:String>
+    <sys:String x:Key="Button.Forward">Vor</sys:String>
+    <sys:String x:Key="Button.WheelUp">Rad hoch</sys:String>
+    <sys:String x:Key="Button.WheelDown">Rad runter</sys:String>
+    <sys:String x:Key="Mode.Single">Einfach</sys:String>
+    <sys:String x:Key="Mode.Double">Doppelt</sys:String>
+    <sys:String x:Key="Mode.Hold">Halten</sys:String>
+    <sys:String x:Key="Repeat.Times">Anzahl</sys:String>
+    <sys:String x:Key="Repeat.Forever">Bis zum Stopp</sys:String>
+    <sys:String x:Key="Position.Cursor">Aktueller Cursor</sys:String>
+    <sys:String x:Key="Position.Fixed">Fester Punkt</sys:String>
+    <sys:String x:Key="Kind.Click">Klick</sys:String>
+    <sys:String x:Key="Kind.Key">Taste</sys:String>
+    <sys:String x:Key="Kind.Pause">Pause</sys:String>
+
+    <sys:String x:Key="Seq.NewStep">Neuer Schritt</sys:String>
+    <sys:String x:Key="Seq.StepType">Schrittart</sys:String>
+    <sys:String x:Key="Seq.PauseMs">Pause in Millisekunden</sys:String>
+    <sys:String x:Key="Seq.AddStep">Schritt hinzufügen</sys:String>
+    <sys:String x:Key="Seq.Steps">Schritte</sys:String>
+    <sys:String x:Key="Seq.Remove">Entfernen</sys:String>
+    <sys:String x:Key="Seq.Record">Schritte aufzeichnen</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Aufzeichnung beenden (F8)</sys:String>
+
+    <sys:String x:Key="Settings.Theme">Design</sys:String>
+    <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
+    <sys:String x:Key="Settings.Tray">In den Infobereich minimieren</sys:String>
+    <sys:String x:Key="Settings.Autostart">Mit Windows starten</sys:String>
+    <sys:String x:Key="Settings.Language">Sprache</sys:String>
+    <sys:String x:Key="Switch.Off">Aus</sys:String>
+    <sys:String x:Key="Switch.On">Ein</sys:String>
+
+    <sys:String x:Key="Main.Start">Klicken starten ({0})</sys:String>
+    <sys:String x:Key="Main.Stop">Klicken beenden ({0})</sys:String>
+    <sys:String x:Key="Key.Placeholder">Hier klicken, dann eine Taste drücken</sys:String>
+    <sys:String x:Key="Picker.Hint">Klicke, um einen Punkt zu wählen. Esc bricht ab.</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, F8 beendet sie</sys:String>
+    <sys:String x:Key="Tray.Open">Öffnen</sys:String>
+    <sys:String x:Key="Tray.Exit">Beenden</sys:String>
+
+    <sys:String x:Key="Step.ClickAt">Klick: {0} bei {1}</sys:String>
+    <sys:String x:Key="Step.Cursor">Cursor-Position</sys:String>
+    <sys:String x:Key="Step.Press">Drücke {0}</sys:String>
+    <sys:String x:Key="Step.Wait">Warte {0} ms</sys:String>
+
+    <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
+    <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
+    <sys:String x:Key="Err.Interval">Intervall: Stunden 0–999, Min. und Sek. 0–59, ms 0–999, insgesamt mindestens 1 ms.</sys:String>
+    <sys:String x:Key="Err.Repeat">Wiederholungen: ganze Zahl von 1 bis 1.000.000.</sys:String>
+    <sys:String x:Key="Err.Coordinates">X und Y müssen ganze Zahlen sein.</sys:String>
+    <sys:String x:Key="Err.StartStopKey">Die Taste {0} startet und beendet das Klicken. Wähle eine andere Taste.</sys:String>
+    <sys:String x:Key="Err.WindowsRejected">Windows hat die Eingabe abgelehnt: {0}</sys:String>
+    <sys:String x:Key="Err.StopRecordingFirst">Beende zuerst die Aufzeichnung.</sys:String>
+    <sys:String x:Key="Err.TooManySteps">Ein Ablauf kann bis zu {0} Schritte haben.</sys:String>
+    <sys:String x:Key="Err.Pause">Die Pause muss eine ganze Zahl in ms von 1 bis {0:N0} sein.</sys:String>
+    <sys:String x:Key="Err.NoSteps">Füge zuerst mindestens einen Schritt hinzu.</sys:String>
+    <sys:String x:Key="Err.RecordStart">Aufzeichnung konnte nicht gestartet werden: {0}</sys:String>
+    <sys:String x:Key="Err.SaveFailed">Einstellungen konnten nicht gespeichert werden: {0}</sys:String>
+    <sys:String x:Key="Err.KeyTaken">Die Taste {0} wird bereits verwendet. Wähle eine andere Taste.</sys:String>
+    <sys:String x:Key="Err.Autostart">Autostart konnte nicht geändert werden: {0}</sys:String>
+</ResourceDictionary>

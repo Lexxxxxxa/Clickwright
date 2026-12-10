@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Clickwright.App.Localization;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
 using Clickwright.Core.Sequencing;
@@ -13,7 +14,7 @@ public sealed class AppInputRecorder(WindowsInputRecorder recorder) : IInputReco
         recorder.Start(onInput, onStopRequested);
 
         var window = Application.Current.MainWindow;
-        window.Title = "Clickwright - recording, press F8 to stop";
+        window.Title = Loc.Get("Recording.Title");
         window.WindowState = WindowState.Minimized;
     }
 

@@ -1,10 +1,10 @@
 ﻿<Window x:Class="Clickwright.App.Views.PickPointWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Pick a point" WindowStyle="None" ResizeMode="NoResize"
+        Title="Clickwright" WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="#66000000"
         Topmost="True" ShowInTaskbar="False" Cursor="Cross">
-    <TextBlock Text="Click to pick a point. Press Esc to cancel."
+    <TextBlock Text="{DynamicResource Picker.Hint}"
                Foreground="White" FontSize="24"
                HorizontalAlignment="Center" VerticalAlignment="Center"/>
 </Window>

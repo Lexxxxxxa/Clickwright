@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Windows;
 using System.Windows.Interop;
+using Clickwright.App.Localization;
 using Clickwright.App.Services;
 using Clickwright.App.ViewModels;
 using Clickwright.Core.Engine;
@@ -21,6 +22,9 @@ public partial class App : Application
         var settingsPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "Clickwright", "settings.json");
+        var store = new JsonSettingsStore(settingsPath);
+
+        Loc.Use(store.Load().EffectiveLanguage);
 
         var sender = new WindowsInputSender();
         var delay = new WindowsDelay();
@@ -30,8 +34,7 @@ public partial class App : Application
         var hotkey = new StartStopHotkey();
         var tray = new TrayService();
         var autostart = new WindowsAutostart(Environment.ProcessPath ?? "");
-        var settings = new SettingsViewModel(
-            new JsonSettingsStore(settingsPath), hotkey, new ThemeService(), tray, autostart);
+        var settings = new SettingsViewModel(store, hotkey, new ThemeService(), tray, autostart);
         settings.ApplyTheme();
 
         var pointPicker = new PointPicker();

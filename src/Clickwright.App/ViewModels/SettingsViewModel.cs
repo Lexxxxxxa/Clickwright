@@ -2,6 +2,7 @@
 using System.Security;
 using System.Windows.Input;
 using Clickwright.App.Controls;
+using Clickwright.App.Localization;
 using Clickwright.App.Services;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Settings;
@@ -20,10 +21,18 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
         new(AppTheme.Black, "Black")
     ];
 
+    public IReadOnlyList<Option<AppLanguage>> Languages { get; } =
+    [
+        new(AppLanguage.English, "English"),
+        new(AppLanguage.German, "Deutsch"),
+        new(AppLanguage.Russian, "Русский"),
+        new(AppLanguage.Ukrainian, "Українська")
+    ];
+
     public IReadOnlyList<Option<bool>> OnOffOptions { get; } =
     [
-        new(false, "Off"),
-        new(true, "On")
+        new(false, "Switch.Off"),
+        new(true, "Switch.On")
     ];
 
     [ObservableProperty]
@@ -41,6 +50,12 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
     {
         get => _settings.Theme;
         set => ChangeTheme(value);
+    }
+
+    public AppLanguage Language
+    {
+        get => _settings.EffectiveLanguage;
+        set => ChangeLanguage(value);
     }
 
     public bool MinimizeToTray
@@ -72,6 +87,8 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
     public void RegisterHotkey() =>
         ErrorMessage = hotkey.TryRegister(StartStopKey) ? "" : Taken(StartStopKey);
 
+    public void RefreshLanguage() => OptionList.RefreshAll(OnOffOptions);
+
     private void ChangeTheme(AppTheme theme)
     {
         if (theme == Theme)
@@ -82,6 +99,19 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
         _settings = _settings with { Theme = theme };
         themes.Apply(theme);
         OnPropertyChanged(nameof(Theme));
+        Save();
+    }
+
+    private void ChangeLanguage(AppLanguage language)
+    {
+        if (language == Language)
+        {
+            return;
+        }
+
+        _settings = _settings with { Language = language };
+        Loc.Use(language);
+        OnPropertyChanged(nameof(Language));
         Save();
     }
 
@@ -121,7 +151,7 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
         catch (Exception exception)
             when (exception is IOException or UnauthorizedAccessException or SecurityException)
         {
-            ErrorMessage = $"Could not change autostart: {exception.Message}";
+            ErrorMessage = Loc.Format("Err.Autostart", exception.Message);
         }
 
         SynchronizationContext.Current?.Post(
@@ -167,10 +197,10 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
         catch (Exception exception)
             when (exception is IOException or UnauthorizedAccessException)
         {
-            ErrorMessage = $"Could not save settings: {exception.Message}";
+            ErrorMessage = Loc.Format("Err.SaveFailed", exception.Message);
         }
     }
 
     private static string Taken(KeyAction key) =>
-        $"{KeyText.Describe(key)} is already in use. Choose another key.";
+        Loc.Format("Err.KeyTaken", KeyText.Describe(key));
 }
