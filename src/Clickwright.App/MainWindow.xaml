@@ -38,36 +38,16 @@
                     <StackPanel DataContext="{Binding Click}">
 
                         <TextBlock Text="{DynamicResource Click.Interval}" Style="{StaticResource Label}"/>
-                        <UniformGrid Columns="4" IsEnabled="{Binding IsRepeating}">
-                            <StackPanel>
-                                <TextBox Text="{Binding HoursText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource IntervalBox}" MaxLength="3"
-                                         AutomationProperties.Name="{DynamicResource Unit.Hours}"/>
-                                <TextBlock Text="{DynamicResource Unit.Hours}"
-                                           Foreground="{DynamicResource MutedBrush}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBox Text="{Binding MinutesText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource IntervalBox}" MaxLength="2"
-                                         AutomationProperties.Name="{DynamicResource Unit.Minutes}"/>
-                                <TextBlock Text="{DynamicResource Unit.Minutes}"
-                                           Foreground="{DynamicResource MutedBrush}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBox Text="{Binding SecondsText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource IntervalBox}" MaxLength="2"
-                                         AutomationProperties.Name="{DynamicResource Unit.Seconds}"/>
-                                <TextBlock Text="{DynamicResource Unit.Seconds}"
-                                           Foreground="{DynamicResource MutedBrush}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBox Text="{Binding MillisecondsText, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource IntervalBox}" MaxLength="3"
-                                         AutomationProperties.Name="{DynamicResource Unit.Milliseconds}"/>
-                                <TextBlock Text="{DynamicResource Unit.Milliseconds}"
-                                           Foreground="{DynamicResource MutedBrush}"/>
-                            </StackPanel>
-                        </UniformGrid>
+                        <DockPanel IsEnabled="{Binding IsRepeating}">
+                            <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Unit.Milliseconds}"
+               VerticalAlignment="Center" Margin="8,0,0,0"
+               Foreground="{DynamicResource MutedBrush}"/>
+                            <TextBox Text="{Binding IntervalText, UpdateSourceTrigger=PropertyChanged}"
+             Style="{StaticResource IntervalBox}" MaxLength="8"
+             AutomationProperties.Name="{DynamicResource Click.Interval}"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding IntervalHint}" Margin="0,2,0,0"
+           Foreground="{DynamicResource MutedBrush}"/>
 
                         <TextBlock Text="{DynamicResource Click.Input}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"

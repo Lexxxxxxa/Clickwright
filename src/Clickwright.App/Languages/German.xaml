@@ -7,6 +7,8 @@
     <sys:String x:Key="Tab.Settings">Einstellungen</sys:String>
 
     <sys:String x:Key="Click.Interval">Intervall</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Von 1 bis 86.400.000 ms</sys:String>
+
     <sys:String x:Key="Unit.Hours">Std.</sys:String>
     <sys:String x:Key="Unit.Minutes">Min.</sys:String>
     <sys:String x:Key="Unit.Seconds">Sek.</sys:String>
@@ -71,7 +73,7 @@
 
     <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
     <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
-    <sys:String x:Key="Err.Interval">Intervall: Stunden 0–999, Min. und Sek. 0–59, ms 0–999, insgesamt mindestens 1 ms.</sys:String>
+    <sys:String x:Key="Err.Interval">Intervall: ganze Zahl in ms von 1 bis 86.400.000.</sys:String>
     <sys:String x:Key="Err.Repeat">Wiederholungen: ganze Zahl von 1 bis 1.000.000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X und Y müssen ganze Zahlen sein.</sys:String>
     <sys:String x:Key="Err.StartStopKey">Die Taste {0} startet und beendet das Klicken. Wähle eine andere Taste.</sys:String>

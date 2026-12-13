@@ -7,6 +7,7 @@
     <sys:String x:Key="Tab.Settings">Налаштування</sys:String>
 
     <sys:String x:Key="Click.Interval">Інтервал</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Від 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Unit.Hours">год</sys:String>
     <sys:String x:Key="Unit.Minutes">хв</sys:String>
     <sys:String x:Key="Unit.Seconds">с</sys:String>
@@ -71,7 +72,7 @@
 
     <sys:String x:Key="Err.ChooseKey">Спочатку виберіть клавішу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо не можна утримувати. Виберіть одинарний або подвійний клік.</sys:String>
-    <sys:String x:Key="Err.Interval">Інтервал: години 0–999, хвилини й секунди 0–59, мс 0–999, разом не менше 1 мс.</sys:String>
+    <sys:String x:Key="Err.Interval">Інтервал — ціле число мс від 1 до 86 400 000.</sys:String>
     <sys:String x:Key="Err.Repeat">Повтор: ціле число від 1 до 1 000 000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X і Y мають бути цілими числами.</sys:String>
     <sys:String x:Key="Err.StartStopKey">Клавіша {0} запускає й зупиняє кліки. Виберіть іншу клавішу.</sys:String>

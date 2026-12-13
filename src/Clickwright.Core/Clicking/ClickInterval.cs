@@ -1,8 +1,12 @@
-﻿namespace Clickwright.Core.Clicking;
+﻿using System.Globalization;
+
+namespace Clickwright.Core.Clicking;
 
 public sealed record ClickInterval
 {
     public static readonly TimeSpan Minimum = TimeSpan.FromMilliseconds(1);
+
+    public static readonly TimeSpan Maximum = TimeSpan.FromHours(24);
 
     public ClickInterval(TimeSpan duration, TimeSpan jitter = default)
     {
@@ -16,6 +20,26 @@ public sealed record ClickInterval
     public TimeSpan Duration { get; }
 
     public TimeSpan Jitter { get; }
+
+    public static bool TryParseMilliseconds(string text, out TimeSpan duration)
+    {
+        duration = default;
+
+        if (!int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds))
+        {
+            return false;
+        }
+
+        var value = TimeSpan.FromMilliseconds(milliseconds);
+
+        if (value < Minimum || value > Maximum)
+        {
+            return false;
+        }
+
+        duration = value;
+        return true;
+    }
 
     public TimeSpan Next(Random random)
     {
