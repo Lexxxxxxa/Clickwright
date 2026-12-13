@@ -31,4 +31,27 @@ public class ClickIntervalTests
             Assert.InRange(interval.Next(random), Ms(min), Ms(max));
         }
     }
+
+    [Theory]
+    [InlineData("1", 1)]
+    [InlineData("100", 100)]
+    [InlineData("1000", 1000)]
+    [InlineData("86400000", 86_400_000)]
+    public void TryParseMilliseconds_ValidText_ReturnsDuration(string text, int milliseconds)
+    {
+        Assert.True(ClickInterval.TryParseMilliseconds(text, out var duration));
+        Assert.Equal(Ms(milliseconds), duration);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("0")]
+    [InlineData("-5")]
+    [InlineData("1.5")]
+    [InlineData(" 5")]
+    [InlineData("abc")]
+    [InlineData("86400001")]
+    [InlineData("99999999999")]
+    public void TryParseMilliseconds_InvalidText_ReturnsFalse(string text) =>
+        Assert.False(ClickInterval.TryParseMilliseconds(text, out _));
 }
