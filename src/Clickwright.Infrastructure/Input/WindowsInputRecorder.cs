@@ -6,10 +6,9 @@ using Clickwright.Core.Engine;
 using Clickwright.Core.Sequencing;
 
 namespace Clickwright.Infrastructure.Input;
+
 public sealed unsafe class WindowsInputRecorder : IInputRecorder
 {
-    public const int StopKey = 0x77;
-
     private const int MouseInjected = 0x01;
     private const int KeyInjected = 0x10;
 
@@ -20,8 +19,9 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
     private Action<InputAction, ScreenPoint?>? _onInput;
     private Action? _onStopRequested;
     private uint _heldKey;
+    private uint _stopKey;
 
-    public void Start(Action<InputAction, ScreenPoint?> onInput, Action onStopRequested)
+    public void Start(KeyAction stopKey, Action<InputAction, ScreenPoint?> onInput, Action onStopRequested)
     {
         if (_active != null)
         {
@@ -58,6 +58,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
         _keyboardHook = keyboardHook;
         _onInput = onInput;
         _onStopRequested = onStopRequested;
+        _stopKey = (uint)stopKey.KeyCode;
         _heldKey = 0;
         _active = this;
     }
@@ -167,7 +168,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
 
         _heldKey = keyCode;
 
-        if (keyCode == StopKey)
+        if (keyCode == _stopKey)
         {
             _onStopRequested?.Invoke();
             return;

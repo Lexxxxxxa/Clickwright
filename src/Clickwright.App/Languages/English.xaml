@@ -47,13 +47,14 @@
     <sys:String x:Key="Seq.Steps">Steps</sys:String>
     <sys:String x:Key="Seq.Remove">Remove</sys:String>
     <sys:String x:Key="Seq.Record">Record steps</sys:String>
-    <sys:String x:Key="Seq.StopRecord">Stop recording (F8)</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Stop recording ({0})</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>
     <sys:String x:Key="Settings.Tray">Minimize to tray</sys:String>
     <sys:String x:Key="Settings.Autostart">Start with Windows</sys:String>
     <sys:String x:Key="Settings.Language">Language</sys:String>
+    <sys:String x:Key="Settings.RecordKey">Record key</sys:String>
     <sys:String x:Key="Switch.Off">Off</sys:String>
     <sys:String x:Key="Switch.On">On</sys:String>
 
@@ -61,7 +62,7 @@
     <sys:String x:Key="Main.Stop">Stop clicking ({0})</sys:String>
     <sys:String x:Key="Key.Placeholder">Click here, then press a key</sys:String>
     <sys:String x:Key="Picker.Hint">Click to pick a point. Press Esc to cancel.</sys:String>
-    <sys:String x:Key="Recording.Title">Clickwright - recording, press F8 to stop</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright - recording, press {0} to stop</sys:String>
     <sys:String x:Key="Tray.Open">Open</sys:String>
     <sys:String x:Key="Tray.Exit">Exit</sys:String>
 
@@ -85,4 +86,5 @@
     <sys:String x:Key="Err.SaveFailed">Could not save settings: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">The key {0} is already in use. Choose another key.</sys:String>
     <sys:String x:Key="Err.Autostart">Could not change autostart: {0}</sys:String>
+    <sys:String x:Key="Err.RecordKeyModifiers">The record key must be a single key without Ctrl, Shift, Alt or Win.</sys:String>
 </ResourceDictionary>

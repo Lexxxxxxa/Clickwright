@@ -48,13 +48,14 @@
     <sys:String x:Key="Seq.Steps">Schritte</sys:String>
     <sys:String x:Key="Seq.Remove">Entfernen</sys:String>
     <sys:String x:Key="Seq.Record">Schritte aufzeichnen</sys:String>
-    <sys:String x:Key="Seq.StopRecord">Aufzeichnung beenden (F8)</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Aufzeichnung beenden ({0})</sys:String>
 
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
     <sys:String x:Key="Settings.Tray">In den Infobereich minimieren</sys:String>
     <sys:String x:Key="Settings.Autostart">Mit Windows starten</sys:String>
     <sys:String x:Key="Settings.Language">Sprache</sys:String>
+    <sys:String x:Key="Settings.RecordKey">Aufzeichnungstaste</sys:String>
     <sys:String x:Key="Switch.Off">Aus</sys:String>
     <sys:String x:Key="Switch.On">Ein</sys:String>
 
@@ -62,7 +63,7 @@
     <sys:String x:Key="Main.Stop">Klicken beenden ({0})</sys:String>
     <sys:String x:Key="Key.Placeholder">Hier klicken, dann eine Taste drücken</sys:String>
     <sys:String x:Key="Picker.Hint">Klicke, um einen Punkt zu wählen. Esc bricht ab.</sys:String>
-    <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, F8 beendet sie</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, {0} beendet sie</sys:String>
     <sys:String x:Key="Tray.Open">Öffnen</sys:String>
     <sys:String x:Key="Tray.Exit">Beenden</sys:String>
 
@@ -86,4 +87,5 @@
     <sys:String x:Key="Err.SaveFailed">Einstellungen konnten nicht gespeichert werden: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">Die Taste {0} wird bereits verwendet. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.Autostart">Autostart konnte nicht geändert werden: {0}</sys:String>
+    <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
 </ResourceDictionary>

@@ -40,10 +40,18 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
 
     public string StartStopKeyName => KeyText.Describe(StartStopKey);
 
+    public string RecordKeyName => KeyText.Describe(RecordKey);
+
     public KeyAction StartStopKey
     {
         get => _settings.StartStopKey;
         set => ChangeStartStopKey(value);
+    }
+
+    public KeyAction RecordKey
+    {
+        get => _settings.RecordKey;
+        set => ChangeRecordKey(value);
     }
 
     public AppTheme Theme
@@ -171,6 +179,13 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
             return;
         }
 
+        if (key == RecordKey)
+        {
+            ErrorMessage = Taken(key);
+            Revert();
+            return;
+        }
+
         if (!hotkey.TryRegister(key))
         {
             ErrorMessage = Taken(key);
@@ -186,6 +201,42 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
 
     private void Revert() =>
         SynchronizationContext.Current?.Post(_ => OnPropertyChanged(nameof(StartStopKey)), null);
+
+    private void ChangeRecordKey(KeyAction key)
+    {
+        if (key == RecordKey)
+        {
+            return;
+        }
+
+        if (KeyText.IsModifier(KeyInterop.KeyFromVirtualKey(key.KeyCode)))
+        {
+            RevertRecordKey();
+            return;
+        }
+
+        if (key.Modifiers != KeyModifiers.None)
+        {
+            ErrorMessage = Loc.Get("Err.RecordKeyModifiers");
+            RevertRecordKey();
+            return;
+        }
+
+        if (key == StartStopKey)
+        {
+            ErrorMessage = Taken(key);
+            RevertRecordKey();
+            return;
+        }
+
+        _settings = _settings with { RecordKey = key };
+        OnPropertyChanged(nameof(RecordKey));
+        OnPropertyChanged(nameof(RecordKeyName));
+        Save();
+    }
+
+    private void RevertRecordKey() =>
+        SynchronizationContext.Current?.Post(_ => OnPropertyChanged(nameof(RecordKey)), null);
 
     private void Save()
     {

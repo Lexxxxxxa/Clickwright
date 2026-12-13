@@ -13,7 +13,7 @@ public sealed class JsonSettingsStore(string path) : ISettingsStore
         {
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path));
 
-            if (settings is { StartStopKey: not null, Click: not null, Sequence.Steps: not null })
+            if (settings is { StartStopKey: not null, RecordKey: not null, Click: not null, Sequence.Steps: not null })
             {
                 return settings;
             }

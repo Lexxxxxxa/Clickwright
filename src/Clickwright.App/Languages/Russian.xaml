@@ -47,10 +47,11 @@
     <sys:String x:Key="Seq.Steps">Шаги</sys:String>
     <sys:String x:Key="Seq.Remove">Удалить</sys:String>
     <sys:String x:Key="Seq.Record">Записать шаги</sys:String>
-    <sys:String x:Key="Seq.StopRecord">Остановить запись (F8)</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Остановить запись ({0})</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавиша запуска и остановки</sys:String>
+    <sys:String x:Key="Settings.RecordKey">Клавиша записи</sys:String>
     <sys:String x:Key="Settings.Tray">Сворачивать в трей</sys:String>
     <sys:String x:Key="Settings.Autostart">Запускать с Windows</sys:String>
     <sys:String x:Key="Settings.Language">Язык</sys:String>
@@ -61,7 +62,7 @@
     <sys:String x:Key="Main.Stop">Остановить клики ({0})</sys:String>
     <sys:String x:Key="Key.Placeholder">Нажмите сюда, затем нажмите клавишу</sys:String>
     <sys:String x:Key="Picker.Hint">Щёлкните, чтобы выбрать точку. Esc — отмена.</sys:String>
-    <sys:String x:Key="Recording.Title">Clickwright — идёт запись, F8 остановит её</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright — идёт запись, {0} остановит её</sys:String>
     <sys:String x:Key="Tray.Open">Открыть</sys:String>
     <sys:String x:Key="Tray.Exit">Выход</sys:String>
 
@@ -85,4 +86,5 @@
     <sys:String x:Key="Err.SaveFailed">Не удалось сохранить настройки: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">Клавиша {0} уже используется. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.Autostart">Не удалось изменить автозапуск: {0}</sys:String>
+    <sys:String x:Key="Err.RecordKeyModifiers">Клавиша записи должна быть одиночной клавишей без Ctrl, Shift, Alt или Win.</sys:String>
 </ResourceDictionary>

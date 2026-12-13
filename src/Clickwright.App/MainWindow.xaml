@@ -40,14 +40,14 @@
                         <TextBlock Text="{DynamicResource Click.Interval}" Style="{StaticResource Label}"/>
                         <DockPanel IsEnabled="{Binding IsRepeating}">
                             <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Unit.Milliseconds}"
-               VerticalAlignment="Center" Margin="8,0,0,0"
-               Foreground="{DynamicResource MutedBrush}"/>
+                                       VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Foreground="{DynamicResource MutedBrush}"/>
                             <TextBox Text="{Binding IntervalText, UpdateSourceTrigger=PropertyChanged}"
-             Style="{StaticResource IntervalBox}" MaxLength="8"
-             AutomationProperties.Name="{DynamicResource Click.Interval}"/>
+                                     Style="{StaticResource IntervalBox}" MaxLength="8"
+                                     AutomationProperties.Name="{DynamicResource Click.Interval}"/>
                         </DockPanel>
                         <TextBlock Text="{Binding IntervalHint}" Margin="0,2,0,0"
-           Foreground="{DynamicResource MutedBrush}"/>
+                                   Foreground="{DynamicResource MutedBrush}"/>
 
                         <TextBlock Text="{DynamicResource Click.Input}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"
@@ -222,6 +222,9 @@
                         <TextBlock Text="{DynamicResource Settings.StartStopKey}" Style="{StaticResource Label}"/>
                         <controls:KeyCaptureBox Shortcut="{Binding StartStopKey}"
                                  AutomationProperties.Name="{DynamicResource Settings.StartStopKey}"/>
+                        <TextBlock Text="{DynamicResource Settings.RecordKey}" Style="{StaticResource Label}"/>
+                        <controls:KeyCaptureBox Shortcut="{Binding RecordKey}"
+                                 AutomationProperties.Name="{DynamicResource Settings.RecordKey}"/>
 
                         <TextBlock Text="{DynamicResource Settings.Tray}" Style="{StaticResource Label}"/>
                         <ListBox Style="{StaticResource Segmented}"

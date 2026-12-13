@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Clickwright.App.Controls;
 using Clickwright.App.Localization;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
@@ -9,12 +10,12 @@ namespace Clickwright.App.Services;
 
 public sealed class AppInputRecorder(WindowsInputRecorder recorder) : IInputRecorder
 {
-    public void Start(Action<InputAction, ScreenPoint?> onInput, Action onStopRequested)
+    public void Start(KeyAction stopKey, Action<InputAction, ScreenPoint?> onInput, Action onStopRequested)
     {
-        recorder.Start(onInput, onStopRequested);
+        recorder.Start(stopKey, onInput, onStopRequested);
 
         var window = Application.Current.MainWindow;
-        window.Title = Loc.Get("Recording.Title");
+        window.Title = Loc.Format("Recording.Title", KeyText.Describe(stopKey));
         window.WindowState = WindowState.Minimized;
     }
 
