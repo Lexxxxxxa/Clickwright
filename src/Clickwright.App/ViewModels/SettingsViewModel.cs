@@ -74,11 +74,13 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
 
     public ClickPreferences ClickPreferences => _settings.Click;
 
-    public SequencePreferences SequencePreferences => _settings.Sequence;
+    public SequencePreferences SequencePreferences => _settings.Sequences[_settings.SelectedSequence];
 
     public void SaveTabs(ClickPreferences click, SequencePreferences sequence)
     {
-        _settings = _settings with { Click = click, Sequence = sequence };
+        var sequences = _settings.Sequences.ToList();
+        sequences[_settings.SelectedSequence] = sequence with { Name = SequencePreferences.Name };
+        _settings = _settings with { Click = click, Sequences = sequences };
         Save();
     }
 

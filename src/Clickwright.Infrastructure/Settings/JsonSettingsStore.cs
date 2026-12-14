@@ -13,17 +13,17 @@ public sealed class JsonSettingsStore(string path) : ISettingsStore
         {
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path));
 
-            if (settings is { StartStopKey: not null, RecordKey: not null, Click: not null, Sequence.Steps: not null })
+            if (settings is { StartStopKey: not null, RecordKey: not null, Click: not null })
             {
-                return settings;
+                return settings.Normalized();
             }
 
-            return new AppSettings();
+            return new AppSettings().Normalized();
         }
         catch (Exception exception) when (exception
             is IOException or UnauthorizedAccessException or JsonException or ArgumentException)
         {
-            return new AppSettings();
+            return new AppSettings().Normalized();
         }
     }
 
