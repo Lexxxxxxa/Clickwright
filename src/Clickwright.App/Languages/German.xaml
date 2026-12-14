@@ -7,6 +7,8 @@
     <sys:String x:Key="Tab.Settings">Einstellungen</sys:String>
 
     <sys:String x:Key="Click.Interval">Intervall</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Von 1 bis 86.400.000 ms</sys:String>
+
     <sys:String x:Key="Unit.Hours">Std.</sys:String>
     <sys:String x:Key="Unit.Minutes">Min.</sys:String>
     <sys:String x:Key="Unit.Seconds">Sek.</sys:String>
@@ -46,21 +48,23 @@
     <sys:String x:Key="Seq.Steps">Schritte</sys:String>
     <sys:String x:Key="Seq.Remove">Entfernen</sys:String>
     <sys:String x:Key="Seq.Record">Schritte aufzeichnen</sys:String>
-    <sys:String x:Key="Seq.StopRecord">Aufzeichnung beenden (F8)</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Aufzeichnung beenden ({0})</sys:String>
+    <sys:String x:Key="Seq.ClearAll">Alle entfernen</sys:String>
 
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
     <sys:String x:Key="Settings.Tray">In den Infobereich minimieren</sys:String>
     <sys:String x:Key="Settings.Autostart">Mit Windows starten</sys:String>
     <sys:String x:Key="Settings.Language">Sprache</sys:String>
+    <sys:String x:Key="Settings.RecordKey">Aufzeichnungstaste</sys:String>
     <sys:String x:Key="Switch.Off">Aus</sys:String>
     <sys:String x:Key="Switch.On">Ein</sys:String>
 
-    <sys:String x:Key="Main.Start">Klicken starten ({0})</sys:String>
-    <sys:String x:Key="Main.Stop">Klicken beenden ({0})</sys:String>
-    <sys:String x:Key="Key.Placeholder">Hier klicken, dann eine Taste drücken</sys:String>
+    <sys:String x:Key="Main.Start">Klicken starten</sys:String>
+    <sys:String x:Key="Main.Stop">Klicken beenden</sys:String>
+    <sys:String x:Key="Key.Placeholder">Taste drücken</sys:String>
     <sys:String x:Key="Picker.Hint">Klicke, um einen Punkt zu wählen. Esc bricht ab.</sys:String>
-    <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, F8 beendet sie</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, {0} beendet sie</sys:String>
     <sys:String x:Key="Tray.Open">Öffnen</sys:String>
     <sys:String x:Key="Tray.Exit">Beenden</sys:String>
 
@@ -71,7 +75,7 @@
 
     <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
     <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
-    <sys:String x:Key="Err.Interval">Intervall: Stunden 0–999, Min. und Sek. 0–59, ms 0–999, insgesamt mindestens 1 ms.</sys:String>
+    <sys:String x:Key="Err.Interval">Intervall: jedes Feld eine ganze Zahl bis 999999, insgesamt mindestens 1 ms.</sys:String>
     <sys:String x:Key="Err.Repeat">Wiederholungen: ganze Zahl von 1 bis 1.000.000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X und Y müssen ganze Zahlen sein.</sys:String>
     <sys:String x:Key="Err.StartStopKey">Die Taste {0} startet und beendet das Klicken. Wähle eine andere Taste.</sys:String>
@@ -84,4 +88,5 @@
     <sys:String x:Key="Err.SaveFailed">Einstellungen konnten nicht gespeichert werden: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">Die Taste {0} wird bereits verwendet. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.Autostart">Autostart konnte nicht geändert werden: {0}</sys:String>
+    <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
 </ResourceDictionary>

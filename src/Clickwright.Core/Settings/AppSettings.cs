@@ -8,7 +8,11 @@ public sealed record AppSettings
 {
     public static KeyAction DefaultStartStopKey { get; } = new(0x75);
 
+    public static KeyAction DefaultRecordKey { get; } = new(0x77);
+
     public KeyAction StartStopKey { get; init; } = DefaultStartStopKey;
+
+    public KeyAction RecordKey { get; init; } = DefaultRecordKey;
 
     public AppTheme Theme { get; init; } = AppTheme.Midnight;
 

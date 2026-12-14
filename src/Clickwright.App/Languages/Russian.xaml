@@ -7,6 +7,7 @@
     <sys:String x:Key="Tab.Settings">Настройки</sys:String>
 
     <sys:String x:Key="Click.Interval">Интервал</sys:String>
+    <sys:String x:Key="Click.IntervalRange">От 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Unit.Hours">ч</sys:String>
     <sys:String x:Key="Unit.Minutes">мин</sys:String>
     <sys:String x:Key="Unit.Seconds">с</sys:String>
@@ -46,21 +47,23 @@
     <sys:String x:Key="Seq.Steps">Шаги</sys:String>
     <sys:String x:Key="Seq.Remove">Удалить</sys:String>
     <sys:String x:Key="Seq.Record">Записать шаги</sys:String>
-    <sys:String x:Key="Seq.StopRecord">Остановить запись (F8)</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Остановить запись ({0})</sys:String>
+    <sys:String x:Key="Seq.ClearAll">Очистить всё</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавиша запуска и остановки</sys:String>
+    <sys:String x:Key="Settings.RecordKey">Клавиша записи</sys:String>
     <sys:String x:Key="Settings.Tray">Сворачивать в трей</sys:String>
     <sys:String x:Key="Settings.Autostart">Запускать с Windows</sys:String>
     <sys:String x:Key="Settings.Language">Язык</sys:String>
     <sys:String x:Key="Switch.Off">Выкл.</sys:String>
     <sys:String x:Key="Switch.On">Вкл.</sys:String>
 
-    <sys:String x:Key="Main.Start">Начать кликать ({0})</sys:String>
-    <sys:String x:Key="Main.Stop">Остановить клики ({0})</sys:String>
-    <sys:String x:Key="Key.Placeholder">Нажмите сюда, затем нажмите клавишу</sys:String>
+    <sys:String x:Key="Main.Start">Начать кликать</sys:String>
+    <sys:String x:Key="Main.Stop">Остановить клики</sys:String>
+    <sys:String x:Key="Key.Placeholder">Нажмите клавишу</sys:String>
     <sys:String x:Key="Picker.Hint">Щёлкните, чтобы выбрать точку. Esc — отмена.</sys:String>
-    <sys:String x:Key="Recording.Title">Clickwright — идёт запись, F8 остановит её</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright — идёт запись, {0} остановит её</sys:String>
     <sys:String x:Key="Tray.Open">Открыть</sys:String>
     <sys:String x:Key="Tray.Exit">Выход</sys:String>
 
@@ -71,7 +74,7 @@
 
     <sys:String x:Key="Err.ChooseKey">Сначала выберите клавишу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо нельзя удерживать. Выберите одинарный или двойной клик.</sys:String>
-    <sys:String x:Key="Err.Interval">Интервал: часы 0–999, минуты и секунды 0–59, мс 0–999, всего не меньше 1 мс.</sys:String>
+    <sys:String x:Key="Err.Interval">Интервал: в каждом поле целое число до 999999, всего не меньше 1 мс.</sys:String>
     <sys:String x:Key="Err.Repeat">Повтор: целое число от 1 до 1 000 000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X и Y должны быть целыми числами.</sys:String>
     <sys:String x:Key="Err.StartStopKey">Клавиша {0} запускает и останавливает клики. Выберите другую клавишу.</sys:String>
@@ -84,4 +87,5 @@
     <sys:String x:Key="Err.SaveFailed">Не удалось сохранить настройки: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">Клавиша {0} уже используется. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.Autostart">Не удалось изменить автозапуск: {0}</sys:String>
+    <sys:String x:Key="Err.RecordKeyModifiers">Клавиша записи должна быть одиночной клавишей без Ctrl, Shift, Alt или Win.</sys:String>
 </ResourceDictionary>

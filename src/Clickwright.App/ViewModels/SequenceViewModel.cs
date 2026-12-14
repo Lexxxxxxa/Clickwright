@@ -96,8 +96,9 @@ public partial class SequenceViewModel(
 
     public bool CanEditRepeatCount => !UntilStopped;
 
-    public string RecordButtonText => Loc.Get(IsRecording ? "Seq.StopRecord" : "Seq.Record");
-
+    public string RecordButtonText => IsRecording
+        ? Loc.Format("Seq.StopRecord", settings.RecordKeyName)
+        : Loc.Get("Seq.Record");
     partial void OnIsRecordingChanged(bool value) => OnPropertyChanged(nameof(RecordButtonText));
 
     public bool TryCreateSettings(
@@ -256,7 +257,7 @@ public partial class SequenceViewModel(
 
         try
         {
-            inputRecorder.Start(OnRecordedInput, () => StopRecording());
+            inputRecorder.Start(settings.RecordKey, OnRecordedInput, () => StopRecording());
         }
         catch (Win32Exception exception)
         {
@@ -319,6 +320,13 @@ public partial class SequenceViewModel(
 
     [RelayCommand]
     private void RemoveStep(StepItem item) => Steps.Remove(item);
+
+    [RelayCommand]
+    private void ClearSteps()
+    {
+        Steps.Clear();
+        FormError = "";
+    }
 
     [RelayCommand]
     private void PickPoint()

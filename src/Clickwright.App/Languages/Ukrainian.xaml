@@ -7,6 +7,7 @@
     <sys:String x:Key="Tab.Settings">Налаштування</sys:String>
 
     <sys:String x:Key="Click.Interval">Інтервал</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Від 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Unit.Hours">год</sys:String>
     <sys:String x:Key="Unit.Minutes">хв</sys:String>
     <sys:String x:Key="Unit.Seconds">с</sys:String>
@@ -46,21 +47,23 @@
     <sys:String x:Key="Seq.Steps">Кроки</sys:String>
     <sys:String x:Key="Seq.Remove">Видалити</sys:String>
     <sys:String x:Key="Seq.Record">Записати кроки</sys:String>
-    <sys:String x:Key="Seq.StopRecord">Зупинити запис (F8)</sys:String>
+    <sys:String x:Key="Seq.StopRecord">Зупинити запис ({0})</sys:String>
+    <sys:String x:Key="Seq.ClearAll">Очистити все</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>
     <sys:String x:Key="Settings.Tray">Згортати в трей</sys:String>
     <sys:String x:Key="Settings.Autostart">Запускати з Windows</sys:String>
     <sys:String x:Key="Settings.Language">Мова</sys:String>
+    <sys:String x:Key="Settings.RecordKey">Клавіша запису</sys:String>
     <sys:String x:Key="Switch.Off">Вимк.</sys:String>
     <sys:String x:Key="Switch.On">Увімк.</sys:String>
 
-    <sys:String x:Key="Main.Start">Почати клікати ({0})</sys:String>
-    <sys:String x:Key="Main.Stop">Зупинити кліки ({0})</sys:String>
-    <sys:String x:Key="Key.Placeholder">Натисніть тут, потім натисніть клавішу</sys:String>
+    <sys:String x:Key="Main.Start">Почати клікати</sys:String>
+    <sys:String x:Key="Main.Stop">Зупинити кліки</sys:String>
+    <sys:String x:Key="Key.Placeholder">Натисніть клавішу</sys:String>
     <sys:String x:Key="Picker.Hint">Клацніть, щоб вибрати точку. Esc — скасування.</sys:String>
-    <sys:String x:Key="Recording.Title">Clickwright — триває запис, F8 зупинить його</sys:String>
+    <sys:String x:Key="Recording.Title">Clickwright — триває запис, {0} зупинить його</sys:String>
     <sys:String x:Key="Tray.Open">Відкрити</sys:String>
     <sys:String x:Key="Tray.Exit">Вихід</sys:String>
 
@@ -71,10 +74,11 @@
 
     <sys:String x:Key="Err.ChooseKey">Спочатку виберіть клавішу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо не можна утримувати. Виберіть одинарний або подвійний клік.</sys:String>
-    <sys:String x:Key="Err.Interval">Інтервал: години 0–999, хвилини й секунди 0–59, мс 0–999, разом не менше 1 мс.</sys:String>
+    <sys:String x:Key="Err.Interval">Інтервал: у кожному полі ціле число до 999999, разом не менше 1 мс.</sys:String>
     <sys:String x:Key="Err.Repeat">Повтор: ціле число від 1 до 1 000 000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X і Y мають бути цілими числами.</sys:String>
-    <sys:String x:Key="Err.StartStopKey">Клавіша {0} запускає й зупиняє кліки. Виберіть іншу клавішу.</sys:String>
+    <sys:String x:Key="Err.RecordKey">Клавіша {0} використовується для запису. Виберіть іншу клавішу.</sys:String>
+    <sys:String x:Key="Err.RecordKeyModifiers">Клавіша запису повинна бути одиночною клавішею без Ctrl, Shift, Alt або Win.</sys:String>    
     <sys:String x:Key="Err.WindowsRejected">Windows відхилила введення: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Спочатку зупиніть запис.</sys:String>
     <sys:String x:Key="Err.TooManySteps">У послідовності може бути до {0} кроків.</sys:String>
@@ -84,4 +88,5 @@
     <sys:String x:Key="Err.SaveFailed">Не вдалося зберегти налаштування: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">Клавіша {0} уже використовується. Виберіть іншу клавішу.</sys:String>
     <sys:String x:Key="Err.Autostart">Не вдалося змінити автозапуск: {0}</sys:String>
+    <sys:String x:Key="Err.StartStopKey">Клавіша {0} запускає й зупиняє кліки. Виберіть іншу клавішу.</sys:String>
 </ResourceDictionary>
