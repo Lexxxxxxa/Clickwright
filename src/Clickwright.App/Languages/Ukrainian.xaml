@@ -87,4 +87,5 @@
     <sys:String x:Key="Err.SaveFailed">Не вдалося зберегти налаштування: {0}</sys:String>
     <sys:String x:Key="Err.KeyTaken">Клавіша {0} уже використовується. Виберіть іншу клавішу.</sys:String>
     <sys:String x:Key="Err.Autostart">Не вдалося змінити автозапуск: {0}</sys:String>
+    <sys:String x:Key="Err.StartStopKey">Клавіша {0} запускає й зупиняє кліки. Виберіть іншу клавішу.</sys:String>
 </ResourceDictionary>
