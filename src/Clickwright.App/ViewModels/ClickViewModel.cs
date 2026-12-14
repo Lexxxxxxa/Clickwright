@@ -50,8 +50,16 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
     ];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IntervalHint))]
-    public partial string IntervalText { get; set; } = "100";
+    public partial string HoursText { get; set; } = "0";
+
+    [ObservableProperty]
+    public partial string MinutesText { get; set; } = "0";
+
+    [ObservableProperty]
+    public partial string SecondsText { get; set; } = "0";
+
+    [ObservableProperty]
+    public partial string MillisecondsText { get; set; } = "100";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsMouse))]
@@ -93,14 +101,9 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 
     public bool CanEditRepeatCount => IsRepeating && !UntilStopped;
 
-    public string IntervalHint => ClickInterval.TryParseMilliseconds(IntervalText, out var duration)
-        ? FormatDuration(duration)
-        : Loc.Get("Click.IntervalRange");
-
     public void RefreshLanguage()
     {
         OptionList.RefreshAll(InputKinds, MouseActions, Modes, RepeatOptions, PositionOptions);
-        OnPropertyChanged(nameof(IntervalHint));
     }
 
     public bool TryCreateSettings([NotNullWhen(true)] out ClickSettings? settings, out string error)
@@ -125,7 +128,7 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         int? repeat = null;
         ScreenPoint? position = null;
 
-        if (IsRepeating && !ClickInterval.TryParseMilliseconds(IntervalText, out duration))
+        if (IsRepeating && !ClickInterval.TryParse(HoursText, MinutesText, SecondsText, MillisecondsText, out duration))
         {
             error = Loc.Get("Err.Interval");
             return false;
@@ -160,7 +163,10 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 
     public ClickPreferences ToPreferences() => new()
     {
-        IntervalText = IntervalText,
+        HoursText = OrZero(HoursText),
+        MinutesText = OrZero(MinutesText),
+        SecondsText = OrZero(SecondsText),
+        MillisecondsText = OrZero(MillisecondsText),
         UseKeyboard = IsKeyboard,
         MouseAction = ActionId(MouseAction),
         Key = Key,
@@ -174,7 +180,10 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 
     public void Restore(ClickPreferences preferences)
     {
-        IntervalText = preferences.IntervalText;
+        HoursText = OrZero(preferences.HoursText);
+        MinutesText = OrZero(preferences.MinutesText);
+        SecondsText = OrZero(preferences.SecondsText);
+        MillisecondsText = OrZero(preferences.MillisecondsText);
         Kind = preferences.UseKeyboard ? InputKind.Keyboard : InputKind.Mouse;
         MouseAction = MouseActions
             .FirstOrDefault(option => ActionId(option.Value) == preferences.MouseAction)?.Value ?? MouseAction;
@@ -197,6 +206,8 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         }
     }
 
+    private static string OrZero(string text) => string.IsNullOrEmpty(text) ? "0" : text;
+
     private static string ActionId(InputAction action)
     {
         if (action is MouseButtonAction mouse)
@@ -210,14 +221,6 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         }
 
         return "Wheel down";
-    }
-
-    private static string FormatDuration(TimeSpan duration)
-    {
-        var hours = (int)duration.TotalHours;
-        var rest = duration.ToString(@"mm\:ss\.fff", CultureInfo.InvariantCulture);
-
-        return hours + ":" + rest + " (h:mm:ss.fff)";
     }
 
     private static bool TryRead(string text, int max, out int value) =>

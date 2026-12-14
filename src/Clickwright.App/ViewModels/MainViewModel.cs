@@ -51,8 +51,7 @@ public partial class MainViewModel : ObservableObject
 
     public bool IsIdle => !IsRunning;
 
-    public string ButtonText =>
-        Loc.Format(IsRunning ? "Main.Stop" : "Main.Start", Settings.StartStopKeyName);
+    public string ButtonText => Loc.Get(IsRunning ? "Main.Stop" : "Main.Start");
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task ToggleAsync()
@@ -143,7 +142,6 @@ public partial class MainViewModel : ObservableObject
     {
         Click.RefreshLanguage();
         Sequence.RefreshLanguage();
-        Settings.RefreshLanguage();
         ErrorMessage = "";
         OnPropertyChanged(nameof(ButtonText));
     }
@@ -153,10 +151,6 @@ public partial class MainViewModel : ObservableObject
         if (e.PropertyName == nameof(SettingsViewModel.ErrorMessage))
         {
             ErrorMessage = Settings.ErrorMessage;
-        }
-        else if (e.PropertyName == nameof(SettingsViewModel.StartStopKeyName))
-        {
-            OnPropertyChanged(nameof(ButtonText));
         }
     }
 }

@@ -58,9 +58,9 @@
     <sys:String x:Key="Switch.Off">Вимк.</sys:String>
     <sys:String x:Key="Switch.On">Увімк.</sys:String>
 
-    <sys:String x:Key="Main.Start">Почати клікати ({0})</sys:String>
-    <sys:String x:Key="Main.Stop">Зупинити кліки ({0})</sys:String>
-    <sys:String x:Key="Key.Placeholder">Натисніть тут, потім натисніть клавішу</sys:String>
+    <sys:String x:Key="Main.Start">Почати клікати</sys:String>
+    <sys:String x:Key="Main.Stop">Зупинити кліки</sys:String>
+    <sys:String x:Key="Key.Placeholder">Натисніть клавішу</sys:String>
     <sys:String x:Key="Picker.Hint">Клацніть, щоб вибрати точку. Esc — скасування.</sys:String>
     <sys:String x:Key="Recording.Title">Clickwright — триває запис, {0} зупинить його</sys:String>
     <sys:String x:Key="Tray.Open">Відкрити</sys:String>
@@ -73,7 +73,7 @@
 
     <sys:String x:Key="Err.ChooseKey">Спочатку виберіть клавішу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо не можна утримувати. Виберіть одинарний або подвійний клік.</sys:String>
-    <sys:String x:Key="Err.Interval">Інтервал — ціле число мс від 1 до 86 400 000.</sys:String>
+    <sys:String x:Key="Err.Interval">Інтервал: у кожному полі ціле число до 999999, разом не менше 1 мс.</sys:String>
     <sys:String x:Key="Err.Repeat">Повтор: ціле число від 1 до 1 000 000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X і Y мають бути цілими числами.</sys:String>
     <sys:String x:Key="Err.RecordKey">Клавіша {0} використовується для запису. Виберіть іншу клавішу.</sys:String>

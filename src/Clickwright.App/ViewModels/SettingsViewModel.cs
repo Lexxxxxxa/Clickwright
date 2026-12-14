@@ -29,12 +29,6 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
         new(AppLanguage.Ukrainian, "Українська")
     ];
 
-    public IReadOnlyList<Option<bool>> OnOffOptions { get; } =
-    [
-        new(false, "Switch.Off"),
-        new(true, "Switch.On")
-    ];
-
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = "";
 
@@ -94,8 +88,6 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
 
     public void RegisterHotkey() =>
         ErrorMessage = hotkey.TryRegister(StartStopKey) ? "" : Taken(StartStopKey);
-
-    public void RefreshLanguage() => OptionList.RefreshAll(OnOffOptions);
 
     private void ChangeTheme(AppTheme theme)
     {

@@ -8,7 +8,13 @@ namespace Clickwright.Core.Settings;
 /// </summary>
 public sealed record ClickPreferences
 {
-    public string IntervalText { get; init; } = "100";
+    public string HoursText { get; init; } = "0";
+
+    public string MinutesText { get; init; } = "0";
+
+    public string SecondsText { get; init; } = "0";
+
+    public string MillisecondsText { get; init; } = "100";
 
     public bool UseKeyboard { get; init; }
 

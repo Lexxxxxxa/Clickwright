@@ -59,9 +59,9 @@
     <sys:String x:Key="Switch.Off">Aus</sys:String>
     <sys:String x:Key="Switch.On">Ein</sys:String>
 
-    <sys:String x:Key="Main.Start">Klicken starten ({0})</sys:String>
-    <sys:String x:Key="Main.Stop">Klicken beenden ({0})</sys:String>
-    <sys:String x:Key="Key.Placeholder">Hier klicken, dann eine Taste drücken</sys:String>
+    <sys:String x:Key="Main.Start">Klicken starten</sys:String>
+    <sys:String x:Key="Main.Stop">Klicken beenden</sys:String>
+    <sys:String x:Key="Key.Placeholder">Taste drücken</sys:String>
     <sys:String x:Key="Picker.Hint">Klicke, um einen Punkt zu wählen. Esc bricht ab.</sys:String>
     <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, {0} beendet sie</sys:String>
     <sys:String x:Key="Tray.Open">Öffnen</sys:String>
@@ -74,7 +74,7 @@
 
     <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
     <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
-    <sys:String x:Key="Err.Interval">Intervall: ganze Zahl in ms von 1 bis 86.400.000.</sys:String>
+    <sys:String x:Key="Err.Interval">Intervall: jedes Feld eine ganze Zahl bis 999999, insgesamt mindestens 1 ms.</sys:String>
     <sys:String x:Key="Err.Repeat">Wiederholungen: ganze Zahl von 1 bis 1.000.000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X und Y müssen ganze Zahlen sein.</sys:String>
     <sys:String x:Key="Err.StartStopKey">Die Taste {0} startet und beendet das Klicken. Wähle eine andere Taste.</sys:String>
