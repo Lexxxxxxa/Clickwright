@@ -48,6 +48,7 @@
     <sys:String x:Key="Seq.Remove">Remove</sys:String>
     <sys:String x:Key="Seq.Record">Record steps</sys:String>
     <sys:String x:Key="Seq.StopRecord">Stop recording ({0})</sys:String>
+    <sys:String x:Key="Seq.ClearAll">Clear all</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>

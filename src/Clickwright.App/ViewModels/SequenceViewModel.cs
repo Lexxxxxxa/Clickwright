@@ -322,6 +322,13 @@ public partial class SequenceViewModel(
     private void RemoveStep(StepItem item) => Steps.Remove(item);
 
     [RelayCommand]
+    private void ClearSteps()
+    {
+        Steps.Clear();
+        FormError = "";
+    }
+
+    [RelayCommand]
     private void PickPoint()
     {
         if (pointPicker.Pick() is { } point)
