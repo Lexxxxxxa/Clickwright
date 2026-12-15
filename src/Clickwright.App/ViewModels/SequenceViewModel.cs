@@ -165,10 +165,7 @@ public partial class SequenceViewModel(
 
     public IReadOnlyList<SequencePreferences> ToPreferencesList()
     {
-        if (SelectedSequence != null)
-        {
-            SelectedSequence.Data = ReadCurrent();
-        }
+        SelectedSequence?.Data = ReadCurrent();
 
         return [.. Sequences.Select(item => item.ToPreferences())];
     }
