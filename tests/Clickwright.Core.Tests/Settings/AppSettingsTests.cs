@@ -1,4 +1,5 @@
-﻿using Clickwright.Core.Settings;
+﻿using Clickwright.Core.Actions;
+using Clickwright.Core.Settings;
 
 namespace Clickwright.Core.Tests.Settings;
 
@@ -85,5 +86,52 @@ public sealed class AppSettingsTests
         }.Normalized();
 
         Assert.Equal(AppSettings.MaxSequences, settings.Sequences.Count);
+    }
+
+    [Fact]
+    public void Keeps_different_hotkeys()
+    {
+        var settings = new AppSettings
+        {
+            Sequences =
+            [
+                new SequencePreferences { Hotkey = new KeyAction(0x70) },
+                new SequencePreferences { Hotkey = new KeyAction(0x71) }
+            ]
+        }.Normalized();
+
+        Assert.Equal(new KeyAction(0x70), settings.Sequences[0].Hotkey);
+        Assert.Equal(new KeyAction(0x71), settings.Sequences[1].Hotkey);
+    }
+
+    [Fact]
+    public void Keeps_only_the_first_of_two_equal_hotkeys()
+    {
+        var settings = new AppSettings
+        {
+            Sequences =
+            [
+                new SequencePreferences { Hotkey = new KeyAction(0x70) },
+                new SequencePreferences { Hotkey = new KeyAction(0x70) }
+            ]
+        }.Normalized();
+
+        Assert.Equal(new KeyAction(0x70), settings.Sequences[0].Hotkey);
+        Assert.Null(settings.Sequences[1].Hotkey);
+    }
+
+    [Fact]
+    public void Drops_a_hotkey_used_by_the_start_stop_or_record_key()
+    {
+        var settings = new AppSettings
+        {
+            Sequences =
+            [
+                new SequencePreferences { Hotkey = AppSettings.DefaultStartStopKey },
+                new SequencePreferences { Hotkey = AppSettings.DefaultRecordKey }
+            ]
+        }.Normalized();
+
+        Assert.All(settings.Sequences, item => Assert.Null(item.Hotkey));
     }
 }
