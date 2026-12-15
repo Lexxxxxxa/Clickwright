@@ -49,6 +49,13 @@
     <sys:String x:Key="Seq.Record">Записати кроки</sys:String>
     <sys:String x:Key="Seq.StopRecord">Зупинити запис ({0})</sys:String>
     <sys:String x:Key="Seq.ClearAll">Очистити все</sys:String>
+    <sys:String x:Key="Seq.Select">Послідовність</sys:String>
+    <sys:String x:Key="Seq.Name">Назва послідовності</sys:String>
+    <sys:String x:Key="Seq.New">Нова послідовність</sys:String>
+    <sys:String x:Key="Seq.Rename">Перейменувати послідовність</sys:String>
+    <sys:String x:Key="Seq.Delete">Видалити послідовність</sys:String>
+    <sys:String x:Key="Seq.SaveName">Зберегти назву</sys:String>
+    <sys:String x:Key="Seq.CancelName">Скасувати</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>

@@ -49,7 +49,18 @@ public partial class SequenceViewModel(
         new(true, "Repeat.Forever")
     ];
 
+    public ObservableCollection<SequenceItem> Sequences { get; } = [];
+
     public ObservableCollection<StepItem> Steps { get; } = [];
+
+    [ObservableProperty]
+    public partial SequenceItem? SelectedSequence { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsRenaming { get; set; }
+
+    [ObservableProperty]
+    public partial string EditName { get; set; } = "";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsClick))]
@@ -96,10 +107,31 @@ public partial class SequenceViewModel(
 
     public bool CanEditRepeatCount => !UntilStopped;
 
+    public int SelectedIndex => SelectedSequence == null ? 0 : Sequences.IndexOf(SelectedSequence);
+
     public string RecordButtonText => IsRecording
         ? Loc.Format("Seq.StopRecord", settings.RecordKeyName)
         : Loc.Get("Seq.Record");
     partial void OnIsRecordingChanged(bool value) => OnPropertyChanged(nameof(RecordButtonText));
+
+    partial void OnSelectedSequenceChanging(SequenceItem? oldValue, SequenceItem? newValue)
+    {
+        StopRecording();
+        IsRenaming = false;
+
+        if (oldValue != null)
+        {
+            oldValue.Data = ReadCurrent();
+        }
+    }
+
+    partial void OnSelectedSequenceChanged(SequenceItem? value)
+    {
+        if (value != null)
+        {
+            ShowSequence(value.Data);
+        }
+    }
 
     public bool TryCreateSettings(
         [NotNullWhen(true)] out SequenceSettings? settings, out string error)
@@ -131,63 +163,24 @@ public partial class SequenceViewModel(
         return true;
     }
 
-    public SequencePreferences ToPreferences()
+    public IReadOnlyList<SequencePreferences> ToPreferencesList()
     {
-        var data = new List<StepData>();
+        SelectedSequence?.Data = ReadCurrent();
 
-        foreach (var item in Steps)
-        {
-            if (item.Step is ActionStep action)
-            {
-                if (action.Action is MouseButtonAction mouse)
-                {
-                    data.Add(new StepData
-                    {
-                        Type = "click",
-                        Button = mouse.Button,
-                        X = action.Position?.X,
-                        Y = action.Position?.Y
-                    });
-                }
-                else if (action.Action is KeyAction key)
-                {
-                    data.Add(new StepData { Type = "key", Key = key });
-                }
-            }
-            else if (item.Step is PauseStep pause)
-            {
-                data.Add(new StepData
-                {
-                    Type = "pause",
-                    Milliseconds = (int)pause.Duration.TotalMilliseconds
-                });
-            }
-        }
-
-        return new SequencePreferences
-        {
-            Steps = data,
-            UntilStopped = UntilStopped,
-            RepeatText = RepeatText
-        };
+        return [.. Sequences.Select(item => item.ToPreferences())];
     }
 
-    public void Restore(SequencePreferences preferences)
+    public void Restore(IReadOnlyList<SequencePreferences> sequences, int selected)
     {
-        Steps.Clear();
+        Sequences.Clear();
 
-        foreach (var data in preferences.Steps.Take(SequenceSettings.MaxSteps))
+        foreach (var data in sequences)
         {
-            var item = ReadStep(data);
-
-            if (item != null)
-            {
-                Steps.Add(item);
-            }
+            Sequences.Add(new SequenceItem(data));
         }
 
-        UntilStopped = preferences.UntilStopped;
-        RepeatText = preferences.RepeatText;
+        SelectedSequence = Sequences[selected];
+        NotifySequenceCommands();
     }
 
     public void StopRecording(bool dropLastInput = false)
@@ -235,6 +228,65 @@ public partial class SequenceViewModel(
             }
         }
     }
+
+    [RelayCommand(CanExecute = nameof(CanAddSequence))]
+    private void AddSequence()
+    {
+        var item = new SequenceItem(new SequencePreferences { Name = NextSequenceName() });
+        Sequences.Add(item);
+        SelectedSequence = item;
+        NotifySequenceCommands();
+        RenameSequence();
+    }
+
+    [RelayCommand]
+    private void RenameSequence()
+    {
+        if (SelectedSequence == null)
+        {
+            return;
+        }
+
+        EditName = SelectedSequence.Name;
+        IsRenaming = true;
+    }
+
+    [RelayCommand]
+    private void ConfirmRename()
+    {
+        var name = EditName.Trim();
+
+        if (SelectedSequence != null && name.Length > 0)
+        {
+            SelectedSequence.Name = name.Length > SequencePreferences.MaxNameLength
+                ? name[..SequencePreferences.MaxNameLength]
+                : name;
+        }
+
+        IsRenaming = false;
+    }
+
+    [RelayCommand]
+    private void CancelRename() => IsRenaming = false;
+
+    [RelayCommand(CanExecute = nameof(CanDeleteSequence))]
+    private void DeleteSequence()
+    {
+        if (SelectedSequence == null)
+        {
+            return;
+        }
+
+        var removed = SelectedSequence;
+        var index = Sequences.IndexOf(removed);
+        SelectedSequence = Sequences[index == 0 ? 1 : index - 1];
+        Sequences.Remove(removed);
+        NotifySequenceCommands();
+    }
+
+    private bool CanAddSequence() => Sequences.Count < AppSettings.MaxSequences;
+
+    private bool CanDeleteSequence() => Sequences.Count > 1;
 
     [RelayCommand]
     private void ToggleRecording()
@@ -336,6 +388,85 @@ public partial class SequenceViewModel(
             XText = point.X.ToString(CultureInfo.InvariantCulture);
             YText = point.Y.ToString(CultureInfo.InvariantCulture);
         }
+    }
+
+    private void NotifySequenceCommands()
+    {
+        AddSequenceCommand.NotifyCanExecuteChanged();
+        DeleteSequenceCommand.NotifyCanExecuteChanged();
+    }
+
+    private string NextSequenceName()
+    {
+        for (var number = Sequences.Count + 1; ; number++)
+        {
+            var name = $"{SequencePreferences.NamePrefix} {number}";
+
+            if (!Sequences.Any(item => item.Name == name))
+            {
+                return name;
+            }
+        }
+    }
+
+    private SequencePreferences ReadCurrent()
+    {
+        var data = new List<StepData>();
+
+        foreach (var item in Steps)
+        {
+            if (item.Step is ActionStep action)
+            {
+                if (action.Action is MouseButtonAction mouse)
+                {
+                    data.Add(new StepData
+                    {
+                        Type = "click",
+                        Button = mouse.Button,
+                        X = action.Position?.X,
+                        Y = action.Position?.Y
+                    });
+                }
+                else if (action.Action is KeyAction key)
+                {
+                    data.Add(new StepData { Type = "key", Key = key });
+                }
+            }
+            else if (item.Step is PauseStep pause)
+            {
+                data.Add(new StepData
+                {
+                    Type = "pause",
+                    Milliseconds = (int)pause.Duration.TotalMilliseconds
+                });
+            }
+        }
+
+        return new SequencePreferences
+        {
+            Steps = data,
+            UntilStopped = UntilStopped,
+            RepeatText = RepeatText
+        };
+    }
+
+    private void ShowSequence(SequencePreferences preferences)
+    {
+        Steps.Clear();
+
+        foreach (var data in preferences.Steps.Take(SequenceSettings.MaxSteps))
+        {
+            var item = ReadStep(data);
+
+            if (item != null)
+            {
+                Steps.Add(item);
+            }
+        }
+
+        UntilStopped = preferences.UntilStopped;
+        RepeatText = preferences.RepeatText;
+        FormError = "";
     }
 
     private StepItem? CreateClickStep()

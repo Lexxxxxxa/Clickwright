@@ -49,6 +49,13 @@
     <sys:String x:Key="Seq.Record">Record steps</sys:String>
     <sys:String x:Key="Seq.StopRecord">Stop recording ({0})</sys:String>
     <sys:String x:Key="Seq.ClearAll">Clear all</sys:String>
+    <sys:String x:Key="Seq.Select">Sequence</sys:String>
+    <sys:String x:Key="Seq.Name">Sequence name</sys:String>
+    <sys:String x:Key="Seq.New">New sequence</sys:String>
+    <sys:String x:Key="Seq.Rename">Rename sequence</sys:String>
+    <sys:String x:Key="Seq.Delete">Delete sequence</sys:String>
+    <sys:String x:Key="Seq.SaveName">Save name</sys:String>
+    <sys:String x:Key="Seq.CancelName">Cancel</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>

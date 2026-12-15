@@ -42,7 +42,7 @@ public partial class App : Application
         click.Restore(settings.ClickPreferences);
         var recorder = new AppInputRecorder(new WindowsInputRecorder());
         var sequence = new SequenceViewModel(pointPicker, recorder, settings);
-        sequence.Restore(settings.SequencePreferences);
+        sequence.Restore(settings.Sequences, settings.SelectedSequence);
         var viewModel = new MainViewModel(clickEngine, sequenceEngine, click, sequence, settings);
 
         var window = new MainWindow { DataContext = viewModel };
@@ -51,7 +51,8 @@ public partial class App : Application
             hotkey.Attach(window, () => viewModel.ToggleCommand.Execute(null));
             settings.RegisterHotkey();
         };
-        window.Closing += (_, _) => settings.SaveTabs(click.ToPreferences(), sequence.ToPreferences());
+        window.Closing += (_, _) => settings.SaveTabs(
+            click.ToPreferences(), sequence.ToPreferencesList(), sequence.SelectedIndex);
 
         tray.Attach(window);
         tray.Restoring += () => sequence.StopRecording(dropLastInput: true);
