@@ -96,4 +96,5 @@
     <sys:String x:Key="Err.KeyTaken">Die Taste {0} wird bereits verwendet. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.Autostart">Autostart konnte nicht geändert werden: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
+    <sys:String x:Key="Err.SequenceKey">Die Taste {0} startet eine Sequenz. Wähle eine andere Taste.</sys:String>
 </ResourceDictionary>

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Clickwright.App.Controls;
 using Clickwright.App.Localization;
 using Clickwright.Core.Actions;
 using Clickwright.Core.Engine;
@@ -53,8 +54,37 @@ public partial class MainViewModel : ObservableObject
 
     public string ButtonText => Loc.Get(IsRunning ? "Main.Stop" : "Main.Start");
 
+    public Task PressSequenceKeyAsync(int hotkeyId)
+    {
+        if (!IsRunning)
+        {
+            if (Sequence.IsRecording)
+            {
+                ErrorMessage = Loc.Get("Err.StopRecordingFirst");
+                return Task.CompletedTask;
+            }
+
+            if (!Sequence.SelectByHotkeyId(hotkeyId))
+            {
+                return Task.CompletedTask;
+            }
+        }
+
+        return RunAsync(CreateSequenceRun);
+    }
+
     [RelayCommand(AllowConcurrentExecutions = true)]
-    private async Task ToggleAsync()
+    private Task ToggleAsync()
+    {
+        if (SelectedTab == SequenceTab)
+        {
+            return RunAsync(CreateSequenceRun);
+        }
+
+        return RunAsync(CreateClickRun);
+    }
+
+    private async Task RunAsync(Func<Func<CancellationToken, Task>?> createRun)
     {
         if (IsRunning)
         {
@@ -68,7 +98,7 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
-        var run = SelectedTab == SequenceTab ? CreateSequenceRun() : CreateClickRun();
+        var run = createRun();
 
         if (run is null)
         {
@@ -106,9 +136,8 @@ public partial class MainViewModel : ObservableObject
             return null;
         }
 
-        if (IsStartStopKey(settings.Action))
+        if (RejectHotkey(settings.Action))
         {
-            ErrorMessage = StartStopKeyError();
             return null;
         }
 
@@ -123,20 +152,35 @@ public partial class MainViewModel : ObservableObject
             return null;
         }
 
-        if (settings.Steps.OfType<ActionStep>().Any(step => IsStartStopKey(step.Action)))
+        if (settings.Steps.OfType<ActionStep>().Any(step => RejectHotkey(step.Action)))
         {
-            ErrorMessage = StartStopKeyError();
             return null;
         }
 
         return token => _sequenceEngine.RunAsync(settings, token);
     }
 
-    private bool IsStartStopKey(InputAction action) =>
-        action is KeyAction key && key == Settings.StartStopKey;
+    private bool RejectHotkey(InputAction action)
+    {
+        if (action is not KeyAction key)
+        {
+            return false;
+        }
 
-    private string StartStopKeyError() =>
-        Loc.Format("Err.StartStopKey", Settings.StartStopKeyName);
+        if (key == Settings.StartStopKey)
+        {
+            ErrorMessage = Loc.Format("Err.StartStopKey", Settings.StartStopKeyName);
+            return true;
+        }
+
+        if (Settings.SequenceKeys.Contains(key))
+        {
+            ErrorMessage = Loc.Format("Err.SequenceKey", KeyText.Describe(key));
+            return true;
+        }
+
+        return false;
+    }
 
     private void RefreshLanguage()
     {

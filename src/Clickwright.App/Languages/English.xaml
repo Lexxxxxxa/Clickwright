@@ -95,4 +95,5 @@
     <sys:String x:Key="Err.KeyTaken">The key {0} is already in use. Choose another key.</sys:String>
     <sys:String x:Key="Err.Autostart">Could not change autostart: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">The record key must be a single key without Ctrl, Shift, Alt or Win.</sys:String>
+    <sys:String x:Key="Err.SequenceKey">The key {0} starts a sequence. Choose another key.</sys:String>
 </ResourceDictionary>

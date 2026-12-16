@@ -95,4 +95,5 @@
     <sys:String x:Key="Err.KeyTaken">Клавиша {0} уже используется. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.Autostart">Не удалось изменить автозапуск: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">Клавиша записи должна быть одиночной клавишей без Ctrl, Shift, Alt или Win.</sys:String>
+    <sys:String x:Key="Err.SequenceKey">Клавиша {0} запускает последовательность. Выберите другую клавишу.</sys:String>
 </ResourceDictionary>

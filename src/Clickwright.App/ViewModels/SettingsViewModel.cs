@@ -32,6 +32,8 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = "";
 
+    public IReadOnlyCollection<KeyAction> SequenceKeys { get; set; } = [];
+
     public string StartStopKeyName => KeyText.Describe(StartStopKey);
 
     public string RecordKeyName => KeyText.Describe(RecordKey);
@@ -179,7 +181,7 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
             return;
         }
 
-        if (key == RecordKey)
+        if (key == RecordKey || SequenceKeys.Contains(key))
         {
             ErrorMessage = Taken(key);
             Revert();
@@ -222,7 +224,7 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
             return;
         }
 
-        if (key == StartStopKey)
+        if (key == StartStopKey || SequenceKeys.Contains(key))
         {
             ErrorMessage = Taken(key);
             RevertRecordKey();
