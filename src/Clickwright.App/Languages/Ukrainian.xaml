@@ -56,6 +56,8 @@
     <sys:String x:Key="Seq.Delete">Видалити послідовність</sys:String>
     <sys:String x:Key="Seq.SaveName">Зберегти назву</sys:String>
     <sys:String x:Key="Seq.CancelName">Скасувати</sys:String>
+    <sys:String x:Key="Seq.RunKey">Клавіша запуску</sys:String>
+    <sys:String x:Key="Seq.ClearKey">Прибрати клавішу</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>
