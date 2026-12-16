@@ -31,25 +31,36 @@ public partial class App : Application
         var clickEngine = new ClickEngine(sender, delay, TimeProvider.System, Random.Shared);
         var sequenceEngine = new SequenceEngine(sender, delay);
 
-        var hotkey = new StartStopHotkey();
+        var hotkeys = new AppHotkeys();
         var tray = new TrayService();
         var autostart = new WindowsAutostart(Environment.ProcessPath ?? "");
-        var settings = new SettingsViewModel(store, hotkey, new ThemeService(), tray, autostart);
+        var settings = new SettingsViewModel(store, hotkeys, new ThemeService(), tray, autostart);
         settings.ApplyTheme();
 
         var pointPicker = new PointPicker();
         var click = new ClickViewModel(pointPicker);
         click.Restore(settings.ClickPreferences);
         var recorder = new AppInputRecorder(new WindowsInputRecorder());
-        var sequence = new SequenceViewModel(pointPicker, recorder, settings);
+        var sequence = new SequenceViewModel(pointPicker, recorder, settings, hotkeys);
         sequence.Restore(settings.Sequences, settings.SelectedSequence);
         var viewModel = new MainViewModel(clickEngine, sequenceEngine, click, sequence, settings);
 
         var window = new MainWindow { DataContext = viewModel };
         window.SourceInitialized += (_, _) =>
         {
-            hotkey.Attach(window, () => viewModel.ToggleCommand.Execute(null));
+            hotkeys.Attach(window, id =>
+            {
+                if (id == HotkeyIds.StartStop)
+                {
+                    viewModel.ToggleCommand.Execute(null);
+                }
+                else
+                {
+                    _ = viewModel.PressSequenceKeyAsync(id);
+                }
+            });
             settings.RegisterHotkey();
+            sequence.RegisterHotkeys();
         };
         window.Closing += (_, _) => settings.SaveTabs(
             click.ToPreferences(), sequence.ToPreferencesList(), sequence.SelectedIndex);

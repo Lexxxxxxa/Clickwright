@@ -47,9 +47,18 @@ public sealed record AppSettings
             sequences.Add(Sequence is { Steps: not null } ? Sequence : new SequencePreferences());
         }
 
+        var takenKeys = new HashSet<KeyAction> { StartStopKey, RecordKey };
+
         for (var i = 0; i < sequences.Count; i++)
         {
-            sequences[i] = sequences[i] with { Name = CleanName(sequences[i].Name, i) };
+            var hotkey = sequences[i].Hotkey;
+
+            if (hotkey != null && !takenKeys.Add(hotkey))
+            {
+                hotkey = null;
+            }
+
+            sequences[i] = sequences[i] with { Name = CleanName(sequences[i].Name, i), Hotkey = hotkey };
         }
 
         return this with

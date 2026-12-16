@@ -3,7 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
     <sys:String x:Key="Tab.Click">Click</sys:String>
-    <sys:String x:Key="Tab.Sequence">Sequence</sys:String>
+    <sys:String x:Key="Tab.Sequence">Macro</sys:String>
     <sys:String x:Key="Tab.Settings">Settings</sys:String>
 
     <sys:String x:Key="Click.Interval">Interval</sys:String>
@@ -49,13 +49,18 @@
     <sys:String x:Key="Seq.Record">Record steps</sys:String>
     <sys:String x:Key="Seq.StopRecord">Stop recording ({0})</sys:String>
     <sys:String x:Key="Seq.ClearAll">Clear all</sys:String>
-    <sys:String x:Key="Seq.Select">Sequence</sys:String>
-    <sys:String x:Key="Seq.Name">Sequence name</sys:String>
-    <sys:String x:Key="Seq.New">New sequence</sys:String>
-    <sys:String x:Key="Seq.Rename">Rename sequence</sys:String>
-    <sys:String x:Key="Seq.Delete">Delete sequence</sys:String>
+    <sys:String x:Key="Seq.Select">Macro</sys:String>
+    <sys:String x:Key="Seq.Name">Macro name</sys:String>
+    <sys:String x:Key="Seq.New">New macro</sys:String>
+    <sys:String x:Key="Seq.Rename">Rename macro</sys:String>
+    <sys:String x:Key="Seq.Delete">Delete macro</sys:String>
     <sys:String x:Key="Seq.SaveName">Save name</sys:String>
     <sys:String x:Key="Seq.CancelName">Cancel</sys:String>
+    <sys:String x:Key="Seq.RunKey">Macro key</sys:String>
+    <sys:String x:Key="Seq.ClearKey">Remove key</sys:String>
+    <sys:String x:Key="Seq.Times">Times</sys:String>
+    <sys:String x:Key="Seq.Forever">Forever</sys:String>
+    <sys:String x:Key="Seq.RecordKeyHint">Record key. Click, then press a key to change it.</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>
@@ -87,7 +92,7 @@
     <sys:String x:Key="Err.StartStopKey">The key {0} starts and stops clicking. Choose another key.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows rejected the input: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Stop recording first.</sys:String>
-    <sys:String x:Key="Err.TooManySteps">A sequence can have up to {0} steps.</sys:String>
+    <sys:String x:Key="Err.TooManySteps">A macro can have up to {0} steps.</sys:String>
     <sys:String x:Key="Err.Pause">Pause must be a whole number of ms from 1 to {0:N0}.</sys:String>
     <sys:String x:Key="Err.NoSteps">Add at least one step first.</sys:String>
     <sys:String x:Key="Err.RecordStart">Could not start recording: {0}</sys:String>
@@ -95,4 +100,5 @@
     <sys:String x:Key="Err.KeyTaken">The key {0} is already in use. Choose another key.</sys:String>
     <sys:String x:Key="Err.Autostart">Could not change autostart: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">The record key must be a single key without Ctrl, Shift, Alt or Win.</sys:String>
+    <sys:String x:Key="Err.SequenceKey">The key {0} starts a macro. Choose another key.</sys:String>
 </ResourceDictionary>

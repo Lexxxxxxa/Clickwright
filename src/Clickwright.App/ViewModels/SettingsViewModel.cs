@@ -10,7 +10,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Clickwright.App.ViewModels;
 
-public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey hotkey, IThemeService themes, ITrayService tray, IAutostart autostart) : ObservableObject
+public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, IThemeService themes, ITrayService tray, IAutostart autostart) : ObservableObject
 {
     private AppSettings _settings = store.Load();
 
@@ -31,6 +31,8 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
 
     [ObservableProperty]
     public partial string ErrorMessage { get; set; } = "";
+
+    public IReadOnlyCollection<KeyAction> SequenceKeys { get; set; } = [];
 
     public string StartStopKeyName => KeyText.Describe(StartStopKey);
 
@@ -95,7 +97,7 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
     public void ApplyTray() => tray.SetEnabled(MinimizeToTray);
 
     public void RegisterHotkey() =>
-        ErrorMessage = hotkey.TryRegister(StartStopKey) ? "" : Taken(StartStopKey);
+        ErrorMessage = hotkeys.TryRegister(HotkeyIds.StartStop, StartStopKey) ? "" : Taken(StartStopKey);
 
     private void ChangeTheme(AppTheme theme)
     {
@@ -179,14 +181,14 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
             return;
         }
 
-        if (key == RecordKey)
+        if (key == RecordKey || SequenceKeys.Contains(key))
         {
             ErrorMessage = Taken(key);
             Revert();
             return;
         }
 
-        if (!hotkey.TryRegister(key))
+        if (!hotkeys.TryRegister(HotkeyIds.StartStop, key))
         {
             ErrorMessage = Taken(key);
             Revert();
@@ -222,7 +224,7 @@ public partial class SettingsViewModel(ISettingsStore store, IStartStopHotkey ho
             return;
         }
 
-        if (key == StartStopKey)
+        if (key == StartStopKey || SequenceKeys.Contains(key))
         {
             ErrorMessage = Taken(key);
             RevertRecordKey();

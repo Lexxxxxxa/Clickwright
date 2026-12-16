@@ -16,10 +16,11 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace Clickwright.App.ViewModels;
 
 public partial class SequenceViewModel(
-    IPointPicker pointPicker, IInputRecorder inputRecorder, SettingsViewModel settings)
+    IPointPicker pointPicker, IInputRecorder inputRecorder, SettingsViewModel settings, IHotkeys hotkeys)
     : ObservableObject
 {
     private SequenceRecorder? _recorder;
+    private int _nextHotkeyId = HotkeyIds.FirstSequence;
 
     public IReadOnlyList<Option<StepKind>> Kinds { get; } =
     [
@@ -45,8 +46,8 @@ public partial class SequenceViewModel(
 
     public IReadOnlyList<Option<bool>> RepeatOptions { get; } =
     [
-        new(false, "Repeat.Times"),
-        new(true, "Repeat.Forever")
+        new(false, "Seq.Times"),
+        new(true, "Seq.Forever")
     ];
 
     public ObservableCollection<SequenceItem> Sequences { get; } = [];
@@ -109,6 +110,12 @@ public partial class SequenceViewModel(
 
     public int SelectedIndex => SelectedSequence == null ? 0 : Sequences.IndexOf(SelectedSequence);
 
+    public KeyAction? Hotkey
+    {
+        get => SelectedSequence?.Hotkey;
+        set => ChangeHotkey(value);
+    }
+
     public string RecordButtonText => IsRecording
         ? Loc.Format("Seq.StopRecord", settings.RecordKeyName)
         : Loc.Get("Seq.Record");
@@ -131,6 +138,8 @@ public partial class SequenceViewModel(
         {
             ShowSequence(value.Data);
         }
+
+        OnPropertyChanged(nameof(Hotkey));
     }
 
     public bool TryCreateSettings(
@@ -176,11 +185,40 @@ public partial class SequenceViewModel(
 
         foreach (var data in sequences)
         {
-            Sequences.Add(new SequenceItem(data));
+            Sequences.Add(new SequenceItem(data, _nextHotkeyId++));
         }
 
         SelectedSequence = Sequences[selected];
+        UpdateSequenceKeys();
         NotifySequenceCommands();
+    }
+
+    public void RegisterHotkeys()
+    {
+        foreach (var item in Sequences)
+        {
+            if (item.Hotkey is { } key && !hotkeys.TryRegister(item.HotkeyId, key))
+            {
+                item.Hotkey = null;
+                settings.ErrorMessage = Taken(key);
+            }
+        }
+
+        UpdateSequenceKeys();
+        OnPropertyChanged(nameof(Hotkey));
+    }
+
+    public bool SelectByHotkeyId(int id)
+    {
+        var item = Sequences.FirstOrDefault(entry => entry.HotkeyId == id);
+
+        if (item == null)
+        {
+            return false;
+        }
+
+        SelectedSequence = item;
+        return true;
     }
 
     public void StopRecording(bool dropLastInput = false)
@@ -232,7 +270,8 @@ public partial class SequenceViewModel(
     [RelayCommand(CanExecute = nameof(CanAddSequence))]
     private void AddSequence()
     {
-        var item = new SequenceItem(new SequencePreferences { Name = NextSequenceName() });
+        var item = new SequenceItem(
+            new SequencePreferences { Name = NextSequenceName() }, _nextHotkeyId++);
         Sequences.Add(item);
         SelectedSequence = item;
         NotifySequenceCommands();
@@ -281,8 +320,13 @@ public partial class SequenceViewModel(
         var index = Sequences.IndexOf(removed);
         SelectedSequence = Sequences[index == 0 ? 1 : index - 1];
         Sequences.Remove(removed);
+        hotkeys.Unregister(removed.HotkeyId);
+        UpdateSequenceKeys();
         NotifySequenceCommands();
     }
+
+    [RelayCommand]
+    private void ClearHotkey() => Hotkey = null;
 
     private bool CanAddSequence() => Sequences.Count < AppSettings.MaxSequences;
 
@@ -389,6 +433,54 @@ public partial class SequenceViewModel(
             YText = point.Y.ToString(CultureInfo.InvariantCulture);
         }
     }
+
+    private void ChangeHotkey(KeyAction? key)
+    {
+        var item = SelectedSequence;
+
+        if (item == null || key == item.Hotkey)
+        {
+            return;
+        }
+
+        if (key == null)
+        {
+            hotkeys.Unregister(item.HotkeyId);
+            item.Hotkey = null;
+            FormError = "";
+            UpdateSequenceKeys();
+            OnPropertyChanged(nameof(Hotkey));
+            return;
+        }
+
+        if (KeyText.IsModifier(System.Windows.Input.KeyInterop.KeyFromVirtualKey(key.KeyCode)))
+        {
+            RevertHotkey();
+            return;
+        }
+
+        var taken = key == settings.StartStopKey
+            || key == settings.RecordKey
+            || Sequences.Any(other => other != item && other.Hotkey == key);
+
+        if (taken || !hotkeys.TryRegister(item.HotkeyId, key))
+        {
+            FormError = Taken(key);
+            RevertHotkey();
+            return;
+        }
+
+        item.Hotkey = key;
+        FormError = "";
+        UpdateSequenceKeys();
+        OnPropertyChanged(nameof(Hotkey));
+    }
+
+    private void RevertHotkey() =>
+        SynchronizationContext.Current?.Post(_ => OnPropertyChanged(nameof(Hotkey)), null);
+
+    private void UpdateSequenceKeys() =>
+        settings.SequenceKeys = [.. Sequences.Select(item => item.Hotkey).OfType<KeyAction>()];
 
     private void NotifySequenceCommands()
     {
@@ -587,4 +679,7 @@ public partial class SequenceViewModel(
 
     private static StepItem MakePauseItem(int milliseconds) =>
         new(new PauseStep(TimeSpan.FromMilliseconds(milliseconds)), Loc.Format("Step.Wait", milliseconds));
+
+    private static string Taken(KeyAction key) =>
+        Loc.Format("Err.KeyTaken", KeyText.Describe(key));
 }
