@@ -46,8 +46,8 @@ public partial class SequenceViewModel(
 
     public IReadOnlyList<Option<bool>> RepeatOptions { get; } =
     [
-        new(false, "Repeat.Times"),
-        new(true, "Repeat.Forever")
+        new(false, "Seq.Times"),
+        new(true, "Seq.Forever")
     ];
 
     public ObservableCollection<SequenceItem> Sequences { get; } = [];

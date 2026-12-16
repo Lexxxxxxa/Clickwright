@@ -58,6 +58,9 @@
     <sys:String x:Key="Seq.CancelName">Cancel</sys:String>
     <sys:String x:Key="Seq.RunKey">Sequence key</sys:String>
     <sys:String x:Key="Seq.ClearKey">Remove key</sys:String>
+    <sys:String x:Key="Seq.Times">Times</sys:String>
+    <sys:String x:Key="Seq.Forever">Forever</sys:String>
+    <sys:String x:Key="Seq.RecordKeyHint">Record key. Click, then press a key to change it.</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>

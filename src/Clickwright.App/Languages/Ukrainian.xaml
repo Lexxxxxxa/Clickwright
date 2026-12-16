@@ -58,6 +58,9 @@
     <sys:String x:Key="Seq.CancelName">Скасувати</sys:String>
     <sys:String x:Key="Seq.RunKey">Клавіша запуску</sys:String>
     <sys:String x:Key="Seq.ClearKey">Прибрати клавішу</sys:String>
+    <sys:String x:Key="Seq.Times">Разів</sys:String>
+    <sys:String x:Key="Seq.Forever">Безкінечно</sys:String>
+    <sys:String x:Key="Seq.RecordKeyHint">Клавіша запису. Натисніть і оберіть нову клавішу.</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>
