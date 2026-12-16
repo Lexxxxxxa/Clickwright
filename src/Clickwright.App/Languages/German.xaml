@@ -3,7 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
     <sys:String x:Key="Tab.Click">Klicken</sys:String>
-    <sys:String x:Key="Tab.Sequence">Ablauf</sys:String>
+    <sys:String x:Key="Tab.Sequence">Makro</sys:String>
     <sys:String x:Key="Tab.Settings">Einstellungen</sys:String>
 
     <sys:String x:Key="Click.Interval">Intervall</sys:String>
@@ -50,14 +50,14 @@
     <sys:String x:Key="Seq.Record">Schritte aufzeichnen</sys:String>
     <sys:String x:Key="Seq.StopRecord">Aufzeichnung beenden ({0})</sys:String>
     <sys:String x:Key="Seq.ClearAll">Alle entfernen</sys:String>
-    <sys:String x:Key="Seq.Select">Sequenz</sys:String>
-    <sys:String x:Key="Seq.Name">Name der Sequenz</sys:String>
-    <sys:String x:Key="Seq.New">Neue Sequenz</sys:String>
-    <sys:String x:Key="Seq.Rename">Sequenz umbenennen</sys:String>
-    <sys:String x:Key="Seq.Delete">Sequenz löschen</sys:String>
+    <sys:String x:Key="Seq.Select">Makro</sys:String>
+    <sys:String x:Key="Seq.Name">Name des Makros</sys:String>
+    <sys:String x:Key="Seq.New">Neues Makro</sys:String>
+    <sys:String x:Key="Seq.Rename">Makro umbenennen</sys:String>
+    <sys:String x:Key="Seq.Delete">Makro löschen</sys:String>
     <sys:String x:Key="Seq.SaveName">Namen speichern</sys:String>
     <sys:String x:Key="Seq.CancelName">Abbrechen</sys:String>
-    <sys:String x:Key="Seq.RunKey">Taste der Sequenz</sys:String>
+    <sys:String x:Key="Seq.RunKey">Taste des Makros</sys:String>
     <sys:String x:Key="Seq.ClearKey">Taste entfernen</sys:String>
     <sys:String x:Key="Seq.Times">Mal</sys:String>
     <sys:String x:Key="Seq.Forever">Endlos</sys:String>
@@ -93,7 +93,7 @@
     <sys:String x:Key="Err.StartStopKey">Die Taste {0} startet und beendet das Klicken. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows hat die Eingabe abgelehnt: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Beende zuerst die Aufzeichnung.</sys:String>
-    <sys:String x:Key="Err.TooManySteps">Ein Ablauf kann bis zu {0} Schritte haben.</sys:String>
+    <sys:String x:Key="Err.TooManySteps">Ein Makro kann bis zu {0} Schritte haben.</sys:String>
     <sys:String x:Key="Err.Pause">Die Pause muss eine ganze Zahl in ms von 1 bis {0:N0} sein.</sys:String>
     <sys:String x:Key="Err.NoSteps">Füge zuerst mindestens einen Schritt hinzu.</sys:String>
     <sys:String x:Key="Err.RecordStart">Aufzeichnung konnte nicht gestartet werden: {0}</sys:String>
@@ -101,5 +101,5 @@
     <sys:String x:Key="Err.KeyTaken">Die Taste {0} wird bereits verwendet. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.Autostart">Autostart konnte nicht geändert werden: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
-    <sys:String x:Key="Err.SequenceKey">Die Taste {0} startet eine Sequenz. Wähle eine andere Taste.</sys:String>
+    <sys:String x:Key="Err.SequenceKey">Die Taste {0} startet ein Makro. Wähle eine andere Taste.</sys:String>
 </ResourceDictionary>

@@ -4,7 +4,7 @@ namespace Clickwright.Core.Settings;
 
 public sealed record SequencePreferences
 {
-    public const string NamePrefix = "Sequence";
+    public const string NamePrefix = "Macro";
 
     public const int MaxNameLength = 30;
 

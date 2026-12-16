@@ -3,7 +3,7 @@
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
     <sys:String x:Key="Tab.Click">Клик</sys:String>
-    <sys:String x:Key="Tab.Sequence">Последовательность</sys:String>
+    <sys:String x:Key="Tab.Sequence">Макрос</sys:String>
     <sys:String x:Key="Tab.Settings">Настройки</sys:String>
 
     <sys:String x:Key="Click.Interval">Интервал</sys:String>
@@ -49,11 +49,11 @@
     <sys:String x:Key="Seq.Record">Записать шаги</sys:String>
     <sys:String x:Key="Seq.StopRecord">Остановить запись ({0})</sys:String>
     <sys:String x:Key="Seq.ClearAll">Очистить всё</sys:String>
-    <sys:String x:Key="Seq.Select">Последовательность</sys:String>
-    <sys:String x:Key="Seq.Name">Название последовательности</sys:String>
-    <sys:String x:Key="Seq.New">Новая последовательность</sys:String>
-    <sys:String x:Key="Seq.Rename">Переименовать последовательность</sys:String>
-    <sys:String x:Key="Seq.Delete">Удалить последовательность</sys:String>
+    <sys:String x:Key="Seq.Select">Макрос</sys:String>
+    <sys:String x:Key="Seq.Name">Название макроса</sys:String>
+    <sys:String x:Key="Seq.New">Новый макрос</sys:String>
+    <sys:String x:Key="Seq.Rename">Переименовать макрос</sys:String>
+    <sys:String x:Key="Seq.Delete">Удалить макрос</sys:String>
     <sys:String x:Key="Seq.SaveName">Сохранить название</sys:String>
     <sys:String x:Key="Seq.CancelName">Отмена</sys:String>
     <sys:String x:Key="Seq.RunKey">Клавиша запуска</sys:String>
@@ -92,7 +92,7 @@
     <sys:String x:Key="Err.StartStopKey">Клавиша {0} запускает и останавливает клики. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows отклонила ввод: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Сначала остановите запись.</sys:String>
-    <sys:String x:Key="Err.TooManySteps">В последовательности может быть до {0} шагов.</sys:String>
+    <sys:String x:Key="Err.TooManySteps">В макросе может быть до {0} шагов.</sys:String>
     <sys:String x:Key="Err.Pause">Пауза — целое число мс от 1 до {0:N0}.</sys:String>
     <sys:String x:Key="Err.NoSteps">Сначала добавьте хотя бы один шаг.</sys:String>
     <sys:String x:Key="Err.RecordStart">Не удалось начать запись: {0}</sys:String>
@@ -100,5 +100,5 @@
     <sys:String x:Key="Err.KeyTaken">Клавиша {0} уже используется. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.Autostart">Не удалось изменить автозапуск: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">Клавиша записи должна быть одиночной клавишей без Ctrl, Shift, Alt или Win.</sys:String>
-    <sys:String x:Key="Err.SequenceKey">Клавиша {0} запускает последовательность. Выберите другую клавишу.</sys:String>
+    <sys:String x:Key="Err.SequenceKey">Клавиша {0} запускает макрос. Выберите другую клавишу.</sys:String>
 </ResourceDictionary>

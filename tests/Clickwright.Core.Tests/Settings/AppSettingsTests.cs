@@ -14,7 +14,7 @@ public sealed class AppSettingsTests
         }.Normalized();
 
         var sequence = Assert.Single(settings.Sequences);
-        Assert.Equal("Sequence 1", sequence.Name);
+        Assert.Equal("Macro 1", sequence.Name);
         Assert.Equal("5", sequence.RepeatText);
         Assert.True(sequence.UntilStopped);
         Assert.Null(settings.Sequence);
@@ -26,7 +26,7 @@ public sealed class AppSettingsTests
         var settings = new AppSettings().Normalized();
 
         var sequence = Assert.Single(settings.Sequences);
-        Assert.Equal("Sequence 1", sequence.Name);
+        Assert.Equal("Macro 1", sequence.Name);
         Assert.Empty(sequence.Steps);
     }
 
@@ -35,11 +35,11 @@ public sealed class AppSettingsTests
     {
         var settings = new AppSettings
         {
-            Sequences = [new SequencePreferences { Name = "SequenceNew" }, new SequencePreferences { Name = "SequenceNew2" }],
-            Sequence = new SequencePreferences { Name = "SequenceOld" }
+            Sequences = [new SequencePreferences { Name = "MacroNew" }, new SequencePreferences { Name = "MacroNew2" }],
+            Sequence = new SequencePreferences { Name = "MacroOld" }
         }.Normalized();
 
-        Assert.Equal(["SequenceNew", "SequenceNew2"], settings.Sequences.Select(item => item.Name));
+        Assert.Equal(["MacroNew", "MacroNew2"], settings.Sequences.Select(item => item.Name));
         Assert.Null(settings.Sequence);
     }
 
@@ -67,13 +67,13 @@ public sealed class AppSettingsTests
             Sequences =
             [
                 new SequencePreferences { Name = "   " },
-                new SequencePreferences { Name = "  SequenceNew  " },
+                new SequencePreferences { Name = "  MacroNew  " },
                 new SequencePreferences { Name = longName }
             ]
         }.Normalized();
 
-        Assert.Equal("Sequence 1", settings.Sequences[0].Name);
-        Assert.Equal("SequenceNew", settings.Sequences[1].Name);
+        Assert.Equal("Macro 1", settings.Sequences[0].Name);
+        Assert.Equal("MacroNew", settings.Sequences[1].Name);
         Assert.Equal(SequencePreferences.MaxNameLength, settings.Sequences[2].Name.Length);
     }
 
