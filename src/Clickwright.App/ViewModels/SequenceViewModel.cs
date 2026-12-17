@@ -353,7 +353,8 @@ public partial class SequenceViewModel(
 
         try
         {
-            inputRecorder.Start(settings.RecordKey, OnRecordedInput, () => StopRecording());
+            inputRecorder.Start(
+                settings.RecordKey, OnRecordedInput, OnRecordedMouse, () => StopRecording());
         }
         catch (Win32Exception exception)
         {
@@ -374,6 +375,23 @@ public partial class SequenceViewModel(
         }
 
         _recorder?.Add(action, position);
+
+        if (_recorder is { IsFull: true })
+        {
+            StopRecording();
+        }
+    }
+
+    private void OnRecordedMouse(MouseButton button, ScreenPoint position, bool isDown)
+    {
+        if (isDown)
+        {
+            _recorder?.Press(button, position);
+        }
+        else
+        {
+            _recorder?.Release(button, position);
+        }
 
         if (_recorder is { IsFull: true })
         {
