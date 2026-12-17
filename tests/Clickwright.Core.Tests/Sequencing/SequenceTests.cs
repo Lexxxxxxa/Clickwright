@@ -52,7 +52,8 @@ public sealed class SequenceTests
         var sender = new FakeSender { Position = new ScreenPoint(0, 0) };
         var engine = new SequenceEngine(sender, new FakeDelay());
         var settings = new SequenceSettings(
-            [new MoveStep(new ScreenPoint(100, 0), TimeSpan.FromMilliseconds(40))]);
+            [new MoveStep(new ScreenPoint(100, 0), TimeSpan.FromMilliseconds(40))],
+            repeat: 1);
 
         await engine.RunAsync(settings, TestContext.Current.CancellationToken);
 
@@ -65,7 +66,8 @@ public sealed class SequenceTests
         var delay = new FakeDelay();
         var engine = new SequenceEngine(new FakeSender(), delay);
         var settings = new SequenceSettings(
-            [new MoveStep(new ScreenPoint(100, 0), TimeSpan.FromMilliseconds(40))]);
+            [new MoveStep(new ScreenPoint(100, 0), TimeSpan.FromMilliseconds(40))],
+            repeat: 1);
 
         await engine.RunAsync(settings, TestContext.Current.CancellationToken);
 
@@ -79,7 +81,8 @@ public sealed class SequenceTests
         var sender = new FakeSender();
         var engine = new SequenceEngine(sender, new FakeDelay());
         var settings = new SequenceSettings(
-            [new MoveStep(new ScreenPoint(50, 50), TimeSpan.FromMilliseconds(1))]);
+            [new MoveStep(new ScreenPoint(50, 50), TimeSpan.FromMilliseconds(1))],
+            repeat: 1);
 
         await engine.RunAsync(settings, TestContext.Current.CancellationToken);
 
@@ -92,7 +95,8 @@ public sealed class SequenceTests
         var sender = new FakeSender();
         var engine = new SequenceEngine(sender, new FakeDelay());
         var settings = new SequenceSettings(
-            [new DragStep(MouseButton.Left, new ScreenPoint(10, 20), new ScreenPoint(50, 20), TimeSpan.FromMilliseconds(40))]);
+            [new DragStep(MouseButton.Left, new ScreenPoint(10, 20), new ScreenPoint(50, 20), TimeSpan.FromMilliseconds(40))],
+            repeat: 1);
 
         await engine.RunAsync(settings, TestContext.Current.CancellationToken);
 
