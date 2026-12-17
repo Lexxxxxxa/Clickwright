@@ -59,7 +59,15 @@ public sealed class SequenceTests
     {
         public List<string> Events { get; } = [];
 
-        public void MoveTo(ScreenPoint point) => Events.Add($"move {point.X},{point.Y}");
+        public ScreenPoint Position { get; set; }
+
+        public ScreenPoint GetPosition() => Position;
+
+        public void MoveTo(ScreenPoint point)
+        {
+            Position = point;
+            Events.Add($"move {point.X},{point.Y}");
+        }
 
         public void Press(InputAction action) => Events.Add($"press {Name(action)}");
 

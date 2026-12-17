@@ -7,6 +7,8 @@ namespace Clickwright.Infrastructure.Input;
 
 public sealed class WindowsInputSender : IInputSender
 {
+    public ScreenPoint GetPosition() => WindowsCursor.GetPosition();
+
     public void MoveTo(ScreenPoint point)
     {
         if (!NativeMethods.SetCursorPos(point.X, point.Y))

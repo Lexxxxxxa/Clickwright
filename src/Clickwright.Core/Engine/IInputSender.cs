@@ -4,6 +4,8 @@ namespace Clickwright.Core.Engine;
 
 public interface IInputSender
 {
+    ScreenPoint GetPosition();
+
     void MoveTo(ScreenPoint point);
 
     void Press(InputAction action);
