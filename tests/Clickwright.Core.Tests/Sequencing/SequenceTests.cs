@@ -141,6 +141,79 @@ public sealed class SequenceTests
                 new ScreenPoint(2, 2),
                 PauseStep.Maximum + TimeSpan.FromMilliseconds(1)));
 
+    [Fact]
+    public async Task Path_moves_through_every_point_and_waits_between_them()
+    {
+        var sender = new FakeSender();
+        var delay = new FakeDelay();
+        var engine = new SequenceEngine(sender, delay);
+        var settings = new SequenceSettings(
+            [new PathStep([Point(10, 10, 0), Point(20, 10, 5), Point(30, 15, 7)])],
+            repeat: 1);
+
+        await engine.RunAsync(settings, TestContext.Current.CancellationToken);
+
+        Assert.Equal(["move 10,10", "move 20,10", "move 30,15"], sender.Events);
+        Assert.Equal(
+            [TimeSpan.FromMilliseconds(5), TimeSpan.FromMilliseconds(7)],
+            delay.Waits.Skip(1).Take(2));
+    }
+
+    [Fact]
+    public async Task Path_does_not_press_any_button()
+    {
+        var sender = new FakeSender();
+        var engine = new SequenceEngine(sender, new FakeDelay());
+        var settings = new SequenceSettings([new PathStep([Point(1, 1, 0), Point(2, 2, 3)])], repeat: 1);
+
+        await engine.RunAsync(settings, TestContext.Current.CancellationToken);
+
+        Assert.All(sender.Events, entry => Assert.StartsWith("move", entry));
+    }
+
+    [Fact]
+    public async Task Path_stops_when_cancelled()
+    {
+        var sender = new FakeSender();
+        using var cancellation = new CancellationTokenSource();
+        var delay = new FakeDelay { OnWait = count => { if (count == 2) cancellation.Cancel(); } };
+        var engine = new SequenceEngine(sender, delay);
+        var settings = new SequenceSettings(
+            [new PathStep([Point(10, 10, 0), Point(20, 10, 5), Point(30, 10, 5)])]);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => engine.RunAsync(settings, cancellation.Token));
+
+        Assert.Equal(["move 10,10"], sender.Events);
+    }
+
+    [Fact]
+    public void Path_adds_up_its_delays() =>
+        Assert.Equal(
+            TimeSpan.FromMilliseconds(12),
+            new PathStep([Point(1, 1, 0), Point(2, 2, 5), Point(3, 3, 7)]).Duration);
+
+    [Fact]
+    public void Rejects_a_path_with_one_point() =>
+        Assert.Throws<ArgumentException>(() => new PathStep([Point(1, 1, 0)]));
+
+    [Fact]
+    public void Rejects_a_path_with_a_negative_delay() =>
+        Assert.Throws<ArgumentException>(() => new PathStep([Point(1, 1, 0), Point(2, 2, -1)]));
+
+    [Fact]
+    public void Rejects_a_path_with_too_many_points() =>
+        Assert.Throws<ArgumentException>(
+            () => new PathStep([.. Enumerable.Range(0, PathStep.MaxPoints + 1).Select(i => Point(i, 0, 1))]));
+
+    [Fact]
+    public void Rejects_a_path_longer_than_the_limit() =>
+        Assert.Throws<ArgumentException>(
+            () => new PathStep([Point(1, 1, 0), new PathPoint(new ScreenPoint(2, 2), PauseStep.Maximum + TimeSpan.FromMilliseconds(1))]));
+
+    private static PathPoint Point(int x, int y, int milliseconds) =>
+        new(new ScreenPoint(x, y), TimeSpan.FromMilliseconds(milliseconds));
+
     private sealed class FakeDelay : IDelay
     {
         public List<TimeSpan> Waits { get; } = [];
