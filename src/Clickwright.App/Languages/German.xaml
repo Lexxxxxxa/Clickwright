@@ -88,7 +88,8 @@
     <sys:String x:Key="Step.Wait">Warte {0} ms</sys:String>
     <sys:String x:Key="Step.Move">Bewege zu {0} in {1} ms</sys:String>
     <sys:String x:Key="Step.Drag">Ziehen: {0}, {1} → {2}</sys:String>
-
+    <sys:String x:Key="Step.Path">Pfad folgen: {0} Punkte, {1} ms</sys:String>
+    
     <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
     <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
     <sys:String x:Key="Err.Interval">Intervall: jedes Feld eine ganze Zahl bis 999999, insgesamt mindestens 1 ms.</sys:String>

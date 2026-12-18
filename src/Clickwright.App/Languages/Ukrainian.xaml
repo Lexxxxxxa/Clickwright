@@ -88,7 +88,8 @@
     <sys:String x:Key="Step.Wait">Чекати {0} мс</sys:String>
     <sys:String x:Key="Step.Move">Перемістити в {0} за {1} мс</sys:String>
     <sys:String x:Key="Step.Drag">Перетягнути: {0}, {1} → {2}</sys:String>
-
+    <sys:String x:Key="Step.Path">Пройти шляхом: {0} точок, {1} мс</sys:String>
+    
     <sys:String x:Key="Err.ChooseKey">Спочатку виберіть клавішу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо не можна утримувати. Виберіть одинарний або подвійний клік.</sys:String>
     <sys:String x:Key="Err.Interval">Інтервал: у кожному полі ціле число до 999999, разом не менше 1 мс.</sys:String>

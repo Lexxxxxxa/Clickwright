@@ -32,6 +32,9 @@ public sealed class SequenceEngine(IInputSender sender, IDelay delay)
                     case DragStep drag:
                         await DragAsync(drag, cancellationToken);
                         break;
+                    case PathStep path:
+                        await FollowAsync(path, cancellationToken);
+                        break;
                     default:
                         throw new NotSupportedException($"Unknown step: {step.GetType().Name}");
                 }
@@ -72,6 +75,19 @@ public sealed class SequenceEngine(IInputSender sender, IDelay delay)
         finally
         {
             sender.Release(action);
+        }
+    }
+
+    private async Task FollowAsync(PathStep step, CancellationToken cancellationToken)
+    {
+        foreach (var point in step.Points)
+        {
+            if (point.Delay > TimeSpan.Zero)
+            {
+                await delay.WaitAsync(point.Delay, cancellationToken);
+            }
+
+            sender.MoveTo(point.Position);
         }
     }
 

@@ -655,9 +655,9 @@ public partial class SequenceViewModel(
             return MakeMoveItem(move);
         }
 
-        if (step is DragStep drag)
+        if (step is PathStep path)
         {
-            return MakeDragItem(drag);
+            return MakePathItem(path);
         }
 
         if (step is ActionStep action)
@@ -697,6 +697,9 @@ public partial class SequenceViewModel(
         return new StepItem(
             step, Loc.Format("Step.Drag", buttonName, DescribePoint(step.From), DescribePoint(step.To)));
     }
+
+    private static StepItem MakePathItem(PathStep step) =>
+        new(step, Loc.Format("Step.Path", step.Points.Count, (int)step.Duration.TotalMilliseconds));
 
     private static StepItem MakeMoveItem(MoveStep step) =>
         new(step, Loc.Format("Step.Move", DescribePoint(step.Target), (int)step.Duration.TotalMilliseconds));

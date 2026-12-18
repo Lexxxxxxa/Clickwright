@@ -88,6 +88,7 @@
     <sys:String x:Key="Step.Wait">Wait {0} ms</sys:String>
     <sys:String x:Key="Step.Move">Move to {0} in {1} ms</sys:String>
     <sys:String x:Key="Step.Drag">Drag: {0}, {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Path">Follow path: {0} points, {1} ms</sys:String>
 
     <sys:String x:Key="Err.ChooseKey">Choose a key first.</sys:String>
     <sys:String x:Key="Err.WheelHold">The wheel cannot be held. Choose Single or Double.</sys:String>

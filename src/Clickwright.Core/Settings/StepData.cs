@@ -19,4 +19,6 @@ public sealed record StepData
     public KeyAction? Key { get; init; }
 
     public int Milliseconds { get; init; }
+
+    public List<PathPointData>? Points { get; init; }
 }

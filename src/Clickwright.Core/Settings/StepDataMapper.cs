@@ -35,6 +35,11 @@ public static class StepDataMapper
             ToY = drag.To.Y,
             Milliseconds = Milliseconds(drag.Duration)
         },
+        PathStep path => new StepData
+        {
+            Type = "path",
+            Points = [.. path.Points.Select(ToPointData)]
+        },
         _ => null
     };
 
@@ -55,6 +60,8 @@ public static class StepDataMapper
             "drag" when Enum.IsDefined(data.Button) && IsValid(duration)
                 && ReadPoint(data.X, data.Y) is { } from && ReadPoint(data.ToX, data.ToY) is { } to =>
                 new DragStep(data.Button, from, to, duration),
+            "path" when ReadPath(data.Points) is { } points && PathStep.IsValid(points) =>
+                new PathStep(points),
             _ => null
         };
     }
@@ -66,4 +73,16 @@ public static class StepDataMapper
 
     private static ScreenPoint? ReadPoint(int? x, int? y) =>
         x is { } px && y is { } py ? new ScreenPoint(px, py) : null;
+
+    private static PathPointData ToPointData(PathPoint point) => new()
+    {
+        X = point.Position.X,
+        Y = point.Position.Y,
+        Milliseconds = Milliseconds(point.Delay)
+    };
+
+    private static List<PathPoint>? ReadPath(List<PathPointData>? points) =>
+        points?.Select(point =>
+                new PathPoint(new ScreenPoint(point.X, point.Y), TimeSpan.FromMilliseconds(point.Milliseconds)))
+            .ToList();
 }
