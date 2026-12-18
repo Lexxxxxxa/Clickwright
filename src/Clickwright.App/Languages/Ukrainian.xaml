@@ -83,6 +83,8 @@
     <sys:String x:Key="Step.Cursor">курсор</sys:String>
     <sys:String x:Key="Step.Press">Натиснути {0}</sys:String>
     <sys:String x:Key="Step.Wait">Чекати {0} мс</sys:String>
+    <sys:String x:Key="Step.Move">Перемістити в {0} за {1} мс</sys:String>
+    <sys:String x:Key="Step.Drag">Перетягнути: {0}, {1} → {2}</sys:String>
 
     <sys:String x:Key="Err.ChooseKey">Спочатку виберіть клавішу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо не можна утримувати. Виберіть одинарний або подвійний клік.</sys:String>

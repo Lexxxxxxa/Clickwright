@@ -101,6 +101,8 @@ public class ClickEngineTests
 
         public bool FailOnPress { get; set; }
 
+        public ScreenPoint GetPosition() => default;
+
         public void MoveTo(ScreenPoint point) => Log.Add($"move {point.X},{point.Y}");
 
         public void Press(InputAction action)

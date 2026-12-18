@@ -12,6 +12,10 @@ public sealed record StepData
 
     public int? Y { get; init; }
 
+    public int? ToX { get; init; }
+
+    public int? ToY { get; init; }
+
     public KeyAction? Key { get; init; }
 
     public int Milliseconds { get; init; }

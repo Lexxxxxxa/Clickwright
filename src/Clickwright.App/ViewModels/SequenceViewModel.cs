@@ -353,7 +353,8 @@ public partial class SequenceViewModel(
 
         try
         {
-            inputRecorder.Start(settings.RecordKey, OnRecordedInput, () => StopRecording());
+            inputRecorder.Start(
+                settings.RecordKey, OnRecordedInput, OnRecordedMouse, () => StopRecording());
         }
         catch (Win32Exception exception)
         {
@@ -374,6 +375,23 @@ public partial class SequenceViewModel(
         }
 
         _recorder?.Add(action, position);
+
+        if (_recorder is { IsFull: true })
+        {
+            StopRecording();
+        }
+    }
+
+    private void OnRecordedMouse(MouseButton button, ScreenPoint position, bool isDown)
+    {
+        if (isDown)
+        {
+            _recorder?.Press(button, position);
+        }
+        else
+        {
+            _recorder?.Release(button, position);
+        }
 
         if (_recorder is { IsFull: true })
         {
@@ -503,36 +521,10 @@ public partial class SequenceViewModel(
 
     private SequencePreferences ReadCurrent()
     {
-        var data = new List<StepData>();
-
-        foreach (var item in Steps)
-        {
-            if (item.Step is ActionStep action)
-            {
-                if (action.Action is MouseButtonAction mouse)
-                {
-                    data.Add(new StepData
-                    {
-                        Type = "click",
-                        Button = mouse.Button,
-                        X = action.Position?.X,
-                        Y = action.Position?.Y
-                    });
-                }
-                else if (action.Action is KeyAction key)
-                {
-                    data.Add(new StepData { Type = "key", Key = key });
-                }
-            }
-            else if (item.Step is PauseStep pause)
-            {
-                data.Add(new StepData
-                {
-                    Type = "pause",
-                    Milliseconds = (int)pause.Duration.TotalMilliseconds
-                });
-            }
-        }
+        var data = Steps
+            .Select(item => StepDataMapper.ToData(item.Step))
+            .OfType<StepData>()
+            .ToList();
 
         return new SequencePreferences
         {
@@ -610,31 +602,9 @@ public partial class SequenceViewModel(
 
     private StepItem? ReadStep(StepData data)
     {
-        if (data.Type == "click" && Enum.IsDefined(data.Button))
-        {
-            ScreenPoint? position = null;
+        var step = StepDataMapper.FromData(data);
 
-            if (data.X != null && data.Y != null)
-            {
-                position = new ScreenPoint(data.X.Value, data.Y.Value);
-            }
-
-            return MakeClickItem(data.Button, position);
-        }
-
-        if (data.Type == "key" && data.Key != null)
-        {
-            return MakeKeyItem(data.Key);
-        }
-
-        var maxMilliseconds = (int)PauseStep.Maximum.TotalMilliseconds;
-
-        if (data.Type == "pause" && data.Milliseconds >= 1 && data.Milliseconds <= maxMilliseconds)
-        {
-            return MakePauseItem(data.Milliseconds);
-        }
-
-        return null;
+        return step == null ? null : MakeItem(step);
     }
 
     private StepItem? MakeItem(SequenceStep step)
@@ -642,6 +612,16 @@ public partial class SequenceViewModel(
         if (step is PauseStep pause)
         {
             return MakePauseItem((int)pause.Duration.TotalMilliseconds);
+        }
+
+        if (step is MoveStep move)
+        {
+            return MakeMoveItem(move);
+        }
+
+        if (step is DragStep drag)
+        {
+            return MakeDragItem(drag);
         }
 
         if (step is ActionStep action)
@@ -674,11 +654,24 @@ public partial class SequenceViewModel(
         return new StepItem(step, Loc.Format("Step.ClickAt", buttonName, placeName));
     }
 
+    private StepItem MakeDragItem(DragStep step)
+    {
+        var buttonName = Buttons.First(option => option.Value == step.Button).Label;
+
+        return new StepItem(
+            step, Loc.Format("Step.Drag", buttonName, DescribePoint(step.From), DescribePoint(step.To)));
+    }
+
+    private static StepItem MakeMoveItem(MoveStep step) =>
+        new(step, Loc.Format("Step.Move", DescribePoint(step.Target), (int)step.Duration.TotalMilliseconds));
+
     private static StepItem MakeKeyItem(KeyAction key) =>
         new(new ActionStep(key), Loc.Format("Step.Press", KeyText.Describe(key)));
 
     private static StepItem MakePauseItem(int milliseconds) =>
         new(new PauseStep(TimeSpan.FromMilliseconds(milliseconds)), Loc.Format("Step.Wait", milliseconds));
+
+    private static string DescribePoint(ScreenPoint point) => $"{point.X}, {point.Y}";
 
     private static string Taken(KeyAction key) =>
         Loc.Format("Err.KeyTaken", KeyText.Describe(key));

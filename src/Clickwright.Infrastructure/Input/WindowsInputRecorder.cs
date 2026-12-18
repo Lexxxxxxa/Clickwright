@@ -17,11 +17,16 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
     private nint _mouseHook;
     private nint _keyboardHook;
     private Action<InputAction, ScreenPoint?>? _onInput;
+    private Action<MouseButton, ScreenPoint, bool>? _onMouse;
     private Action? _onStopRequested;
     private uint _heldKey;
     private uint _stopKey;
 
-    public void Start(KeyAction stopKey, Action<InputAction, ScreenPoint?> onInput, Action onStopRequested)
+    public void Start(
+        KeyAction stopKey,
+        Action<InputAction, ScreenPoint?> onInput,
+        Action<MouseButton, ScreenPoint, bool> onMouse,
+        Action onStopRequested)
     {
         if (_active != null)
         {
@@ -57,6 +62,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
         _mouseHook = mouseHook;
         _keyboardHook = keyboardHook;
         _onInput = onInput;
+        _onMouse = onMouse;
         _onStopRequested = onStopRequested;
         _stopKey = (uint)stopKey.KeyCode;
         _heldKey = 0;
@@ -76,6 +82,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
         _mouseHook = 0;
         _keyboardHook = 0;
         _onInput = null;
+        _onMouse = null;
         _onStopRequested = null;
     }
 
@@ -122,26 +129,22 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
             return;
         }
 
-        MouseButton button;
+        var isDown = message is 0x201 or 0x204 or 0x207;
+        var isUp = message is 0x202 or 0x205 or 0x208;
 
-        if (message == 0x201)
-        {
-            button = MouseButton.Left;
-        }
-        else if (message == 0x204)
-        {
-            button = MouseButton.Right;
-        }
-        else if (message == 0x207)
-        {
-            button = MouseButton.Middle;
-        }
-        else
+        if (!isDown && !isUp)
         {
             return;
         }
 
-        _onInput?.Invoke(new MouseButtonAction(button), new ScreenPoint(data.X, data.Y));
+        var button = message switch
+        {
+            0x201 or 0x202 => MouseButton.Left,
+            0x204 or 0x205 => MouseButton.Right,
+            _ => MouseButton.Middle
+        };
+
+        _onMouse?.Invoke(button, new ScreenPoint(data.X, data.Y), isDown);
     }
 
     private void OnKeyboard(int message, NativeMethods.KeyboardHook data)
