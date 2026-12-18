@@ -6,12 +6,13 @@
     <sys:String x:Key="Tab.Sequence">Macro</sys:String>
     <sys:String x:Key="Tab.Settings">Settings</sys:String>
 
-    <sys:String x:Key="Click.Interval">Interval</sys:String>
-    <sys:String x:Key="Click.IntervalRange">From 1 to 86,400,000 ms</sys:String>
     <sys:String x:Key="Unit.Hours">hours</sys:String>
     <sys:String x:Key="Unit.Minutes">min</sys:String>
     <sys:String x:Key="Unit.Seconds">sec</sys:String>
     <sys:String x:Key="Unit.Milliseconds">ms</sys:String>
+    
+    <sys:String x:Key="Click.Interval">Interval</sys:String>
+    <sys:String x:Key="Click.IntervalRange">From 1 to 86,400,000 ms</sys:String>
     <sys:String x:Key="Click.Input">Input</sys:String>
     <sys:String x:Key="Click.MouseButton">Mouse button</sys:String>
     <sys:String x:Key="Click.KeyOrCombo">Key or combination</sys:String>
@@ -39,6 +40,7 @@
     <sys:String x:Key="Kind.Click">Click</sys:String>
     <sys:String x:Key="Kind.Key">Key</sys:String>
     <sys:String x:Key="Kind.Pause">Pause</sys:String>
+    <sys:String x:Key="Kind.Move">Move</sys:String>
 
     <sys:String x:Key="Seq.NewStep">New step</sys:String>
     <sys:String x:Key="Seq.StepType">Step type</sys:String>
@@ -61,6 +63,7 @@
     <sys:String x:Key="Seq.Times">Times</sys:String>
     <sys:String x:Key="Seq.Forever">Forever</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Record key. Click, then press a key to change it.</sys:String>
+    <sys:String x:Key="Seq.MoveMs">Move time in milliseconds</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>
@@ -103,4 +106,5 @@
     <sys:String x:Key="Err.Autostart">Could not change autostart: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">The record key must be a single key without Ctrl, Shift, Alt or Win.</sys:String>
     <sys:String x:Key="Err.SequenceKey">The key {0} starts a macro. Choose another key.</sys:String>
+    <sys:String x:Key="Err.MoveTime">Move time must be a whole number of ms from 1 to {0:N0}.</sys:String>
 </ResourceDictionary>

@@ -6,12 +6,13 @@
     <sys:String x:Key="Tab.Sequence">Макрос</sys:String>
     <sys:String x:Key="Tab.Settings">Настройки</sys:String>
 
-    <sys:String x:Key="Click.Interval">Интервал</sys:String>
-    <sys:String x:Key="Click.IntervalRange">От 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Unit.Hours">ч</sys:String>
     <sys:String x:Key="Unit.Minutes">мин</sys:String>
     <sys:String x:Key="Unit.Seconds">с</sys:String>
     <sys:String x:Key="Unit.Milliseconds">мс</sys:String>
+    
+    <sys:String x:Key="Click.Interval">Интервал</sys:String>
+    <sys:String x:Key="Click.IntervalRange">От 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Click.Input">Ввод</sys:String>
     <sys:String x:Key="Click.MouseButton">Кнопка мыши</sys:String>
     <sys:String x:Key="Click.KeyOrCombo">Клавиша или сочетание</sys:String>
@@ -39,6 +40,7 @@
     <sys:String x:Key="Kind.Click">Клик</sys:String>
     <sys:String x:Key="Kind.Key">Клавиша</sys:String>
     <sys:String x:Key="Kind.Pause">Пауза</sys:String>
+    <sys:String x:Key="Kind.Move">Движение</sys:String>
 
     <sys:String x:Key="Seq.NewStep">Новый шаг</sys:String>
     <sys:String x:Key="Seq.StepType">Тип шага</sys:String>
@@ -61,6 +63,7 @@
     <sys:String x:Key="Seq.Times">Раз</sys:String>
     <sys:String x:Key="Seq.Forever">Бесконечно</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Клавиша записи. Нажмите и выберите новую клавишу.</sys:String>
+    <sys:String x:Key="Seq.MoveMs">Время движения в миллисекундах</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавиша запуска и остановки</sys:String>
@@ -103,4 +106,5 @@
     <sys:String x:Key="Err.Autostart">Не удалось изменить автозапуск: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">Клавиша записи должна быть одиночной клавишей без Ctrl, Shift, Alt или Win.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Клавиша {0} запускает макрос. Выберите другую клавишу.</sys:String>
+    <sys:String x:Key="Err.MoveTime">Время движения — целое число мс от 1 до {0:N0}.</sys:String>
 </ResourceDictionary>

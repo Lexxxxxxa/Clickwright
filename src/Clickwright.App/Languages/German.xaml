@@ -6,13 +6,13 @@
     <sys:String x:Key="Tab.Sequence">Makro</sys:String>
     <sys:String x:Key="Tab.Settings">Einstellungen</sys:String>
 
-    <sys:String x:Key="Click.Interval">Intervall</sys:String>
-    <sys:String x:Key="Click.IntervalRange">Von 1 bis 86.400.000 ms</sys:String>
-
     <sys:String x:Key="Unit.Hours">Std.</sys:String>
     <sys:String x:Key="Unit.Minutes">Min.</sys:String>
     <sys:String x:Key="Unit.Seconds">Sek.</sys:String>
     <sys:String x:Key="Unit.Milliseconds">ms</sys:String>
+    
+    <sys:String x:Key="Click.Interval">Intervall</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Von 1 bis 86.400.000 ms</sys:String>
     <sys:String x:Key="Click.Input">Eingabe</sys:String>
     <sys:String x:Key="Click.MouseButton">Maustaste</sys:String>
     <sys:String x:Key="Click.KeyOrCombo">Taste oder Kombination</sys:String>
@@ -40,6 +40,7 @@
     <sys:String x:Key="Kind.Click">Klick</sys:String>
     <sys:String x:Key="Kind.Key">Taste</sys:String>
     <sys:String x:Key="Kind.Pause">Pause</sys:String>
+    <sys:String x:Key="Kind.Move">Bewegen</sys:String>
 
     <sys:String x:Key="Seq.NewStep">Neuer Schritt</sys:String>
     <sys:String x:Key="Seq.StepType">Schrittart</sys:String>
@@ -62,6 +63,7 @@
     <sys:String x:Key="Seq.Times">Mal</sys:String>
     <sys:String x:Key="Seq.Forever">Endlos</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Aufnahmetaste. Klicken und eine Taste drücken, um sie zu ändern.</sys:String>
+    <sys:String x:Key="Seq.MoveMs">Bewegungsdauer in Millisekunden</sys:String>
 
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
@@ -104,4 +106,5 @@
     <sys:String x:Key="Err.Autostart">Autostart konnte nicht geändert werden: {0}</sys:String>
     <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Die Taste {0} startet ein Makro. Wähle eine andere Taste.</sys:String>
+    <sys:String x:Key="Err.MoveTime">Die Bewegungsdauer muss eine ganze Zahl in ms von 1 bis {0:N0} sein.</sys:String>
 </ResourceDictionary>

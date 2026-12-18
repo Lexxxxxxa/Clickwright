@@ -6,12 +6,13 @@
     <sys:String x:Key="Tab.Sequence">Макрос</sys:String>
     <sys:String x:Key="Tab.Settings">Налаштування</sys:String>
 
-    <sys:String x:Key="Click.Interval">Інтервал</sys:String>
-    <sys:String x:Key="Click.IntervalRange">Від 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Unit.Hours">год</sys:String>
     <sys:String x:Key="Unit.Minutes">хв</sys:String>
     <sys:String x:Key="Unit.Seconds">с</sys:String>
     <sys:String x:Key="Unit.Milliseconds">мс</sys:String>
+    
+    <sys:String x:Key="Click.Interval">Інтервал</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Від 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Click.Input">Введення</sys:String>
     <sys:String x:Key="Click.MouseButton">Кнопка миші</sys:String>
     <sys:String x:Key="Click.KeyOrCombo">Клавіша або комбінація</sys:String>
@@ -39,6 +40,7 @@
     <sys:String x:Key="Kind.Click">Клік</sys:String>
     <sys:String x:Key="Kind.Key">Клавіша</sys:String>
     <sys:String x:Key="Kind.Pause">Пауза</sys:String>
+    <sys:String x:Key="Kind.Move">Рух</sys:String>
 
     <sys:String x:Key="Seq.NewStep">Новий крок</sys:String>
     <sys:String x:Key="Seq.StepType">Тип кроку</sys:String>
@@ -61,6 +63,7 @@
     <sys:String x:Key="Seq.Times">Разів</sys:String>
     <sys:String x:Key="Seq.Forever">Безкінечно</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Клавіша запису. Натисніть і оберіть нову клавішу.</sys:String>
+    <sys:String x:Key="Seq.MoveMs">Час руху в мілісекундах</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>
@@ -104,4 +107,5 @@
     <sys:String x:Key="Err.Autostart">Не вдалося змінити автозапуск: {0}</sys:String>
     <sys:String x:Key="Err.StartStopKey">Клавіша {0} запускає й зупиняє кліки. Виберіть іншу клавішу.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Клавіша {0} запускає макрос. Виберіть іншу клавішу.</sys:String>
+    <sys:String x:Key="Err.MoveTime">Час руху — ціле число мс від 1 до {0:N0}.</sys:String>
 </ResourceDictionary>
