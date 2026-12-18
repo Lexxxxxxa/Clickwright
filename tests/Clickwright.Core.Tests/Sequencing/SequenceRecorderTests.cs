@@ -84,6 +84,226 @@ public sealed class SequenceRecorderTests
         Assert.Single(recorder.Steps);
     }
 
+    [Fact]
+    public void Press_and_release_in_one_place_make_a_click()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        recorder.Press(MouseButton.Left, new ScreenPoint(10, 20));
+        time.Advance(80);
+        recorder.Release(MouseButton.Left, new ScreenPoint(10, 20));
+
+        Assert.Equal([new ActionStep(Left, new ScreenPoint(10, 20))], recorder.Steps);
+    }
+
+    [Fact]
+    public void A_small_shift_is_still_a_click()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        recorder.Press(MouseButton.Left, new ScreenPoint(10, 20));
+        recorder.Release(MouseButton.Left, new ScreenPoint(13, 22));
+
+        Assert.Equal([new ActionStep(Left, new ScreenPoint(10, 20))], recorder.Steps);
+    }
+
+    [Fact]
+    public void Press_and_release_far_apart_make_a_drag()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        recorder.Press(MouseButton.Left, new ScreenPoint(10, 20));
+        time.Advance(600);
+        recorder.Release(MouseButton.Left, new ScreenPoint(200, 20));
+
+        SequenceStep[] expected =
+        [
+            new DragStep(MouseButton.Left, new ScreenPoint(10, 20), new ScreenPoint(200, 20), TimeSpan.FromMilliseconds(600))
+        ];
+        Assert.Equal(expected, recorder.Steps);
+    }
+
+    [Fact]
+    public void A_very_fast_drag_lasts_at_least_a_millisecond()
+    {
+        var recorder = new SequenceRecorder(new ManualTime(), 10);
+
+        recorder.Press(MouseButton.Left, new ScreenPoint(0, 0));
+        recorder.Release(MouseButton.Left, new ScreenPoint(100, 0));
+
+        var drag = Assert.IsType<DragStep>(Assert.Single(recorder.Steps));
+        Assert.Equal(TimeSpan.FromMilliseconds(1), drag.Duration);
+    }
+
+    [Fact]
+    public void Ignores_a_release_without_a_press()
+    {
+        var recorder = new SequenceRecorder(new ManualTime(), 10);
+
+        recorder.Release(MouseButton.Left, new ScreenPoint(5, 5));
+
+        Assert.Empty(recorder.Steps);
+    }
+
+    [Fact]
+    public void Ignores_another_button_while_one_is_held()
+    {
+        var recorder = new SequenceRecorder(new ManualTime(), 10);
+
+        recorder.Press(MouseButton.Left, new ScreenPoint(0, 0));
+        recorder.Press(MouseButton.Right, new ScreenPoint(50, 50));
+        recorder.Release(MouseButton.Right, new ScreenPoint(50, 50));
+
+        Assert.Empty(recorder.Steps);
+
+        recorder.Release(MouseButton.Left, new ScreenPoint(0, 0));
+
+        Assert.Equal([new ActionStep(Left, new ScreenPoint(0, 0))], recorder.Steps);
+    }
+
+    [Fact]
+    public void Moves_the_cursor_before_a_click_in_a_new_place()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        Click(recorder, 0, 0);
+        time.Advance(500);
+        Click(recorder, 100, 100);
+
+        SequenceStep[] expected =
+        [
+            new ActionStep(Left, new ScreenPoint(0, 0)),
+            new MoveStep(new ScreenPoint(100, 100), TimeSpan.FromMilliseconds(500)),
+            new ActionStep(Left, new ScreenPoint(100, 100))
+        ];
+        Assert.Equal(expected, recorder.Steps);
+    }
+
+    [Fact]
+    public void Splits_a_long_wait_into_a_pause_and_a_move()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        Click(recorder, 0, 0);
+        time.Advance(2000);
+        Click(recorder, 100, 100);
+
+        SequenceStep[] expected =
+        [
+            new ActionStep(Left, new ScreenPoint(0, 0)),
+            new PauseStep(TimeSpan.FromMilliseconds(1200)),
+            new MoveStep(new ScreenPoint(100, 100), TimeSpan.FromMilliseconds(800)),
+            new ActionStep(Left, new ScreenPoint(100, 100))
+        ];
+        Assert.Equal(expected, recorder.Steps);
+    }
+
+    [Fact]
+    public void Does_not_move_when_the_cursor_stays_in_place()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        Click(recorder, 0, 0);
+        time.Advance(500);
+        Click(recorder, 2, 2);
+
+        SequenceStep[] expected =
+        [
+            new ActionStep(Left, new ScreenPoint(0, 0)),
+            new PauseStep(TimeSpan.FromMilliseconds(500)),
+            new ActionStep(Left, new ScreenPoint(2, 2))
+        ];
+        Assert.Equal(expected, recorder.Steps);
+    }
+
+    [Fact]
+    public void Does_not_move_before_a_key()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+        var key = new KeyAction(0x41);
+
+        Click(recorder, 0, 0);
+        time.Advance(500);
+        recorder.Add(key, null);
+
+        SequenceStep[] expected =
+        [
+            new ActionStep(Left, new ScreenPoint(0, 0)),
+            new PauseStep(TimeSpan.FromMilliseconds(500)),
+            new ActionStep(key)
+        ];
+        Assert.Equal(expected, recorder.Steps);
+    }
+
+    [Fact]
+    public void Starts_the_next_move_from_the_end_of_a_drag()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        recorder.Press(MouseButton.Left, new ScreenPoint(0, 0));
+        time.Advance(400);
+        recorder.Release(MouseButton.Left, new ScreenPoint(100, 100));
+        time.Advance(300);
+        Click(recorder, 100, 100);
+
+        SequenceStep[] expected =
+        [
+            new DragStep(MouseButton.Left, new ScreenPoint(0, 0), new ScreenPoint(100, 100), TimeSpan.FromMilliseconds(400)),
+            new PauseStep(TimeSpan.FromMilliseconds(300)),
+            new ActionStep(Left, new ScreenPoint(100, 100))
+        ];
+        Assert.Equal(expected, recorder.Steps);
+    }
+
+    [Fact]
+    public void Drops_the_move_when_there_is_no_room_for_it()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 2);
+
+        Click(recorder, 0, 0);
+        time.Advance(500);
+        Click(recorder, 100, 100);
+
+        SequenceStep[] expected =
+        [
+            new ActionStep(Left, new ScreenPoint(0, 0)),
+            new ActionStep(Left, new ScreenPoint(100, 100))
+        ];
+        Assert.Equal(expected, recorder.Steps);
+        Assert.True(recorder.IsFull);
+    }
+
+    [Fact]
+    public void Drops_a_drag_together_with_its_move()
+    {
+        var time = new ManualTime();
+        var recorder = new SequenceRecorder(time, 10);
+
+        Click(recorder, 0, 0);
+        time.Advance(500);
+        recorder.Press(MouseButton.Left, new ScreenPoint(100, 100));
+        time.Advance(300);
+        recorder.Release(MouseButton.Left, new ScreenPoint(300, 100));
+        recorder.DropLast();
+
+        Assert.Single(recorder.Steps);
+    }
+
+    private static void Click(SequenceRecorder recorder, int x, int y)
+    {
+        recorder.Press(MouseButton.Left, new ScreenPoint(x, y));
+        recorder.Release(MouseButton.Left, new ScreenPoint(x, y));
+    }
+
     private sealed class ManualTime : TimeProvider
     {
         private long _ticks;
