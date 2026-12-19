@@ -24,6 +24,8 @@ public sealed record AppSettings
 
     public bool RecordMovement { get; init; }
 
+    public bool PanelOpen { get; init; }
+
     [JsonIgnore]
     public AppLanguage EffectiveLanguage =>
         Language ?? LanguageDetector.FromCulture(CultureInfo.CurrentUICulture);

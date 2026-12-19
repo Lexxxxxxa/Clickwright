@@ -80,6 +80,12 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
         set => ChangeRecordMovement(value);
     }
 
+    public bool PanelOpen
+    {
+        get => _settings.PanelOpen;
+        set => ChangePanelOpen(value);
+    }
+
     public ClickPreferences ClickPreferences => _settings.Click;
 
     public IReadOnlyList<SequencePreferences> Sequences => _settings.Sequences;
@@ -153,6 +159,18 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
 
         _settings = _settings with { RecordMovement = value };
         OnPropertyChanged(nameof(RecordMovement));
+        Save();
+    }
+
+    private void ChangePanelOpen(bool value)
+    {
+        if (value == PanelOpen)
+        {
+            return;
+        }
+
+        _settings = _settings with { PanelOpen = value };
+        OnPropertyChanged(nameof(PanelOpen));
         Save();
     }
 

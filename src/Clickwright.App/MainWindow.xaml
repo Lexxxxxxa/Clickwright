@@ -41,6 +41,20 @@
                 </Button.Style>
             </Button>
         </StackPanel>
+        <Border DockPanel.Dock="Right" Width="250" Margin="16,0,0,0" VerticalAlignment="Top"
+                Style="{StaticResource Card}"
+                IsEnabled="{Binding IsIdle}"
+                Visibility="{Binding IsPanelShown, Converter={StaticResource Visible}}">
+            <Border Style="{StaticResource FirstRow}" DataContext="{Binding Settings}">
+                <DockPanel Margin="0,6">
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}"
+                              IsChecked="{Binding RecordMovement}"
+                              AutomationProperties.Name="{DynamicResource Settings.RecordMovement}"/>
+                    <TextBlock Text="{DynamicResource Settings.RecordMovement}"
+                               TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+        </Border>
 
         <TabControl SelectedIndex="{Binding SelectedTab}">
             <TabItem Header="{DynamicResource Tab.Click}">
@@ -224,6 +238,12 @@
                                         </Style.Triggers>
                                     </Style>
                                 </DockPanel.Style>
+                                <Button DockPanel.Dock="Right"
+                                        Content="{Binding DataContext.PanelGlyph, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        Command="{Binding DataContext.TogglePanelCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        Style="{StaticResource IconButton}"
+                                        ToolTip="{DynamicResource Seq.Panel}"
+                                        AutomationProperties.Name="{DynamicResource Seq.Panel}"/>
                                 <Button DockPanel.Dock="Right" Content="&#xE74D;"
                                         Command="{Binding DeleteSequenceCommand}"
                                         Style="{StaticResource IconButton}"
@@ -548,16 +568,6 @@
                                                   IsChecked="{Binding StartWithWindows}"
                                                   AutomationProperties.Name="{DynamicResource Settings.Autostart}"/>
                                         <TextBlock Text="{DynamicResource Settings.Autostart}"
-                                                   VerticalAlignment="Center"/>
-                                    </DockPanel>
-                                </Border>
-
-                                <Border Style="{StaticResource Row}">
-                                    <DockPanel Margin="0,6">
-                                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}"
-                                                  IsChecked="{Binding RecordMovement}"
-                                                  AutomationProperties.Name="{DynamicResource Settings.RecordMovement}"/>
-                                        <TextBlock Text="{DynamicResource Settings.RecordMovement}"
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </Border>
