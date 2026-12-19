@@ -105,6 +105,9 @@ public partial class SequenceViewModel(
     [ObservableProperty]
     public partial bool IsRecording { get; set; }
 
+    [ObservableProperty]
+    public partial StepItem? SelectedStep { get; set; }
+
     public bool IsClick => Kind == StepKind.Click;
 
     public bool IsKey => Kind == StepKind.Key;
@@ -447,6 +450,15 @@ public partial class SequenceViewModel(
 
     [RelayCommand]
     private void RemoveStep(StepItem item) => Steps.Remove(item);
+
+    [RelayCommand]
+    private void RemoveSelectedStep()
+    {
+        if (SelectedStep != null)
+        {
+            Steps.Remove(SelectedStep);
+        }
+    }
 
     [RelayCommand]
     private void ClearSteps()

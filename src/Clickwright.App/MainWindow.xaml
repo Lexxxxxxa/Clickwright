@@ -466,25 +466,29 @@
                         </TextBlock>
 
                         <Border Grid.Row="4" Style="{StaticResource Card}" Padding="14,6" Margin="0,8,0,0">
-                            <ScrollViewer MinHeight="44" VerticalScrollBarVisibility="Auto">
-                                <ItemsControl ItemsSource="{Binding Steps}"
-                                              AutomationProperties.Name="{DynamicResource Seq.Steps}">
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <DockPanel Margin="0,2">
-                                                <Button DockPanel.Dock="Right"
-                                                        Content="{DynamicResource Seq.Remove}"
-                                                        Style="{StaticResource SmallButton}"
-                                                        Command="{Binding DataContext.RemoveStepCommand,
-                                                                  RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                        CommandParameter="{Binding}"/>
-                                                <TextBlock Text="{Binding Description}"
-                                                           VerticalAlignment="Center"/>
-                                            </DockPanel>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </ScrollViewer>
+                            <ListBox MinHeight="44" Style="{StaticResource StepList}"
+                                     ItemContainerStyle="{StaticResource StepRow}"
+                                     ItemsSource="{Binding Steps}"
+                                     SelectedItem="{Binding SelectedStep}"
+                                     AutomationProperties.Name="{DynamicResource Seq.Steps}">
+                                <ListBox.InputBindings>
+                                    <KeyBinding Key="Delete" Command="{Binding RemoveSelectedStepCommand}"/>
+                                </ListBox.InputBindings>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right"
+                                                    Content="{DynamicResource Seq.Remove}"
+                                                    Style="{StaticResource SmallButton}"
+                                                    Command="{Binding DataContext.RemoveStepCommand,
+                                                              RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <TextBlock Text="{Binding Description}"
+                                                       VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
                         </Border>
 
                         <Border Grid.Row="5" Style="{StaticResource Card}" Margin="0,12,0,0">
