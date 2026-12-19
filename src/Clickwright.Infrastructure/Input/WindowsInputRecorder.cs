@@ -11,6 +11,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
 {
     private const int MouseInjected = 0x01;
     private const int KeyInjected = 0x10;
+    private const int MouseMoveMessage = 0x200;
 
     private static WindowsInputRecorder? _active;
 
@@ -18,6 +19,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
     private nint _keyboardHook;
     private Action<InputAction, ScreenPoint?>? _onInput;
     private Action<MouseButton, ScreenPoint, bool>? _onMouse;
+    private Action<ScreenPoint>? _onMove;
     private Action? _onStopRequested;
     private uint _heldKey;
     private uint _stopKey;
@@ -26,6 +28,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
         KeyAction stopKey,
         Action<InputAction, ScreenPoint?> onInput,
         Action<MouseButton, ScreenPoint, bool> onMouse,
+        Action<ScreenPoint> onMove,
         Action onStopRequested)
     {
         if (_active != null)
@@ -63,6 +66,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
         _keyboardHook = keyboardHook;
         _onInput = onInput;
         _onMouse = onMouse;
+        _onMove = onMove;
         _onStopRequested = onStopRequested;
         _stopKey = (uint)stopKey.KeyCode;
         _heldKey = 0;
@@ -83,6 +87,7 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
         _keyboardHook = 0;
         _onInput = null;
         _onMouse = null;
+        _onMove = null;
         _onStopRequested = null;
     }
 
@@ -126,6 +131,12 @@ public sealed unsafe class WindowsInputRecorder : IInputRecorder
     {
         if ((data.Flags & MouseInjected) != 0)
         {
+            return;
+        }
+
+        if (message == MouseMoveMessage)
+        {
+            _onMove?.Invoke(new ScreenPoint(data.X, data.Y));
             return;
         }
 

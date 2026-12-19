@@ -9,6 +9,7 @@ public interface IInputRecorder
         KeyAction stopKey,
         Action<InputAction, ScreenPoint?> onInput,
         Action<MouseButton, ScreenPoint, bool> onMouse,
+        Action<ScreenPoint> onMove,
         Action onStopRequested);
 
     void Stop();

@@ -6,12 +6,13 @@
     <sys:String x:Key="Tab.Sequence">Макрос</sys:String>
     <sys:String x:Key="Tab.Settings">Налаштування</sys:String>
 
-    <sys:String x:Key="Click.Interval">Інтервал</sys:String>
-    <sys:String x:Key="Click.IntervalRange">Від 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Unit.Hours">год</sys:String>
     <sys:String x:Key="Unit.Minutes">хв</sys:String>
     <sys:String x:Key="Unit.Seconds">с</sys:String>
     <sys:String x:Key="Unit.Milliseconds">мс</sys:String>
+    
+    <sys:String x:Key="Click.Interval">Інтервал</sys:String>
+    <sys:String x:Key="Click.IntervalRange">Від 1 до 86 400 000 мс</sys:String>
     <sys:String x:Key="Click.Input">Введення</sys:String>
     <sys:String x:Key="Click.MouseButton">Кнопка миші</sys:String>
     <sys:String x:Key="Click.KeyOrCombo">Клавіша або комбінація</sys:String>
@@ -39,6 +40,7 @@
     <sys:String x:Key="Kind.Click">Клік</sys:String>
     <sys:String x:Key="Kind.Key">Клавіша</sys:String>
     <sys:String x:Key="Kind.Pause">Пауза</sys:String>
+    <sys:String x:Key="Kind.Move">Рух</sys:String>
 
     <sys:String x:Key="Seq.NewStep">Новий крок</sys:String>
     <sys:String x:Key="Seq.StepType">Тип кроку</sys:String>
@@ -61,6 +63,7 @@
     <sys:String x:Key="Seq.Times">Разів</sys:String>
     <sys:String x:Key="Seq.Forever">Безкінечно</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Клавіша запису. Натисніть і оберіть нову клавішу.</sys:String>
+    <sys:String x:Key="Seq.MoveMs">Час руху в мілісекундах</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>
@@ -68,6 +71,8 @@
     <sys:String x:Key="Settings.Autostart">Запускати з Windows</sys:String>
     <sys:String x:Key="Settings.Language">Мова</sys:String>
     <sys:String x:Key="Settings.RecordKey">Клавіша запису</sys:String>
+    <sys:String x:Key="Settings.RecordMovement">Записувати рух миші</sys:String>
+    
     <sys:String x:Key="Switch.Off">Вимк.</sys:String>
     <sys:String x:Key="Switch.On">Увімк.</sys:String>
 
@@ -85,7 +90,8 @@
     <sys:String x:Key="Step.Wait">Чекати {0} мс</sys:String>
     <sys:String x:Key="Step.Move">Перемістити в {0} за {1} мс</sys:String>
     <sys:String x:Key="Step.Drag">Перетягнути: {0}, {1} → {2}</sys:String>
-
+    <sys:String x:Key="Step.Path">Пройти шляхом: {0} точок, {1} мс</sys:String>
+    
     <sys:String x:Key="Err.ChooseKey">Спочатку виберіть клавішу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо не можна утримувати. Виберіть одинарний або подвійний клік.</sys:String>
     <sys:String x:Key="Err.Interval">Інтервал: у кожному полі ціле число до 999999, разом не менше 1 мс.</sys:String>
@@ -104,4 +110,5 @@
     <sys:String x:Key="Err.Autostart">Не вдалося змінити автозапуск: {0}</sys:String>
     <sys:String x:Key="Err.StartStopKey">Клавіша {0} запускає й зупиняє кліки. Виберіть іншу клавішу.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Клавіша {0} запускає макрос. Виберіть іншу клавішу.</sys:String>
+    <sys:String x:Key="Err.MoveTime">Час руху — ціле число мс від 1 до {0:N0}.</sys:String>
 </ResourceDictionary>

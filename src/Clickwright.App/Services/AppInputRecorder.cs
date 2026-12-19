@@ -10,9 +10,9 @@ namespace Clickwright.App.Services;
 
 public sealed class AppInputRecorder(WindowsInputRecorder recorder) : IInputRecorder
 {
-    public void Start(KeyAction stopKey, Action<InputAction, ScreenPoint?> onInput, Action<MouseButton, ScreenPoint, bool> onMouse, Action onStopRequested)
+    public void Start(KeyAction stopKey, Action<InputAction, ScreenPoint?> onInput, Action<MouseButton, ScreenPoint, bool> onMouse, Action<ScreenPoint> onMove, Action onStopRequested)
     {
-        recorder.Start(stopKey, onInput, onMouse, onStopRequested);
+        recorder.Start(stopKey, onInput, onMouse, onMove, onStopRequested);
 
         var window = Application.Current.MainWindow;
         window.Title = Loc.Format("Recording.Title", KeyText.Describe(stopKey));

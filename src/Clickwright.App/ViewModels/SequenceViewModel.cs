@@ -26,7 +26,8 @@ public partial class SequenceViewModel(
     [
         new(StepKind.Click, "Kind.Click"),
         new(StepKind.Key, "Kind.Key"),
-        new(StepKind.Pause, "Kind.Pause")
+        new(StepKind.Pause, "Kind.Pause"),
+        new(StepKind.Move, "Kind.Move")
     ];
 
     public IReadOnlyList<Option<MouseButton>> Buttons { get; } =
@@ -67,6 +68,7 @@ public partial class SequenceViewModel(
     [NotifyPropertyChangedFor(nameof(IsClick))]
     [NotifyPropertyChangedFor(nameof(IsKey))]
     [NotifyPropertyChangedFor(nameof(IsPause))]
+    [NotifyPropertyChangedFor(nameof(IsMove))]
     public partial StepKind Kind { get; set; } = StepKind.Click;
 
     [ObservableProperty]
@@ -88,6 +90,9 @@ public partial class SequenceViewModel(
     public partial string PauseText { get; set; } = "500";
 
     [ObservableProperty]
+    public partial string MoveText { get; set; } = "400";
+
+    [ObservableProperty]
     public partial string FormError { get; set; } = "";
 
     [ObservableProperty]
@@ -105,6 +110,8 @@ public partial class SequenceViewModel(
     public bool IsKey => Kind == StepKind.Key;
 
     public bool IsPause => Kind == StepKind.Pause;
+
+    public bool IsMove => Kind == StepKind.Move;
 
     public bool CanEditRepeatCount => !UntilStopped;
 
@@ -349,12 +356,12 @@ public partial class SequenceViewModel(
             return;
         }
 
-        _recorder = new SequenceRecorder(TimeProvider.System, freePlaces);
+        _recorder = new SequenceRecorder(TimeProvider.System, freePlaces, settings.RecordMovement);
 
         try
         {
             inputRecorder.Start(
-                settings.RecordKey, OnRecordedInput, OnRecordedMouse, () => StopRecording());
+                settings.RecordKey, OnRecordedInput, OnRecordedMouse, OnRecordedMove, () => StopRecording());
         }
         catch (Win32Exception exception)
         {
@@ -399,6 +406,8 @@ public partial class SequenceViewModel(
         }
     }
 
+    private void OnRecordedMove(ScreenPoint position) => _recorder?.Move(position);
+
     [RelayCommand]
     private void AddStep()
     {
@@ -417,6 +426,10 @@ public partial class SequenceViewModel(
         else if (Kind == StepKind.Key)
         {
             item = CreateKeyStep();
+        }
+        else if (Kind == StepKind.Move)
+        {
+            item = CreateMoveStep();
         }
         else
         {
@@ -600,6 +613,31 @@ public partial class SequenceViewModel(
         return MakePauseItem(milliseconds);
     }
 
+    private StepItem? CreateMoveStep()
+    {
+        var styles = NumberStyles.AllowLeadingSign;
+
+        if (!int.TryParse(XText, styles, CultureInfo.InvariantCulture, out var x) ||
+            !int.TryParse(YText, styles, CultureInfo.InvariantCulture, out var y))
+        {
+            FormError = Loc.Get("Err.Coordinates");
+            return null;
+        }
+
+        var maxMilliseconds = (int)PauseStep.Maximum.TotalMilliseconds;
+
+        if (!int.TryParse(MoveText, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds) ||
+            milliseconds < 1 ||
+            milliseconds > maxMilliseconds)
+        {
+            FormError = Loc.Format("Err.MoveTime", maxMilliseconds);
+            return null;
+        }
+
+        var step = new MoveStep(new ScreenPoint(x, y), TimeSpan.FromMilliseconds(milliseconds));
+        return MakeMoveItem(step);
+    }
+
     private StepItem? ReadStep(StepData data)
     {
         var step = StepDataMapper.FromData(data);
@@ -619,9 +657,9 @@ public partial class SequenceViewModel(
             return MakeMoveItem(move);
         }
 
-        if (step is DragStep drag)
+        if (step is PathStep path)
         {
-            return MakeDragItem(drag);
+            return MakePathItem(path);
         }
 
         if (step is ActionStep action)
@@ -661,6 +699,9 @@ public partial class SequenceViewModel(
         return new StepItem(
             step, Loc.Format("Step.Drag", buttonName, DescribePoint(step.From), DescribePoint(step.To)));
     }
+
+    private static StepItem MakePathItem(PathStep step) =>
+        new(step, Loc.Format("Step.Path", step.Points.Count, (int)step.Duration.TotalMilliseconds));
 
     private static StepItem MakeMoveItem(MoveStep step) =>
         new(step, Loc.Format("Step.Move", DescribePoint(step.Target), (int)step.Duration.TotalMilliseconds));

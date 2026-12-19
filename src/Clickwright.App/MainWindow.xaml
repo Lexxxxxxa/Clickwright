@@ -352,6 +352,42 @@
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </Border>
+
+                                <StackPanel Visibility="{Binding IsMove, Converter={StaticResource Visible}}">
+                                    <Border Style="{StaticResource Row}">
+                                        <DockPanel Margin="0,6">
+                                            <Button DockPanel.Dock="Right"
+                                                    Content="{DynamicResource Click.PickOnScreen}"
+                                                    Command="{Binding PickPointCommand}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Padding="12,5"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <TextBox Text="{Binding XText, UpdateSourceTrigger=PropertyChanged}"
+                                                         Width="64" Margin="0,0,12,0"
+                                                         AutomationProperties.Name="X"/>
+                                                <TextBlock Text="Y" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <TextBox Text="{Binding YText, UpdateSourceTrigger=PropertyChanged}"
+                                                         Width="64"
+                                                         AutomationProperties.Name="Y"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource Row}">
+                                        <DockPanel Margin="0,6">
+                                            <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Unit.Milliseconds}"
+                                                       Margin="8,0,0,0" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource MutedBrush}"/>
+                                            <TextBox DockPanel.Dock="Right" Width="100"
+                                                     HorizontalContentAlignment="Right"
+                                                     Text="{Binding MoveText, UpdateSourceTrigger=PropertyChanged}"
+                                                     MaxLength="7"
+                                                     AutomationProperties.Name="{DynamicResource Seq.MoveMs}"/>
+                                            <TextBlock Text="{DynamicResource Seq.MoveMs}"
+                                                       VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </Border>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
 
@@ -512,6 +548,16 @@
                                                   IsChecked="{Binding StartWithWindows}"
                                                   AutomationProperties.Name="{DynamicResource Settings.Autostart}"/>
                                         <TextBlock Text="{DynamicResource Settings.Autostart}"
+                                                   VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel Margin="0,6">
+                                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}"
+                                                  IsChecked="{Binding RecordMovement}"
+                                                  AutomationProperties.Name="{DynamicResource Settings.RecordMovement}"/>
+                                        <TextBlock Text="{DynamicResource Settings.RecordMovement}"
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </Border>

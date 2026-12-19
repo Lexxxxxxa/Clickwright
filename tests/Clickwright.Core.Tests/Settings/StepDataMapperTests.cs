@@ -93,6 +93,50 @@ public sealed class StepDataMapperTests
     public void Rejects_an_unknown_type() =>
         Assert.Null(StepDataMapper.FromData(new StepData { Type = "jump", Milliseconds = 100 }));
 
+    [Fact]
+    public void Round_trips_a_path()
+    {
+        var step = new PathStep([Point(5, 6, 0), Point(7, 8, 12), Point(-3, 40, 30)]);
+
+        var data = StepDataMapper.ToData(step);
+
+        Assert.NotNull(data);
+        var restored = Assert.IsType<PathStep>(StepDataMapper.FromData(data));
+        Assert.Equal(step.Points, restored.Points);
+    }
+
+    [Fact]
+    public void Saves_a_path_with_its_points()
+    {
+        var data = StepDataMapper.ToData(new PathStep([Point(5, 6, 0), Point(7, 8, 12)]));
+
+        Assert.NotNull(data);
+        Assert.Equal("path", data.Type);
+        Assert.NotNull(data.Points);
+        Assert.Equal(2, data.Points.Count);
+        Assert.Equal((7, 8, 12), (data.Points[1].X, data.Points[1].Y, data.Points[1].Milliseconds));
+    }
+
+    [Fact]
+    public void Rejects_a_path_without_points() =>
+        Assert.Null(StepDataMapper.FromData(new StepData { Type = "path" }));
+
+    [Fact]
+    public void Rejects_a_path_with_one_point() =>
+        Assert.Null(StepDataMapper.FromData(
+            new StepData { Type = "path", Points = [new PathPointData { X = 1, Y = 1 }] }));
+
+    [Fact]
+    public void Rejects_a_path_with_a_negative_delay() =>
+        Assert.Null(StepDataMapper.FromData(new StepData
+        {
+            Type = "path",
+            Points = [new PathPointData { X = 1, Y = 1 }, new PathPointData { X = 2, Y = 2, Milliseconds = -5 }]
+        }));
+
+    private static PathPoint Point(int x, int y, int milliseconds) =>
+        new(new ScreenPoint(x, y), TimeSpan.FromMilliseconds(milliseconds));
+
     private static void AssertRoundTrip(SequenceStep step)
     {
         var data = StepDataMapper.ToData(step);

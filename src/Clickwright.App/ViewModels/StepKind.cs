@@ -4,5 +4,6 @@ public enum StepKind
 {
     Click,
     Key,
-    Pause
+    Pause,
+    Move
 }
