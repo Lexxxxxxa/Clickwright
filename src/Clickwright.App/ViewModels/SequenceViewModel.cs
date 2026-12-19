@@ -356,12 +356,12 @@ public partial class SequenceViewModel(
             return;
         }
 
-        _recorder = new SequenceRecorder(TimeProvider.System, freePlaces);
+        _recorder = new SequenceRecorder(TimeProvider.System, freePlaces, settings.RecordMovement);
 
         try
         {
             inputRecorder.Start(
-                settings.RecordKey, OnRecordedInput, OnRecordedMouse, () => StopRecording());
+                settings.RecordKey, OnRecordedInput, OnRecordedMouse, OnRecordedMove, () => StopRecording());
         }
         catch (Win32Exception exception)
         {
@@ -405,6 +405,8 @@ public partial class SequenceViewModel(
             StopRecording();
         }
     }
+
+    private void OnRecordedMove(ScreenPoint position) => _recorder?.Move(position);
 
     [RelayCommand]
     private void AddStep()

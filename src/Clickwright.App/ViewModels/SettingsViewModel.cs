@@ -74,6 +74,12 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
         set => ChangeStartWithWindows(value);
     }
 
+    public bool RecordMovement
+    {
+        get => _settings.RecordMovement;
+        set => ChangeRecordMovement(value);
+    }
+
     public ClickPreferences ClickPreferences => _settings.Click;
 
     public IReadOnlyList<SequencePreferences> Sequences => _settings.Sequences;
@@ -135,6 +141,18 @@ public partial class SettingsViewModel(ISettingsStore store, IHotkeys hotkeys, I
         _settings = _settings with { MinimizeToTray = value };
         tray.SetEnabled(value);
         OnPropertyChanged(nameof(MinimizeToTray));
+        Save();
+    }
+
+    private void ChangeRecordMovement(bool value)
+    {
+        if (value == RecordMovement)
+        {
+            return;
+        }
+
+        _settings = _settings with { RecordMovement = value };
+        OnPropertyChanged(nameof(RecordMovement));
         Save();
     }
 

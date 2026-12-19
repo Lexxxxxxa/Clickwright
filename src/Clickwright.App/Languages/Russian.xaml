@@ -71,6 +71,8 @@
     <sys:String x:Key="Settings.Tray">Сворачивать в трей</sys:String>
     <sys:String x:Key="Settings.Autostart">Запускать с Windows</sys:String>
     <sys:String x:Key="Settings.Language">Язык</sys:String>
+    <sys:String x:Key="Settings.RecordMovement">Записывать движение мыши</sys:String>
+    
     <sys:String x:Key="Switch.Off">Выкл.</sys:String>
     <sys:String x:Key="Switch.On">Вкл.</sys:String>
 

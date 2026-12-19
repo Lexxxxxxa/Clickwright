@@ -352,6 +352,7 @@
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </Border>
+
                                 <StackPanel Visibility="{Binding IsMove, Converter={StaticResource Visible}}">
                                     <Border Style="{StaticResource Row}">
                                         <DockPanel Margin="0,6">
@@ -547,6 +548,16 @@
                                                   IsChecked="{Binding StartWithWindows}"
                                                   AutomationProperties.Name="{DynamicResource Settings.Autostart}"/>
                                         <TextBlock Text="{DynamicResource Settings.Autostart}"
+                                                   VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel Margin="0,6">
+                                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}"
+                                                  IsChecked="{Binding RecordMovement}"
+                                                  AutomationProperties.Name="{DynamicResource Settings.RecordMovement}"/>
+                                        <TextBlock Text="{DynamicResource Settings.RecordMovement}"
                                                    VerticalAlignment="Center"/>
                                     </DockPanel>
                                 </Border>
