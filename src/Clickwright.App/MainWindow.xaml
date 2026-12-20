@@ -45,15 +45,28 @@
                 Style="{StaticResource Card}"
                 IsEnabled="{Binding IsIdle}"
                 Visibility="{Binding IsPanelShown, Converter={StaticResource Visible}}">
-            <Border Style="{StaticResource FirstRow}" DataContext="{Binding Settings}">
-                <DockPanel Margin="0,6">
-                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}"
-                              IsChecked="{Binding RecordMovement}"
-                              AutomationProperties.Name="{DynamicResource Settings.RecordMovement}"/>
-                    <TextBlock Text="{DynamicResource Settings.RecordMovement}"
-                               TextWrapping="Wrap" VerticalAlignment="Center"/>
-                </DockPanel>
-            </Border>
+            <StackPanel>
+                <Border Style="{StaticResource FirstRow}" DataContext="{Binding Settings}">
+                    <DockPanel Margin="0,6">
+                        <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}"
+                                  IsChecked="{Binding RecordMovement}"
+                                  AutomationProperties.Name="{DynamicResource Settings.RecordMovement}"/>
+                        <TextBlock Text="{DynamicResource Settings.RecordMovement}"
+                                   TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Border>
+
+                <Border Style="{StaticResource Row}" Padding="0,12"
+                        Visibility="{Binding Sequence.HasSelectedPath, Converter={StaticResource Visible}}">
+                    <Border CornerRadius="8" Background="{DynamicResource BackgroundBrush}">
+                        <controls:PathPreview Height="150"
+                                              Points="{Binding Sequence.SelectedPath}"
+                                              Stroke="{DynamicResource AccentBrush}"
+                                              Marker="{DynamicResource TextBrush}"
+                                              AutomationProperties.Name="{DynamicResource Seq.PathPreview}"/>
+                    </Border>
+                </Border>
+            </StackPanel>
         </Border>
 
         <TabControl SelectedIndex="{Binding SelectedTab}">

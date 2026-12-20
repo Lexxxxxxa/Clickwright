@@ -106,6 +106,8 @@ public partial class SequenceViewModel(
     public partial bool IsRecording { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedPath))]
+    [NotifyPropertyChangedFor(nameof(HasSelectedPath))]
     public partial StepItem? SelectedStep { get; set; }
 
     public bool IsClick => Kind == StepKind.Click;
@@ -113,6 +115,10 @@ public partial class SequenceViewModel(
     public bool IsKey => Kind == StepKind.Key;
 
     public bool IsPause => Kind == StepKind.Pause;
+
+    public IReadOnlyList<PathPoint>? SelectedPath => (SelectedStep?.Step as PathStep)?.Points;
+
+    public bool HasSelectedPath => SelectedPath != null;
 
     public bool IsMove => Kind == StepKind.Move;
 

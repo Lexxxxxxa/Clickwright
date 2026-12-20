@@ -65,6 +65,7 @@
     <sys:String x:Key="Seq.RecordKeyHint">Клавіша запису. Натисніть і оберіть нову клавішу.</sys:String>
     <sys:String x:Key="Seq.MoveMs">Час руху в мілісекундах</sys:String>
     <sys:String x:Key="Seq.Panel">Бічна панель</sys:String>
+    <sys:String x:Key="Seq.PathPreview">Попередній перегляд шляху</sys:String>
     
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>

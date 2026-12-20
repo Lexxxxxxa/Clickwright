@@ -65,6 +65,7 @@
     <sys:String x:Key="Seq.RecordKeyHint">Aufnahmetaste. Klicken und eine Taste drücken, um sie zu ändern.</sys:String>
     <sys:String x:Key="Seq.MoveMs">Bewegungsdauer in Millisekunden</sys:String>
     <sys:String x:Key="Seq.Panel">Seitenleiste</sys:String>
+    <sys:String x:Key="Seq.PathPreview">Pfadvorschau</sys:String>
     
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
