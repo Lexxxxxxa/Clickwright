@@ -66,6 +66,9 @@
     <sys:String x:Key="Seq.MoveMs">Bewegungsdauer in Millisekunden</sys:String>
     <sys:String x:Key="Seq.Panel">Seitenleiste</sys:String>
     <sys:String x:Key="Seq.PathPreview">Pfadvorschau</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Dauer</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Detailgrad</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Gerade machen</sys:String>
     
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>

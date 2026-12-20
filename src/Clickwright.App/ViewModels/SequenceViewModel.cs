@@ -20,6 +20,11 @@ public partial class SequenceViewModel(
     : ObservableObject
 {
     private SequenceRecorder? _recorder;
+
+    private IReadOnlyList<PathPoint> _pathSource = [];
+
+    private bool _loadingPath;
+
     private int _nextHotkeyId = HotkeyIds.FirstSequence;
 
     public IReadOnlyList<Option<StepKind>> Kinds { get; } =
@@ -110,6 +115,12 @@ public partial class SequenceViewModel(
     [NotifyPropertyChangedFor(nameof(HasSelectedPath))]
     public partial StepItem? SelectedStep { get; set; }
 
+    [ObservableProperty]
+    public partial int PathDetail { get; set; } = 100;
+
+    [ObservableProperty]
+    public partial string PathDurationText { get; set; } = "";
+
     public bool IsClick => Kind == StepKind.Click;
 
     public bool IsKey => Kind == StepKind.Key;
@@ -157,6 +168,22 @@ public partial class SequenceViewModel(
 
         OnPropertyChanged(nameof(Hotkey));
     }
+    partial void OnSelectedStepChanged(StepItem? value)
+    {
+        if (value?.Step is not PathStep path)
+        {
+            return;
+        }
+
+        _loadingPath = true;
+        _pathSource = path.Points;
+        PathDetail = 100;
+        PathDurationText = ((int)path.Duration.TotalMilliseconds).ToString(CultureInfo.InvariantCulture);
+        _loadingPath = false;
+    }
+    partial void OnPathDetailChanged(int value) => RebuildPath();
+
+    partial void OnPathDurationTextChanged(string value) => RebuildPath();
 
     public bool TryCreateSettings(
         [NotNullWhen(true)] out SequenceSettings? settings, out string error)
@@ -655,6 +682,29 @@ public partial class SequenceViewModel(
         var step = new MoveStep(new ScreenPoint(x, y), TimeSpan.FromMilliseconds(milliseconds));
         return MakeMoveItem(step);
     }
+    private void RebuildPath()
+    {
+        if (_loadingPath || SelectedStep is not { Step: PathStep } item)
+        {
+            return;
+        }
+
+        var maxMilliseconds = (int)PauseStep.Maximum.TotalMilliseconds;
+
+        if (!int.TryParse(PathDurationText, NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds) ||
+            milliseconds < 1 ||
+            milliseconds > maxMilliseconds)
+        {
+            return;
+        }
+
+        var thinned = PathEditor.Thin(_pathSource, PathDetail);
+        var step = new PathStep(PathEditor.Stretch(thinned, TimeSpan.FromMilliseconds(milliseconds)));
+
+        item.Step = step;
+        item.Description = DescribePath(step);
+        OnPropertyChanged(nameof(SelectedPath));
+    }
 
     private StepItem? ReadStep(StepData data)
     {
@@ -718,8 +768,10 @@ public partial class SequenceViewModel(
             step, Loc.Format("Step.Drag", buttonName, DescribePoint(step.From), DescribePoint(step.To)));
     }
 
-    private static StepItem MakePathItem(PathStep step) =>
-        new(step, Loc.Format("Step.Path", step.Points.Count, (int)step.Duration.TotalMilliseconds));
+    private static StepItem MakePathItem(PathStep step) => new(step, DescribePath(step));
+
+    private static string DescribePath(PathStep step) =>
+        Loc.Format("Step.Path", step.Points.Count, (int)step.Duration.TotalMilliseconds);
 
     private static StepItem MakeMoveItem(MoveStep step) =>
         new(step, Loc.Format("Step.Move", DescribePoint(step.Target), (int)step.Duration.TotalMilliseconds));

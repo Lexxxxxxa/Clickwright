@@ -66,7 +66,10 @@
     <sys:String x:Key="Seq.MoveMs">Move time in milliseconds</sys:String>
     <sys:String x:Key="Seq.Panel">Side panel</sys:String>
     <sys:String x:Key="Seq.PathPreview">Path preview</sys:String>
-
+    <sys:String x:Key="Seq.PathDuration">Duration</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Detail</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Make straight</sys:String>
+    
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>
     <sys:String x:Key="Settings.Tray">Minimize to tray</sys:String>

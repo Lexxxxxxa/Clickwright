@@ -56,16 +56,56 @@
                     </DockPanel>
                 </Border>
 
-                <Border Style="{StaticResource Row}" Padding="0,12"
-                        Visibility="{Binding Sequence.HasSelectedPath, Converter={StaticResource Visible}}">
-                    <Border CornerRadius="8" Background="{DynamicResource BackgroundBrush}">
-                        <controls:PathPreview Height="150"
-                                              Points="{Binding Sequence.SelectedPath}"
-                                              Stroke="{DynamicResource AccentBrush}"
-                                              Marker="{DynamicResource TextBrush}"
-                                              AutomationProperties.Name="{DynamicResource Seq.PathPreview}"/>
+                <StackPanel DataContext="{Binding Sequence}"
+                            Visibility="{Binding HasSelectedPath, Converter={StaticResource Visible}}">
+                    <Border Style="{StaticResource Row}" Padding="0,12">
+                        <Border CornerRadius="8" Background="{DynamicResource BackgroundBrush}">
+                            <controls:PathPreview Height="150"
+                                                  Points="{Binding SelectedPath}"
+                                                  Stroke="{DynamicResource AccentBrush}"
+                                                  Marker="{DynamicResource TextBrush}"
+                                                  AutomationProperties.Name="{DynamicResource Seq.PathPreview}"/>
+                        </Border>
                     </Border>
-                </Border>
+
+                    <Border Style="{StaticResource Row}">
+                        <DockPanel Margin="0,6">
+                            <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Unit.Milliseconds}"
+                                       Margin="8,0,0,0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource MutedBrush}"/>
+                            <TextBox DockPanel.Dock="Right" Width="72"
+                                     HorizontalContentAlignment="Right"
+                                     Text="{Binding PathDurationText, UpdateSourceTrigger=PropertyChanged}"
+                                     MaxLength="7"
+                                     AutomationProperties.Name="{DynamicResource Seq.PathDuration}"/>
+                            <TextBlock Text="{DynamicResource Seq.PathDuration}"
+                                       VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Row}">
+                        <StackPanel Margin="0,8,0,10">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right"
+                                           Text="{Binding PathDetail, StringFormat={}{0}%}"
+                                           Foreground="{DynamicResource MutedBrush}"/>
+                                <TextBlock Text="{DynamicResource Seq.PathDetail}"/>
+                            </DockPanel>
+                            <Slider Style="{StaticResource FlatSlider}" Margin="0,6,0,0"
+                                    Minimum="1" Maximum="100" TickFrequency="1"
+                                    IsSnapToTickEnabled="True" SmallChange="1" LargeChange="10"
+                                    Value="{Binding PathDetail}"
+                                    AutomationProperties.Name="{DynamicResource Seq.PathDetail}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Row}">
+                        <Button Margin="0,10" Padding="12,6"
+                                Content="{DynamicResource Seq.MakeStraight}"
+                                Command="{Binding MakeStraightCommand}"
+                                Style="{StaticResource SecondaryButton}"/>
+                    </Border>
+                </StackPanel>
             </StackPanel>
         </Border>
 

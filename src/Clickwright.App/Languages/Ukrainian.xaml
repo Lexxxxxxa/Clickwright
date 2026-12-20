@@ -66,6 +66,9 @@
     <sys:String x:Key="Seq.MoveMs">Час руху в мілісекундах</sys:String>
     <sys:String x:Key="Seq.Panel">Бічна панель</sys:String>
     <sys:String x:Key="Seq.PathPreview">Попередній перегляд шляху</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Тривалість</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Деталізація</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Зробити прямим</sys:String>
     
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавіша запуску та зупинки</sys:String>

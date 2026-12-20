@@ -1,10 +1,13 @@
 ﻿using Clickwright.Core.Sequencing;
+using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Clickwright.App.ViewModels;
 
-public sealed class StepItem(SequenceStep step, string description)
+public sealed partial class StepItem(SequenceStep step, string description) : ObservableObject
 {
-    public SequenceStep Step { get; } = step;
+    [ObservableProperty]
+    public partial SequenceStep Step { get; set; } = step;
 
-    public string Description { get; } = description;
+    [ObservableProperty]
+    public partial string Description { get; set; } = description;
 }
