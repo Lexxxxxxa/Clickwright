@@ -23,11 +23,11 @@
 
     <sys:String x:Key="Input.Mouse">Mouse</sys:String>
     <sys:String x:Key="Input.Keyboard">Keyboard</sys:String>
-    <sys:String x:Key="Button.Left">Left</sys:String>
-    <sys:String x:Key="Button.Right">Right</sys:String>
-    <sys:String x:Key="Button.Middle">Middle</sys:String>
-    <sys:String x:Key="Button.Back">Back</sys:String>
-    <sys:String x:Key="Button.Forward">Forward</sys:String>
+    <sys:String x:Key="Button.Left">Left click</sys:String>
+    <sys:String x:Key="Button.Right">Right click</sys:String>
+    <sys:String x:Key="Button.Middle">Middle click (wheel)</sys:String>
+    <sys:String x:Key="Button.Back">Side click (back)</sys:String>
+    <sys:String x:Key="Button.Forward">Side click (forward)</sys:String>
     <sys:String x:Key="Button.WheelUp">Wheel up</sys:String>
     <sys:String x:Key="Button.WheelDown">Wheel down</sys:String>
     <sys:String x:Key="Mode.Single">Single</sys:String>
@@ -76,12 +76,12 @@
     <sys:String x:Key="Move.Straight">Straight</sys:String>
     <sys:String x:Key="Move.Exact">As recorded</sys:String>
 
-    <sys:String x:Key="Step.ClickAt">Click: {0} at {1}</sys:String>
+    <sys:String x:Key="Step.ClickAt">{0} at {1}</sys:String>
     <sys:String x:Key="Step.Cursor">the cursor</sys:String>
     <sys:String x:Key="Step.Press">Press {0}</sys:String>
     <sys:String x:Key="Step.Wait">Wait {0} ms</sys:String>
     <sys:String x:Key="Step.Move">Move to {0} in {1} ms</sys:String>
-    <sys:String x:Key="Step.Drag">Drag: {0}, {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Drag">Drag ({0}): {1} → {2}</sys:String>
     <sys:String x:Key="Step.Path">Mouse movement: {1} ms</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
@@ -92,8 +92,8 @@
     <sys:String x:Key="Settings.RecordKey">Record key</sys:String>
     <sys:String x:Key="Settings.RecordMovement">Record mouse movement</sys:String>
 
-    <sys:String x:Key="Main.Start">Start clicking</sys:String>
-    <sys:String x:Key="Main.Stop">Stop clicking</sys:String>
+    <sys:String x:Key="Main.Start">Start</sys:String>
+    <sys:String x:Key="Main.Stop">Stop</sys:String>
     <sys:String x:Key="Tray.Open">Open</sys:String>
     <sys:String x:Key="Tray.Exit">Exit</sys:String>
     <sys:String x:Key="Key.Placeholder">Press a key</sys:String>
@@ -108,7 +108,7 @@
     <sys:String x:Key="Err.Interval">Interval: each field is a whole number up to 999999, total at least 1 ms.</sys:String>
     <sys:String x:Key="Err.Repeat">Repeat must be a whole number from 1 to 1,000,000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X and Y must be whole numbers.</sys:String>
-    <sys:String x:Key="Err.StartStopKey">The key {0} starts and stops clicking. Choose another key.</sys:String>
+    <sys:String x:Key="Err.StartStopKey">The key {0} is the start / stop key. Choose another key.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows rejected the input: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Stop recording first.</sys:String>
     <sys:String x:Key="Err.TooManySteps">A macro can have up to {0} steps.</sys:String>
