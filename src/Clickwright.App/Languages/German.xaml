@@ -66,10 +66,24 @@
     <sys:String x:Key="Seq.MoveMs">Bewegungsdauer in Millisekunden</sys:String>
     <sys:String x:Key="Seq.Panel">Seitenleiste</sys:String>
     <sys:String x:Key="Seq.PathPreview">Pfadvorschau</sys:String>
-    <sys:String x:Key="Seq.PathDuration">Dauer</sys:String>
-    <sys:String x:Key="Seq.PathDetail">Detailgrad</sys:String>
-    <sys:String x:Key="Seq.MakeStraight">Gerade machen</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Bewegungsdauer</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Genauigkeit</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Durch gerade Linie ersetzen</sys:String>
+    <sys:String x:Key="Seq.RecordMove">Bewegung aufzeichnen</sys:String>
+    <sys:String x:Key="Seq.MoveMode">Bewegung</sys:String>
+    <sys:String x:Key="Seq.RestorePath">Aufgezeichnete Bewegung wiederherstellen</sys:String>
     
+    <sys:String x:Key="Move.Straight">Gerade</sys:String>
+    <sys:String x:Key="Move.Exact">Wie aufgezeichnet</sys:String>
+
+    <sys:String x:Key="Step.ClickAt">Klick: {0} bei {1}</sys:String>
+    <sys:String x:Key="Step.Cursor">Cursor-Position</sys:String>
+    <sys:String x:Key="Step.Press">Drücke {0}</sys:String>
+    <sys:String x:Key="Step.Wait">Warte {0} ms</sys:String>
+    <sys:String x:Key="Step.Move">Bewege zu {0} in {1} ms</sys:String>
+    <sys:String x:Key="Step.Drag">Ziehen: {0}, {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Path">Mausbewegung: {1} ms</sys:String>
+
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
     <sys:String x:Key="Settings.Tray">In den Infobereich minimieren</sys:String>
@@ -77,9 +91,6 @@
     <sys:String x:Key="Settings.Language">Sprache</sys:String>
     <sys:String x:Key="Settings.RecordKey">Aufzeichnungstaste</sys:String>
     <sys:String x:Key="Settings.RecordMovement">Mausbewegung aufzeichnen</sys:String>
-    
-    <sys:String x:Key="Switch.Off">Aus</sys:String>
-    <sys:String x:Key="Switch.On">Ein</sys:String>
 
     <sys:String x:Key="Main.Start">Klicken starten</sys:String>
     <sys:String x:Key="Main.Stop">Klicken beenden</sys:String>
@@ -89,13 +100,8 @@
     <sys:String x:Key="Tray.Open">Öffnen</sys:String>
     <sys:String x:Key="Tray.Exit">Beenden</sys:String>
 
-    <sys:String x:Key="Step.ClickAt">Klick: {0} bei {1}</sys:String>
-    <sys:String x:Key="Step.Cursor">Cursor-Position</sys:String>
-    <sys:String x:Key="Step.Press">Drücke {0}</sys:String>
-    <sys:String x:Key="Step.Wait">Warte {0} ms</sys:String>
-    <sys:String x:Key="Step.Move">Bewege zu {0} in {1} ms</sys:String>
-    <sys:String x:Key="Step.Drag">Ziehen: {0}, {1} → {2}</sys:String>
-    <sys:String x:Key="Step.Path">Pfad folgen: {0} Punkte, {1} ms</sys:String>
+    <sys:String x:Key="Switch.Off">Aus</sys:String>
+    <sys:String x:Key="Switch.On">Ein</sys:String>
     
     <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
     <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
@@ -115,4 +121,5 @@
     <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Die Taste {0} startet ein Makro. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.MoveTime">Die Bewegungsdauer muss eine ganze Zahl in ms von 1 bis {0:N0} sein.</sys:String>
+    <sys:String x:Key="Err.NoMovement">Es wurde keine Mausbewegung aufgezeichnet.</sys:String>
 </ResourceDictionary>

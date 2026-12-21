@@ -66,9 +66,23 @@
     <sys:String x:Key="Seq.MoveMs">Время движения в миллисекундах</sys:String>
     <sys:String x:Key="Seq.Panel">Боковая панель</sys:String>
     <sys:String x:Key="Seq.PathPreview">Предпросмотр пути</sys:String>
-    <sys:String x:Key="Seq.PathDuration">Длительность</sys:String>
-    <sys:String x:Key="Seq.PathDetail">Детализация</sys:String>
-    <sys:String x:Key="Seq.MakeStraight">Сделать прямым</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Время движения</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Точность</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Заменить прямой линией</sys:String>
+    <sys:String x:Key="Seq.MoveMode">Движение</sys:String>
+    <sys:String x:Key="Seq.RecordMove">Записать движение</sys:String>
+    <sys:String x:Key="Seq.RestorePath">Вернуть записанное движение</sys:String>
+    
+    <sys:String x:Key="Move.Straight">Прямо</sys:String>
+    <sys:String x:Key="Move.Exact">По записи</sys:String>
+    
+    <sys:String x:Key="Step.ClickAt">Клик: {0}, {1}</sys:String>
+    <sys:String x:Key="Step.Cursor">курсор</sys:String>
+    <sys:String x:Key="Step.Press">Нажать {0}</sys:String>
+    <sys:String x:Key="Step.Wait">Ждать {0} мс</sys:String>
+    <sys:String x:Key="Step.Move">Переместить в {0} за {1} мс</sys:String>
+    <sys:String x:Key="Step.Drag">Перетащить: {0}, {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Path">Движение мыши: {1} мс</sys:String>
     
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавиша запуска и остановки</sys:String>
