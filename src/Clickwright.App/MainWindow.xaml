@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:Clickwright.App.Controls"
         Title="Clickwright" Width="500" Height="850" ResizeMode="CanMinimize"
+        controls:TitleBarTheme.Follow="True"
         Background="{DynamicResource BackgroundBrush}" FontFamily="Segoe UI"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
@@ -18,31 +19,10 @@
         </Style>
     </Window.Resources>
 
-    <DockPanel Margin="16">
-        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Margin="0,0,0,8"
-                       Foreground="{DynamicResource RunningBrush}"/>
-            <DockPanel Margin="2,0,0,10" IsEnabled="{Binding IsIdle}">
-                <controls:KeyCaptureBox DockPanel.Dock="Right" Style="{StaticResource KeyCap}"
-                         Shortcut="{Binding Settings.StartStopKey}"
-                         AutomationProperties.Name="{DynamicResource Settings.StartStopKey}"/>
-                <TextBlock Text="{DynamicResource Settings.StartStopKey}" VerticalAlignment="Center"
-                           Foreground="{DynamicResource MutedBrush}"/>
-            </DockPanel>
-            <Button Content="{Binding ButtonText}" Command="{Binding ToggleCommand}">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource RunningBrush}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-        </StackPanel>
-        <Border DockPanel.Dock="Right" Width="250" Margin="16,0,0,0" VerticalAlignment="Top"
-                Style="{StaticResource Card}"
+    <DockPanel>
+        <Border DockPanel.Dock="Right" Width="266" Padding="16"
+                Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource LineBrush}" BorderThickness="1,0,0,0"
                 IsEnabled="{Binding IsIdle}"
                 Visibility="{Binding IsPanelShown, Converter={StaticResource Visible}}">
             <StackPanel>
@@ -117,7 +97,30 @@
             </StackPanel>
         </Border>
 
-        <TabControl SelectedIndex="{Binding SelectedTab}">
+        <StackPanel DockPanel.Dock="Bottom" Margin="16,12,16,16">
+            <TextBlock Text="{Binding ErrorMessage}" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Foreground="{DynamicResource RunningBrush}"/>
+            <DockPanel Margin="2,0,0,10" IsEnabled="{Binding IsIdle}">
+                <controls:KeyCaptureBox DockPanel.Dock="Right" Style="{StaticResource KeyCap}"
+                         Shortcut="{Binding Settings.StartStopKey}"
+                         AutomationProperties.Name="{DynamicResource Settings.StartStopKey}"/>
+                <TextBlock Text="{DynamicResource Settings.StartStopKey}" VerticalAlignment="Center"
+                           Foreground="{DynamicResource MutedBrush}"/>
+            </DockPanel>
+            <Button Content="{Binding ButtonText}" Command="{Binding ToggleCommand}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource RunningBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </StackPanel>
+
+        <TabControl SelectedIndex="{Binding SelectedTab}" Margin="16,16,16,0">
             <TabItem Header="{DynamicResource Tab.Click}">
                 <StackPanel IsEnabled="{Binding IsIdle}">
                     <StackPanel DataContext="{Binding Click}">
