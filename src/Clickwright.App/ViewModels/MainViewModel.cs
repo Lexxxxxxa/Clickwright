@@ -40,6 +40,7 @@ public partial class MainViewModel : ObservableObject
     public SettingsViewModel Settings { get; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPanelShown))]
     public partial int SelectedTab { get; set; }
 
     [ObservableProperty]
@@ -53,6 +54,10 @@ public partial class MainViewModel : ObservableObject
     public bool IsIdle => !IsRunning;
 
     public string ButtonText => Loc.Get(IsRunning ? "Main.Stop" : "Main.Start");
+
+    public bool IsPanelShown => Settings.PanelOpen && SelectedTab == SequenceTab;
+
+    public string PanelGlyph => Settings.PanelOpen ? "\uE76B" : "\uE76C";
 
     public Task PressSequenceKeyAsync(int hotkeyId)
     {
@@ -72,6 +77,9 @@ public partial class MainViewModel : ObservableObject
 
         return RunAsync(CreateSequenceRun);
     }
+
+    [RelayCommand]
+    private void TogglePanel() => Settings.PanelOpen = !Settings.PanelOpen;
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private Task ToggleAsync()
@@ -195,6 +203,12 @@ public partial class MainViewModel : ObservableObject
         if (e.PropertyName == nameof(SettingsViewModel.ErrorMessage))
         {
             ErrorMessage = Settings.ErrorMessage;
+        }
+
+        if (e.PropertyName == nameof(SettingsViewModel.PanelOpen))
+        {
+            OnPropertyChanged(nameof(IsPanelShown));
+            OnPropertyChanged(nameof(PanelGlyph));
         }
     }
 }

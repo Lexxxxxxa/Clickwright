@@ -23,11 +23,11 @@
 
     <sys:String x:Key="Input.Mouse">Maus</sys:String>
     <sys:String x:Key="Input.Keyboard">Tastatur</sys:String>
-    <sys:String x:Key="Button.Left">Links</sys:String>
-    <sys:String x:Key="Button.Right">Rechts</sys:String>
-    <sys:String x:Key="Button.Middle">Mitte</sys:String>
-    <sys:String x:Key="Button.Back">Zurück</sys:String>
-    <sys:String x:Key="Button.Forward">Vor</sys:String>
+    <sys:String x:Key="Button.Left">Linksklick</sys:String>
+    <sys:String x:Key="Button.Right">Rechtsklick</sys:String>
+    <sys:String x:Key="Button.Middle">Mittelklick (Mausrad)</sys:String>
+    <sys:String x:Key="Button.Back">Seitenklick (zurück)</sys:String>
+    <sys:String x:Key="Button.Forward">Seitenklick (vor)</sys:String>
     <sys:String x:Key="Button.WheelUp">Rad hoch</sys:String>
     <sys:String x:Key="Button.WheelDown">Rad runter</sys:String>
     <sys:String x:Key="Mode.Single">Einfach</sys:String>
@@ -62,8 +62,27 @@
     <sys:String x:Key="Seq.ClearKey">Taste entfernen</sys:String>
     <sys:String x:Key="Seq.Times">Mal</sys:String>
     <sys:String x:Key="Seq.Forever">Endlos</sys:String>
-    <sys:String x:Key="Seq.RecordKeyHint">Aufnahmetaste. Klicken und eine Taste drücken, um sie zu ändern.</sys:String>
+    <sys:String x:Key="Seq.RecordKeyHint">Aufzeichnungstaste. Klicken und eine Taste drücken, um sie zu ändern.</sys:String>
     <sys:String x:Key="Seq.MoveMs">Bewegungsdauer in Millisekunden</sys:String>
+    <sys:String x:Key="Seq.Panel">Seitenleiste</sys:String>
+    <sys:String x:Key="Seq.PathPreview">Pfadvorschau</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Bewegungsdauer</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Genauigkeit</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Durch gerade Linie ersetzen</sys:String>
+    <sys:String x:Key="Seq.RecordMove">Bewegung aufzeichnen</sys:String>
+    <sys:String x:Key="Seq.MoveMode">Bewegung</sys:String>
+    <sys:String x:Key="Seq.RestorePath">Aufgezeichnete Bewegung wiederherstellen</sys:String>
+    
+    <sys:String x:Key="Move.Straight">Gerade</sys:String>
+    <sys:String x:Key="Move.Exact">Wie aufgezeichnet</sys:String>
+
+    <sys:String x:Key="Step.ClickAt">{0} bei {1}</sys:String>
+    <sys:String x:Key="Step.Cursor">Cursor-Position</sys:String>
+    <sys:String x:Key="Step.Press">Drücke {0}</sys:String>
+    <sys:String x:Key="Step.Wait">Warte {0} ms</sys:String>
+    <sys:String x:Key="Step.Move">Bewege zu {0} in {1} ms</sys:String>
+    <sys:String x:Key="Step.Drag">Ziehen ({0}): {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Path">Mausbewegung: {1} ms</sys:String>
 
     <sys:String x:Key="Settings.Theme">Design</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start-/Stopp-Taste</sys:String>
@@ -72,32 +91,24 @@
     <sys:String x:Key="Settings.Language">Sprache</sys:String>
     <sys:String x:Key="Settings.RecordKey">Aufzeichnungstaste</sys:String>
     <sys:String x:Key="Settings.RecordMovement">Mausbewegung aufzeichnen</sys:String>
-    
-    <sys:String x:Key="Switch.Off">Aus</sys:String>
-    <sys:String x:Key="Switch.On">Ein</sys:String>
 
-    <sys:String x:Key="Main.Start">Klicken starten</sys:String>
-    <sys:String x:Key="Main.Stop">Klicken beenden</sys:String>
+    <sys:String x:Key="Main.Start">Starten</sys:String>
+    <sys:String x:Key="Main.Stop">Stoppen</sys:String>
     <sys:String x:Key="Key.Placeholder">Taste drücken</sys:String>
     <sys:String x:Key="Picker.Hint">Klicke, um einen Punkt zu wählen. Esc bricht ab.</sys:String>
     <sys:String x:Key="Recording.Title">Clickwright – Aufzeichnung läuft, {0} beendet sie</sys:String>
     <sys:String x:Key="Tray.Open">Öffnen</sys:String>
     <sys:String x:Key="Tray.Exit">Beenden</sys:String>
 
-    <sys:String x:Key="Step.ClickAt">Klick: {0} bei {1}</sys:String>
-    <sys:String x:Key="Step.Cursor">Cursor-Position</sys:String>
-    <sys:String x:Key="Step.Press">Drücke {0}</sys:String>
-    <sys:String x:Key="Step.Wait">Warte {0} ms</sys:String>
-    <sys:String x:Key="Step.Move">Bewege zu {0} in {1} ms</sys:String>
-    <sys:String x:Key="Step.Drag">Ziehen: {0}, {1} → {2}</sys:String>
-    <sys:String x:Key="Step.Path">Pfad folgen: {0} Punkte, {1} ms</sys:String>
+    <sys:String x:Key="Switch.Off">Aus</sys:String>
+    <sys:String x:Key="Switch.On">Ein</sys:String>
     
     <sys:String x:Key="Err.ChooseKey">Wähle zuerst eine Taste.</sys:String>
     <sys:String x:Key="Err.WheelHold">Das Mausrad kann nicht gehalten werden. Wähle Einfach oder Doppelt.</sys:String>
     <sys:String x:Key="Err.Interval">Intervall: jedes Feld eine ganze Zahl bis 999999, insgesamt mindestens 1 ms.</sys:String>
     <sys:String x:Key="Err.Repeat">Wiederholungen: ganze Zahl von 1 bis 1.000.000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X und Y müssen ganze Zahlen sein.</sys:String>
-    <sys:String x:Key="Err.StartStopKey">Die Taste {0} startet und beendet das Klicken. Wähle eine andere Taste.</sys:String>
+    <sys:String x:Key="Err.StartStopKey">Die Taste {0} ist die Start-/Stopp-Taste. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows hat die Eingabe abgelehnt: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Beende zuerst die Aufzeichnung.</sys:String>
     <sys:String x:Key="Err.TooManySteps">Ein Makro kann bis zu {0} Schritte haben.</sys:String>
@@ -110,4 +121,5 @@
     <sys:String x:Key="Err.RecordKeyModifiers">Die Aufzeichnungstaste muss eine einzelne Taste ohne Strg, Umschalt, Alt oder Win sein.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Die Taste {0} startet ein Makro. Wähle eine andere Taste.</sys:String>
     <sys:String x:Key="Err.MoveTime">Die Bewegungsdauer muss eine ganze Zahl in ms von 1 bis {0:N0} sein.</sys:String>
+    <sys:String x:Key="Err.NoMovement">Es wurde keine Mausbewegung aufgezeichnet.</sys:String>
 </ResourceDictionary>

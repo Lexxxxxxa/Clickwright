@@ -23,11 +23,11 @@
 
     <sys:String x:Key="Input.Mouse">Mouse</sys:String>
     <sys:String x:Key="Input.Keyboard">Keyboard</sys:String>
-    <sys:String x:Key="Button.Left">Left</sys:String>
-    <sys:String x:Key="Button.Right">Right</sys:String>
-    <sys:String x:Key="Button.Middle">Middle</sys:String>
-    <sys:String x:Key="Button.Back">Back</sys:String>
-    <sys:String x:Key="Button.Forward">Forward</sys:String>
+    <sys:String x:Key="Button.Left">Left click</sys:String>
+    <sys:String x:Key="Button.Right">Right click</sys:String>
+    <sys:String x:Key="Button.Middle">Middle click (wheel)</sys:String>
+    <sys:String x:Key="Button.Back">Side click (back)</sys:String>
+    <sys:String x:Key="Button.Forward">Side click (forward)</sys:String>
     <sys:String x:Key="Button.WheelUp">Wheel up</sys:String>
     <sys:String x:Key="Button.WheelDown">Wheel down</sys:String>
     <sys:String x:Key="Mode.Single">Single</sys:String>
@@ -64,6 +64,25 @@
     <sys:String x:Key="Seq.Forever">Forever</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Record key. Click, then press a key to change it.</sys:String>
     <sys:String x:Key="Seq.MoveMs">Move time in milliseconds</sys:String>
+    <sys:String x:Key="Seq.Panel">Side panel</sys:String>
+    <sys:String x:Key="Seq.PathPreview">Path preview</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Movement time</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Accuracy</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Replace with straight line</sys:String>
+    <sys:String x:Key="Seq.MoveMode">Movement</sys:String>
+    <sys:String x:Key="Seq.RecordMove">Record movement</sys:String>
+    <sys:String x:Key="Seq.RestorePath">Restore recorded movement</sys:String>
+    
+    <sys:String x:Key="Move.Straight">Straight</sys:String>
+    <sys:String x:Key="Move.Exact">As recorded</sys:String>
+
+    <sys:String x:Key="Step.ClickAt">{0} at {1}</sys:String>
+    <sys:String x:Key="Step.Cursor">the cursor</sys:String>
+    <sys:String x:Key="Step.Press">Press {0}</sys:String>
+    <sys:String x:Key="Step.Wait">Wait {0} ms</sys:String>
+    <sys:String x:Key="Step.Move">Move to {0} in {1} ms</sys:String>
+    <sys:String x:Key="Step.Drag">Drag ({0}): {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Path">Mouse movement: {1} ms</sys:String>
 
     <sys:String x:Key="Settings.Theme">Theme</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Start / stop key</sys:String>
@@ -73,31 +92,23 @@
     <sys:String x:Key="Settings.RecordKey">Record key</sys:String>
     <sys:String x:Key="Settings.RecordMovement">Record mouse movement</sys:String>
 
-    <sys:String x:Key="Switch.Off">Off</sys:String>
-    <sys:String x:Key="Switch.On">On</sys:String>
-
-    <sys:String x:Key="Main.Start">Start clicking</sys:String>
-    <sys:String x:Key="Main.Stop">Stop clicking</sys:String>
+    <sys:String x:Key="Main.Start">Start</sys:String>
+    <sys:String x:Key="Main.Stop">Stop</sys:String>
+    <sys:String x:Key="Tray.Open">Open</sys:String>
+    <sys:String x:Key="Tray.Exit">Exit</sys:String>
     <sys:String x:Key="Key.Placeholder">Press a key</sys:String>
     <sys:String x:Key="Picker.Hint">Click to pick a point. Press Esc to cancel.</sys:String>
     <sys:String x:Key="Recording.Title">Clickwright - recording, press {0} to stop</sys:String>
-    <sys:String x:Key="Tray.Open">Open</sys:String>
-    <sys:String x:Key="Tray.Exit">Exit</sys:String>
 
-    <sys:String x:Key="Step.ClickAt">Click: {0} at {1}</sys:String>
-    <sys:String x:Key="Step.Cursor">the cursor</sys:String>
-    <sys:String x:Key="Step.Press">Press {0}</sys:String>
-    <sys:String x:Key="Step.Wait">Wait {0} ms</sys:String>
-    <sys:String x:Key="Step.Move">Move to {0} in {1} ms</sys:String>
-    <sys:String x:Key="Step.Drag">Drag: {0}, {1} → {2}</sys:String>
-    <sys:String x:Key="Step.Path">Follow path: {0} points, {1} ms</sys:String>
+    <sys:String x:Key="Switch.Off">Off</sys:String>
+    <sys:String x:Key="Switch.On">On</sys:String>
 
     <sys:String x:Key="Err.ChooseKey">Choose a key first.</sys:String>
     <sys:String x:Key="Err.WheelHold">The wheel cannot be held. Choose Single or Double.</sys:String>
     <sys:String x:Key="Err.Interval">Interval: each field is a whole number up to 999999, total at least 1 ms.</sys:String>
     <sys:String x:Key="Err.Repeat">Repeat must be a whole number from 1 to 1,000,000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X and Y must be whole numbers.</sys:String>
-    <sys:String x:Key="Err.StartStopKey">The key {0} starts and stops clicking. Choose another key.</sys:String>
+    <sys:String x:Key="Err.StartStopKey">The key {0} is the start / stop key. Choose another key.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows rejected the input: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Stop recording first.</sys:String>
     <sys:String x:Key="Err.TooManySteps">A macro can have up to {0} steps.</sys:String>
@@ -110,4 +121,5 @@
     <sys:String x:Key="Err.RecordKeyModifiers">The record key must be a single key without Ctrl, Shift, Alt or Win.</sys:String>
     <sys:String x:Key="Err.SequenceKey">The key {0} starts a macro. Choose another key.</sys:String>
     <sys:String x:Key="Err.MoveTime">Move time must be a whole number of ms from 1 to {0:N0}.</sys:String>
+    <sys:String x:Key="Err.NoMovement">No mouse movement was recorded.</sys:String>
 </ResourceDictionary>

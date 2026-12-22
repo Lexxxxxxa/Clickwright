@@ -23,11 +23,11 @@
 
     <sys:String x:Key="Input.Mouse">Мышь</sys:String>
     <sys:String x:Key="Input.Keyboard">Клавиатура</sys:String>
-    <sys:String x:Key="Button.Left">Левая</sys:String>
-    <sys:String x:Key="Button.Right">Правая</sys:String>
-    <sys:String x:Key="Button.Middle">Средняя</sys:String>
-    <sys:String x:Key="Button.Back">Назад</sys:String>
-    <sys:String x:Key="Button.Forward">Вперёд</sys:String>
+    <sys:String x:Key="Button.Left">Левый клик</sys:String>
+    <sys:String x:Key="Button.Right">Правый клик</sys:String>
+    <sys:String x:Key="Button.Middle">Средний клик (колесо)</sys:String>
+    <sys:String x:Key="Button.Back">Боковой клик (назад)</sys:String>
+    <sys:String x:Key="Button.Forward">Боковой клик (вперёд)</sys:String>
     <sys:String x:Key="Button.WheelUp">Колесо вверх</sys:String>
     <sys:String x:Key="Button.WheelDown">Колесо вниз</sys:String>
     <sys:String x:Key="Mode.Single">Одинарный</sys:String>
@@ -58,12 +58,31 @@
     <sys:String x:Key="Seq.Delete">Удалить макрос</sys:String>
     <sys:String x:Key="Seq.SaveName">Сохранить название</sys:String>
     <sys:String x:Key="Seq.CancelName">Отмена</sys:String>
-    <sys:String x:Key="Seq.RunKey">Клавиша запуска</sys:String>
+    <sys:String x:Key="Seq.RunKey">Клавиша макроса</sys:String>
     <sys:String x:Key="Seq.ClearKey">Убрать клавишу</sys:String>
     <sys:String x:Key="Seq.Times">Раз</sys:String>
     <sys:String x:Key="Seq.Forever">Бесконечно</sys:String>
     <sys:String x:Key="Seq.RecordKeyHint">Клавиша записи. Нажмите и выберите новую клавишу.</sys:String>
     <sys:String x:Key="Seq.MoveMs">Время движения в миллисекундах</sys:String>
+    <sys:String x:Key="Seq.Panel">Боковая панель</sys:String>
+    <sys:String x:Key="Seq.PathPreview">Предпросмотр пути</sys:String>
+    <sys:String x:Key="Seq.PathDuration">Время движения</sys:String>
+    <sys:String x:Key="Seq.PathDetail">Точность</sys:String>
+    <sys:String x:Key="Seq.MakeStraight">Заменить прямой линией</sys:String>
+    <sys:String x:Key="Seq.MoveMode">Движение</sys:String>
+    <sys:String x:Key="Seq.RecordMove">Записать движение</sys:String>
+    <sys:String x:Key="Seq.RestorePath">Вернуть записанное движение</sys:String>
+    
+    <sys:String x:Key="Move.Straight">Прямо</sys:String>
+    <sys:String x:Key="Move.Exact">По записи</sys:String>
+
+    <sys:String x:Key="Step.ClickAt">{0}: {1}</sys:String>
+    <sys:String x:Key="Step.Cursor">под курсором</sys:String>
+    <sys:String x:Key="Step.Press">Нажать {0}</sys:String>
+    <sys:String x:Key="Step.Wait">Ждать {0} мс</sys:String>
+    <sys:String x:Key="Step.Move">Переместить в {0} за {1} мс</sys:String>
+    <sys:String x:Key="Step.Drag">Перетащить ({0}): {1} → {2}</sys:String>
+    <sys:String x:Key="Step.Path">Движение мыши: {1} мс</sys:String>
 
     <sys:String x:Key="Settings.Theme">Тема</sys:String>
     <sys:String x:Key="Settings.StartStopKey">Клавиша запуска и остановки</sys:String>
@@ -72,32 +91,24 @@
     <sys:String x:Key="Settings.Autostart">Запускать с Windows</sys:String>
     <sys:String x:Key="Settings.Language">Язык</sys:String>
     <sys:String x:Key="Settings.RecordMovement">Записывать движение мыши</sys:String>
-    
+
     <sys:String x:Key="Switch.Off">Выкл.</sys:String>
     <sys:String x:Key="Switch.On">Вкл.</sys:String>
 
-    <sys:String x:Key="Main.Start">Начать кликать</sys:String>
-    <sys:String x:Key="Main.Stop">Остановить клики</sys:String>
+    <sys:String x:Key="Main.Start">Запустить</sys:String>
+    <sys:String x:Key="Main.Stop">Остановить</sys:String>
     <sys:String x:Key="Key.Placeholder">Нажмите клавишу</sys:String>
     <sys:String x:Key="Picker.Hint">Щёлкните, чтобы выбрать точку. Esc — отмена.</sys:String>
     <sys:String x:Key="Recording.Title">Clickwright — идёт запись, {0} остановит её</sys:String>
     <sys:String x:Key="Tray.Open">Открыть</sys:String>
     <sys:String x:Key="Tray.Exit">Выход</sys:String>
 
-    <sys:String x:Key="Step.ClickAt">Клик: {0}, {1}</sys:String>
-    <sys:String x:Key="Step.Cursor">курсор</sys:String>
-    <sys:String x:Key="Step.Press">Нажать {0}</sys:String>
-    <sys:String x:Key="Step.Wait">Ждать {0} мс</sys:String>
-    <sys:String x:Key="Step.Move">Переместить в {0} за {1} мс</sys:String>
-    <sys:String x:Key="Step.Drag">Перетащить: {0}, {1} → {2}</sys:String>
-    <sys:String x:Key="Step.Path">Пройти по пути: {0} точек, {1} мс</sys:String>
-    
     <sys:String x:Key="Err.ChooseKey">Сначала выберите клавишу.</sys:String>
     <sys:String x:Key="Err.WheelHold">Колесо нельзя удерживать. Выберите одинарный или двойной клик.</sys:String>
     <sys:String x:Key="Err.Interval">Интервал: в каждом поле целое число до 999999, всего не меньше 1 мс.</sys:String>
     <sys:String x:Key="Err.Repeat">Повтор: целое число от 1 до 1 000 000.</sys:String>
     <sys:String x:Key="Err.Coordinates">X и Y должны быть целыми числами.</sys:String>
-    <sys:String x:Key="Err.StartStopKey">Клавиша {0} запускает и останавливает клики. Выберите другую клавишу.</sys:String>
+    <sys:String x:Key="Err.StartStopKey">Клавиша {0} — клавиша запуска и остановки. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.WindowsRejected">Windows отклонила ввод: {0}</sys:String>
     <sys:String x:Key="Err.StopRecordingFirst">Сначала остановите запись.</sys:String>
     <sys:String x:Key="Err.TooManySteps">В макросе может быть до {0} шагов.</sys:String>
@@ -110,4 +121,5 @@
     <sys:String x:Key="Err.RecordKeyModifiers">Клавиша записи должна быть одиночной клавишей без Ctrl, Shift, Alt или Win.</sys:String>
     <sys:String x:Key="Err.SequenceKey">Клавиша {0} запускает макрос. Выберите другую клавишу.</sys:String>
     <sys:String x:Key="Err.MoveTime">Время движения — целое число мс от 1 до {0:N0}.</sys:String>
+    <sys:String x:Key="Err.NoMovement">Движение мыши не записано.</sys:String>
 </ResourceDictionary>
