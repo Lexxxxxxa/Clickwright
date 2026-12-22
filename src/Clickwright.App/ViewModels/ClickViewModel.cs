@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Clickwright.App.Localization;
 using Clickwright.App.Services;
@@ -13,6 +14,8 @@ namespace Clickwright.App.ViewModels;
 
 public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
 {
+    public event Action? Changed;
+
     public IReadOnlyList<Option<InputKind>> InputKinds { get; } =
     [
         new(InputKind.Mouse, "Input.Mouse"),
@@ -194,6 +197,12 @@ public partial class ClickViewModel(IPointPicker pointPicker) : ObservableObject
         UseFixedPoint = preferences.UseFixedPoint;
         XText = preferences.XText;
         YText = preferences.YText;
+    }
+
+    protected override void OnPropertyChanged(PropertyChangedEventArgs e)
+    {
+        base.OnPropertyChanged(e);
+        Changed?.Invoke();
     }
 
     [RelayCommand]

@@ -31,6 +31,8 @@ public partial class SequenceViewModel(
 
     private int _nextHotkeyId = HotkeyIds.FirstSequence;
 
+    public event Action? Changed;
+
     public IReadOnlyList<Option<StepKind>> Kinds { get; } =
     [
         new(StepKind.Click, "Kind.Click"),
@@ -193,7 +195,13 @@ public partial class SequenceViewModel(
         }
 
         OnPropertyChanged(nameof(Hotkey));
+        RaiseChanged();
     }
+
+    partial void OnUntilStoppedChanged(bool value) => RaiseChanged();
+
+    partial void OnRepeatTextChanged(string value) => RaiseChanged();
+
     partial void OnSelectedStepChanged(StepItem? value)
     {
         if (value?.Step is PathStep path)
@@ -245,6 +253,9 @@ public partial class SequenceViewModel(
 
     public void Restore(IReadOnlyList<SequencePreferences> sequences, int selected)
     {
+        Steps.CollectionChanged += (_, _) => RaiseChanged();
+        Sequences.CollectionChanged += (_, _) => RaiseChanged();
+
         Sequences.Clear();
 
         foreach (var data in sequences)
@@ -373,6 +384,7 @@ public partial class SequenceViewModel(
         }
 
         IsRenaming = false;
+        RaiseChanged();
     }
 
     [RelayCommand]
@@ -652,6 +664,7 @@ public partial class SequenceViewModel(
             FormError = "";
             UpdateSequenceKeys();
             OnPropertyChanged(nameof(Hotkey));
+            RaiseChanged();
             return;
         }
 
@@ -676,6 +689,7 @@ public partial class SequenceViewModel(
         FormError = "";
         UpdateSequenceKeys();
         OnPropertyChanged(nameof(Hotkey));
+        RaiseChanged();
     }
 
     private void RevertHotkey() =>
@@ -683,6 +697,8 @@ public partial class SequenceViewModel(
 
     private void UpdateSequenceKeys() =>
         settings.SequenceKeys = [.. Sequences.Select(item => item.Hotkey).OfType<KeyAction>()];
+
+    private void RaiseChanged() => Changed?.Invoke();
 
     private void NotifySequenceCommands()
     {
@@ -831,6 +847,7 @@ public partial class SequenceViewModel(
         item.Step = step;
         item.Description = DescribePath(step);
         OnPropertyChanged(nameof(SelectedPath));
+        RaiseChanged();
     }
 
     private void LoadPath(PathStep path)
@@ -847,6 +864,7 @@ public partial class SequenceViewModel(
         OnPropertyChanged(nameof(SelectedPath));
         OnPropertyChanged(nameof(HasSelectedPath));
         OnPropertyChanged(nameof(CanRestorePath));
+        RaiseChanged();
     }
 
     private StepItem? ReadStep(StepData data)
