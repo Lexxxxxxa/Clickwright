@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:Clickwright.App.Controls"
         Title="Clickwright" Width="500" Height="850" ResizeMode="CanMinimize"
+        Icon="Assets/Clickwright.ico"
         controls:TitleBarTheme.Follow="True"
         Background="{DynamicResource BackgroundBrush}" FontFamily="Segoe UI"
         WindowStartupLocation="CenterScreen">
