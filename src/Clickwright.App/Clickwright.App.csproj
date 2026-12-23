@@ -6,12 +6,14 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-  <UseWindowsForms>true</UseWindowsForms>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\Clickwright.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Clickwright.Core\Clickwright.Core.csproj" />
     <ProjectReference Include="..\Clickwright.Infrastructure\Clickwright.Infrastructure.csproj" />
+    <Resource Include="Assets\Clickwright.ico" />
   </ItemGroup>
 
 	<ItemGroup>
