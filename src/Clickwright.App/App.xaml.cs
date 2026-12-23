@@ -1,11 +1,13 @@
 ﻿using System.IO;
 using System.Windows;
 using System.Windows.Interop;
+using System.Windows.Threading;
 using Clickwright.App.Localization;
 using Clickwright.App.Services;
 using Clickwright.App.ViewModels;
 using Clickwright.Core.Engine;
 using Clickwright.Core.Sequencing;
+using Clickwright.Core.Settings;
 using Clickwright.Infrastructure.Input;
 using Clickwright.Infrastructure.Settings;
 
@@ -44,6 +46,13 @@ public partial class App : Application
         var sequence = new SequenceViewModel(pointPicker, recorder, settings, hotkeys);
         sequence.Restore(settings.Sequences, settings.SelectedSequence);
         var viewModel = new MainViewModel(clickEngine, sequenceEngine, click, sequence, settings);
+
+        var saver = new DelayedSaver(
+            () => settings.SaveTabs(click.ToPreferences(), sequence.ToPreferencesList(), sequence.SelectedIndex),
+            TimeSpan.FromMilliseconds(500),
+            context: new DispatcherSynchronizationContext(Dispatcher));
+        click.Changed += saver.Request;
+        sequence.Changed += saver.Request;
 
         var window = new MainWindow { DataContext = viewModel };
         window.SourceInitialized += (_, _) =>
