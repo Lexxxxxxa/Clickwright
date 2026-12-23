@@ -7,9 +7,12 @@ namespace Clickwright.App.Services;
 
 public sealed class TrayService : ITrayService
 {
+    private const string IconPath = "pack://application:,,,/Assets/Clickwright.ico";
+
     private readonly Forms.NotifyIcon _icon = new();
     private Forms.ToolStripItem? _openItem;
     private Forms.ToolStripItem? _exitItem;
+    private System.Drawing.Icon? _appIcon;
     private Window? _window;
     private bool _enabled;
     private bool _exiting;
@@ -19,7 +22,8 @@ public sealed class TrayService : ITrayService
     {
         _window = window;
 
-        _icon.Icon = System.Drawing.SystemIcons.Application;
+        _appIcon = LoadIcon();
+        _icon.Icon = _appIcon ?? System.Drawing.SystemIcons.Application;
         _icon.Text = "Clickwright";
         _icon.MouseClick += (_, e) =>
         {
@@ -37,7 +41,11 @@ public sealed class TrayService : ITrayService
 
         window.StateChanged += OnStateChanged;
         window.Closing += OnClosing;
-        window.Closed += (_, _) => _icon.Dispose();
+        window.Closed += (_, _) =>
+        {
+            _icon.Dispose();
+            _appIcon?.Dispose();
+        };
 
         Application.Current.SessionEnding += (_, _) => _exiting = true;
     }
@@ -46,6 +54,19 @@ public sealed class TrayService : ITrayService
     {
         _enabled = enabled;
         _icon.Visible = enabled;
+    }
+
+    private static System.Drawing.Icon? LoadIcon()
+    {
+        var resource = Application.GetResourceStream(new Uri(IconPath));
+
+        if (resource == null)
+        {
+            return null;
+        }
+
+        using var stream = resource.Stream;
+        return new System.Drawing.Icon(stream, Forms.SystemInformation.SmallIconSize);
     }
 
     private void UpdateMenuTexts()
