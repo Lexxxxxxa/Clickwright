@@ -15,9 +15,19 @@ namespace Clickwright.App;
 
 public partial class App : Application
 {
+    private SingleInstance? _instance;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        _instance = new SingleInstance();
+        if (!_instance.IsFirst)
+        {
+            _instance.NotifyFirst();
+            Shutdown();
+            return;
+        }
 
         var startedByWindows = e.Args.Contains(WindowsAutostart.TrayArgument);
 
@@ -78,6 +88,14 @@ public partial class App : Application
         tray.Restoring += () => sequence.StopRecording(dropLastInput: true);
         settings.ApplyTray();
 
+        _instance.Listen(() => Dispatcher.InvokeAsync(() =>
+        {
+            sequence.StopRecording(dropLastInput: true);
+            window.Show();
+            window.WindowState = WindowState.Normal;
+            window.Activate();
+        }));
+
         if (startedByWindows && settings.MinimizeToTray)
         {
             new WindowInteropHelper(window).EnsureHandle();
@@ -91,5 +109,11 @@ public partial class App : Application
 
             window.Show();
         }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _instance?.Dispose();
+        base.OnExit(e);
     }
 }
