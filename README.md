@@ -14,11 +14,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lexxxxxxa/Clickwright/actions/workflows/ci.yml"><img src="https://github.com/Lexxxxxxa/Clickwright/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/Lexxxxxxa/Clickwright/releases/latest"><img src="https://img.shields.io/github/v/release/Lexxxxxxa/Clickwright?include_prereleases" alt="Release"></a> <a href="https://github.com/Lexxxxxxa/Clickwright/releases"><img src="https://img.shields.io/github/downloads/Lexxxxxxa/Clickwright/total" alt="Downloads"></a> <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows" alt="Windows"> <img src="https://img.shields.io/badge/.NET-11-512bd4?logo=dotnet" alt=".NET 11"> <a href="LICENSE"><img src="https://img.shields.io/github/license/Lexxxxxxa/Clickwright" alt="MIT License"></a>
+  <a href="https://github.com/Lexxxxxxa/Clickwright/actions/workflows/ci.yml"><img src="https://github.com/Lexxxxxxa/Clickwright/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://github.com/Lexxxxxxa/Clickwright/releases/latest"><img src="https://img.shields.io/github/v/release/Lexxxxxxa/Clickwright?include_prereleases" alt="Release"></a> <a href="https://github.com/Lexxxxxxa/Clickwright/releases"><img src="https://img.shields.io/github/downloads/Lexxxxxxa/Clickwright/total" alt="Downloads"></a> <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?logo=windows" alt="Windows"> <img src="https://img.shields.io/badge/.NET-11-512bd4?logo=dotnet" alt=".NET 11"> <a href="LICENSE.txt"><img src="https://img.shields.io/github/license/Lexxxxxxa/Clickwright" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <b>English</b> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a>
+  <b>English</b> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.uk.md">Українська</a> · <a href="docs/README.ru.md">Русский</a>
 </p>
 
 <p align="center">
@@ -110,4 +110,4 @@ I am sure there are mistakes and things that could be done better. If you find o
 
 ## License
 
-[MIT](LICENSE) © 2026 Lexxxxxxa
+[MIT](LICENSE.txt) © 2026 Lexxxxxxa
