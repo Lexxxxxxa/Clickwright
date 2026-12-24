@@ -1,34 +1,33 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net11.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
-    <ApplicationIcon>Assets\Clickwright.ico</ApplicationIcon>
-    <AssemblyName>Clickwright</AssemblyName>
-    <Version>1.0.0</Version>
-    <Product>Clickwright</Product>
-    <Description>Auto clicker and macro recorder for Windows</Description>
-    <Authors>Lexxxxxxa</Authors>
-    <Copyright>Copyright (c) 2026 Lexxxxxxa</Copyright>
-  </PropertyGroup>
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net11.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ApplicationIcon>Assets\Clickwright.ico</ApplicationIcon>
+		<Version>1.0.0</Version>
+		<Product>Clickwright</Product>
+		<Description>Auto clicker and macro recorder for Windows</Description>
+		<Authors>Lexxxxxxa</Authors>
+		<Copyright>Copyright (c) 2026 Lexxxxxxa</Copyright>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Clickwright.Core\Clickwright.Core.csproj" />
-    <ProjectReference Include="..\Clickwright.Infrastructure\Clickwright.Infrastructure.csproj" />
-    <Resource Include="Assets\Clickwright.ico" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Clickwright.Core\Clickwright.Core.csproj" />
+		<ProjectReference Include="..\Clickwright.Infrastructure\Clickwright.Infrastructure.csproj" />
+		<Resource Include="Assets\Clickwright.ico" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Using Remove="System.Windows.Forms" />
-    <Using Remove="System.Drawing" />
-  </ItemGroup>
+	<ItemGroup>
+		<Using Remove="System.Windows.Forms" />
+		<Using Remove="System.Drawing" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	</ItemGroup>
 
 </Project>
