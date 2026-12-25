@@ -17,6 +17,7 @@ namespace Clickwright.App
         public MainWindow()
         {
             InitializeComponent();
+            Height = Math.Min(Height, SystemParameters.WorkArea.Height);
             DataContextChanged += OnDataContextChanged;
         }
 
@@ -44,12 +45,24 @@ namespace Clickwright.App
 
         private void ShowPanel(bool shown)
         {
-            Width = shown ? ClosedWidth + PanelWidth : ClosedWidth;
+            var minWidth = shown ? ClosedWidth + PanelWidth : ClosedWidth;
 
             if (!IsLoaded)
             {
+                MinWidth = minWidth;
+                Width = minWidth;
                 return;
             }
+
+            var width = ActualWidth + (shown ? PanelWidth : -PanelWidth);
+            MinWidth = minWidth;
+
+            if (WindowState != WindowState.Normal)
+            {
+                return;
+            }
+
+            Width = Math.Max(minWidth, width);
 
             var area = SystemParameters.WorkArea;
 
